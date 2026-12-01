@@ -317,7 +317,10 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .wev .ev-tx span{font-size:10.5px}
 .wev .ev-rs{height:8px}.wev .ev-rs::after{width:14px;margin-left:-7px;bottom:2px;height:3px}
 .wnow{left:auto}.wnow::before{left:-4px}
-@media (min-width:700px){.wv{--wl:44px}.ev.wev{font-size:12.5px;padding:4px 6px 4px 7px}.wev .ev-tx b{font-size:12.5px}.wev .ev-tx span{font-size:12px}.wtl .tl-h span{font-size:12px}}
+.wev .ev-chk,.wev .ev-go{display:none}
+@media (min-width:700px){.ev.wev{padding-left:28px}.wev .ev-chk{display:block;left:6px;top:5px;width:16px;height:16px}.wev.is-done .ev-chk::after{left:3px;top:0}
+  .wev .ev-go{display:inline-flex;position:static;margin-top:4px;padding:3px 8px;font-size:11.5px}}
+@media (min-width:700px){.wv{--wl:44px}.ev.wev{font-size:12.5px;padding:4px 6px 4px 28px}.wev .ev-tx b{font-size:12.5px}.wev .ev-tx span{font-size:12px}.wtl .tl-h span{font-size:12px}}
 .day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:0 0 12px}.day-head h1{margin:0 0 2px;font-size:26px}
 .day-nav{display:flex;align-items:center;gap:4px}
 .wk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid var(--line)}
@@ -327,7 +330,15 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .wk-strip i{width:5px;height:5px;border-radius:50%}.wk-strip i.has{background:var(--muted)}
 .sugg{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent-soft);border:0;border-radius:var(--r-sm);padding:10px 12px;margin:0 0 10px;width:100%;text-align:left;color:var(--ink)}
 .sugg>span{display:flex;align-items:center;gap:10px;min-width:0}.sugg>span>svg{width:22px;height:22px;flex:none;color:var(--accent)}.sugg>span>span{display:grid;gap:1px;min-width:0}
-.sugg.due{background:var(--warn-soft)}.sugg.due>svg{width:18px;height:18px;color:var(--muted);flex:none}
+.sugg.due{background:var(--warn-soft)}
+.sugg.warn{background:var(--bad-soft)}.sugg.warn>span>svg{color:var(--bad)}
+.exam-band{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:var(--r-sm);background:var(--bad);color:#fff;padding:10px 14px;margin:0 0 10px;font-size:15px}
+.exam-band svg{width:20px;height:20px;flex:none}
+.wk-strip .exam b{box-shadow:inset 0 0 0 2px var(--bad);color:var(--bad);font-weight:700}.wk-strip .exam.on b{color:#fff}
+.wv-head .exam b{box-shadow:inset 0 0 0 2px var(--bad);color:var(--bad);font-weight:700}.wv-head .today.exam b{color:#fff}
+.wv-head em{font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--bad);border-radius:4px;padding:0 4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-prog{display:block;height:5px;border-radius:3px;background:color-mix(in srgb,var(--e) 25%,transparent);margin:3px 0 1px;overflow:hidden;max-width:220px}
+.ev-prog i{display:block;height:100%;background:var(--e);border-radius:3px}.sugg.due>svg{width:18px;height:18px;color:var(--muted);flex:none}
 .tl{position:relative;margin:8px 0 0;user-select:none;-webkit-user-select:none}
 .tl-h{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
 .tl-h span{position:absolute;left:0;top:-9px;font-size:12px;color:var(--muted);background:var(--bg);padding-right:6px;font-variant-numeric:tabular-nums}
@@ -344,7 +355,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .ev.short{padding-top:2px;padding-bottom:2px}.ev.short .ev-tx{display:flex;gap:6px}.ev.short .ev-tx b{flex:0 1 auto}
 .ev-chk{position:absolute;left:7px;top:6px;width:18px;height:18px;border-radius:50%;border:2px solid var(--e);background:transparent;padding:0}
 .ev.short .ev-chk{top:50%;margin-top:-9px}
-.ev.is-done{opacity:.55}.ev.is-done .ev-tx b{text-decoration:line-through}
+.ev.is-done{--e:#A3A19A;--eb:var(--surface2);--et:var(--muted)}.ev.is-done .ev-tx b{text-decoration:line-through}
 .ev.is-done .ev-chk{background:var(--e)}.ev.is-done .ev-chk::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .ev-go{position:absolute;right:6px;top:6px;display:inline-flex;align-items:center;gap:3px;border:0;border-radius:99px;background:var(--e);color:#fff;font-size:12px;font-weight:700;padding:4px 9px}
 .ev-go svg{width:12px;height:12px}
@@ -653,6 +664,8 @@ const num = (n, lang) => String(n).replace('.', L[lang].dec);
 
 /* Symbole */
 const I = {
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></svg>',
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L7.5 5M4 12l1.5 1.5L7.5 11M4 18h3"/></svg>',
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
@@ -2126,10 +2139,13 @@ function planBlock(s){
     <div class="legend"><span><i class="sure"></i>erledigt</span><span><i class="soll"></i>Soll bis heute (${x.sollT})</span></div>
     <p class="plan-today">${todayText(x)}</p>
     <div class="plan-actions">${x.left >= 0 && x.total ? `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.id)}">${x.isRev || x.done >= x.total ? 'Wiederholen' : 'Heute lernen'}</button>` : ''}
-      <button class="btn" data-action="plan-list" data-id="${esc(s.id)}">${planOpen[s.id] ? 'Plan ausblenden' : 'Ganzer Plan'}</button></div>
+      <button class="btn" data-action="plan-list" data-id="${esc(s.id)}">${planOpen[s.id] ? 'Plan ausblenden' : 'Ganzer Plan'}</button>
+      ${x.left > 0 && x.total ? `<button class="btn" data-action="plan-sched" data-id="${esc(s.id)}">${I.cal}Lernzeiten einplanen</button>` : ''}
+      ${x.left > 0 && x.total && !todosAll().some(t => t.plan && t.plan.sid === s.id) ? `<button class="btn" data-action="plan-todos" data-id="${esc(s.id)}">${I.list}Aufgaben erstellen</button>` : ''}</div>
     ${planOpen[s.id] ? `<ul class="plan-list">${rows.sort((a, b) => a.at - b.at).map(r => r.html).join('')}</ul>` : ''}</section>`;
 }
 function homeOrg(){
+  syncPlanTodos(); autoDoneBlocks();
   const today = dayKey(), bl = blocksOn(today), left = bl.filter(b => !blockDone(b, today)).length, nx = bl.find(b => !blockDone(b, today) && b.end > new Date().getHours() * 60 + new Date().getMinutes());
   const open = todosAll().filter(t => !t.done), late = open.filter(t => t.due && t.due <= today).length;
   return `<div class="org">
@@ -2161,6 +2177,7 @@ function planSheet(sid){
     ${lecs.length ? lecPicker(sid, ps.lecs, 'pl-lec') : ''}
     <div class="setup-group"><span class="lbl">Lerntage</span><div class="wd">${WDL.map(d => `<button type="button" class="${ps.days.has(d) ? 'on' : ''}" data-action="pl-day" data-d="${d}" aria-pressed="${ps.days.has(d)}">${WDN[d]}</button>`).join('')}</div></div>
     <div class="setup-group"><span class="lbl">Nur wiederholen vor dem Test</span><div class="seg" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[0, 1, 2, 3, 5].map(k => `<button type="button" class="${ps.review === k ? 'on' : ''}" data-action="pl-rev" data-n="${k}">${k === 0 ? 'keine' : k + (k === 1 ? ' Tag' : ' Tage')}</button>`).join('')}</div></div>
+    ${ps.edit ? '' : `<button type="button" class="check-row ${ps.todos !== false ? 'on' : ''}" data-action="pl-todos"><span class="box"></span>Aufgaben in die To-do-Liste (eine pro Vorlesung, mit Frist)</button>`}
     <div id="pl-err" class="err" hidden></div>
     <div class="sheet-actions">${ps.edit ? `<button type="button" class="btn danger" data-action="plan-del">Löschen</button>` : `<button type="button" class="btn" data-action="sheet-no">Abbrechen</button>`}
       <button type="submit" class="btn primary" ${n ? '' : 'disabled'}>${ps.edit ? 'Speichern' : `Plan erstellen (${n} ${n === 1 ? 'Karte' : 'Karten'})`}</button></div></form>`);
@@ -2175,7 +2192,10 @@ async function savePlan(){
   const old = normPlan(s.plan);
   s.plan = normPlan({name:(ps.name || '').trim() || 'Prüfung', date:ps.date, start: old ? old.start : dayKey(),
     lectures: !lecs.length || keys.every(k => ps.lecs.has(k)) ? null : [...ps.lecs], days:[...ps.days], review:ps.review, created: old ? old.created : Date.now()});
-  try { await put('subjects', s); planSel = null; closeSheet(); render(); toast(old ? 'Plan gespeichert' : 'Prüfungsplan erstellt') }
+  try { await put('subjects', s); const mk = !old && ps.todos !== false; planSel = null; closeSheet();
+    const nT = mk ? writePlanTodos(s.id) : 0;
+    if (old && todosAll().some(t => t.plan && t.plan.sid === s.id)) writePlanTodos(s.id);
+    render(); toast(old ? 'Plan gespeichert' : nT ? `Prüfungsplan erstellt · ${nT} Aufgaben in der To-do-Liste` : 'Prüfungsplan erstellt') }
   catch { err('Speichern hat nicht geklappt.') }
 }
 async function deletePlan(sid){
@@ -2215,8 +2235,12 @@ function normPItem(x){
     o.start = Math.max(0, Math.min(1425, Math.round(+x.start || 0))); o.end = Math.max(o.start + 5, Math.min(1440, Math.round(+x.end || o.start + 60)));
     o.repeat = x.repeat ? 1 : 0; o.done = !!x.done; o.doneDates = strArr(x.doneDates).filter(isYmd).slice(-200); o.skip = strArr(x.skip).filter(isYmd).slice(-200);
     if (x.todoId) o.todoId = String(x.todoId);
+    if (+x.goal > 0) o.goal = Math.min(2000, Math.round(+x.goal));
+    if (x.fromPlan) o.fromPlan = String(x.fromPlan);
+    if (Array.isArray(x.autoSkip)) o.autoSkip = strArr(x.autoSkip).filter(isYmd).slice(-3);
   } else {
     o.due = isYmd(x.due) ? String(x.due) : ''; o.done = !!x.done; o.doneAt = +x.doneAt || 0; o.created = +x.created || o.u;
+    if (x.plan && x.plan.sid && x.plan.key) o.plan = {sid:String(x.plan.sid), key:String(x.plan.key)};
   }
   return o;
 }
@@ -2255,16 +2279,131 @@ function layoutLanes(list){
   return out;
 }
 
+/* Verbindung Prüfungsplan ↔ Tagesplan/To-dos */
+function examDays(){
+  const m = {};
+  state.subjects.forEach(s => { const p = normPlan(s.plan); if (p && p.date >= dayKey()) (m[p.date] = m[p.date] || []).push({name:p.name, subj:s.name, sid:s.id}) });
+  return m;
+}
+const todayStart = () => pYmd(dayKey()).getTime();
+function blockProgress(b, date){
+  if (b.type !== 'learn' || !b.sid || !subj(b.sid) || date !== dayKey()) return null;
+  const ts = todayStart(), x = planCalc(subj(b.sid));
+  const inScope = c => c.subjectId === b.sid && (!b.lec || c.lectureId === b.lec);
+  const cards = state.cards.filter(inScope);
+  if (!cards.length) return null;
+  const goal = b.goal || (x && x.isLearn && x.left > 0 ? Math.max(1, x.goalT - x.doneBefore) : 0);
+  if (goal) {
+    const done = (x && !b.goal) ? Math.max(0, x.done - x.doneBefore) : cards.filter(c => c.firstKnown && c.firstKnown >= ts).length;
+    return {n:Math.min(done, goal), goal, text:`${Math.min(done, goal)} von ${goal} Karten heute`};
+  }
+  const n = cards.filter(c => c.lastAt && c.lastAt >= ts).length;
+  return {n, goal:0, text:`${n} ${n === 1 ? 'Karte' : 'Karten'} heute gelernt`};
+}
+function autoDoneBlocks(){
+  const today = dayKey(); let ch = false;
+  blocksOn(today).forEach(b => { const pr = blockProgress(b, today);
+    if (pr && pr.goal && pr.n >= pr.goal && !blockDone(b, today) && !(b.autoSkip || []).includes(today)) {
+      if (b.repeat) b.doneDates = [...b.doneDates, today]; else b.done = true; putPItem(b); ch = true;
+      const t = b.todoId && state.planner.items[b.todoId]; if (t && !t.del && !t.done) { t.done = true; t.doneAt = Date.now(); putPItem(t) } } });
+  if (ch) toast('Tagesziel erreicht – Block abgehakt');
+}
+function syncPlanTodos(){
+  todosAll().filter(t => t.plan && !t.done).forEach(t => {
+    const x = planCalc(subj(t.plan.sid)); if (!x) return;
+    const ok = t.plan.key === 'rev' ? false : (() => { const u = x.units.find(u => u.key === t.plan.key); return u && u.cards.length && u.done >= u.cards.length })();
+    if (ok) { t.done = true; t.doneAt = Date.now(); putPItem(t) }
+  });
+}
+function planTodoItems(sid){
+  const x = planCalc(subj(sid)); if (!x) return [];
+  const out = x.units.map(u => ({key:u.key, title:`${u.name} lernen`, due: x.learn.length ? ymd(x.learn[u.to]) : ymd(addD(x.exam, -1)), lec: ['none','all'].includes(u.key) ? '' : u.key}));
+  if (x.rev.length) out.push({key:'rev', title:'Alles wiederholen', due:ymd(x.rev[x.rev.length - 1]), lec:''});
+  return out;
+}
+function writePlanTodos(sid){
+  const s = subj(sid), x = planCalc(s); if (!x) return 0; let n = 0;
+  planTodoItems(sid).forEach(it => {
+    const ex = todosAll().find(t => t.plan && t.plan.sid === sid && t.plan.key === it.key);
+    if (ex) { if (ex.due !== it.due || ex.title !== it.title) { ex.due = it.due; ex.title = it.title; putPItem(ex) } return }
+    putPItem(normPItem({id:uid(), k:'todo', title:it.title, sid, lec:it.lec, due:it.due, note:`Aus dem Prüfungsplan «${x.p.name}»`, created:Date.now(), u:Date.now(), plan:{sid, key:it.key}})); n++;
+  });
+  return n;
+}
+function freeGap(date, len, after){
+  const bl = blocksOn(date).filter(b => b.type !== 'break' || true).sort((a, b) => a.start - b.start);
+  let t = Math.max(after, 7 * 60);
+  for (const b of bl) { if (b.end <= t) continue; if (b.start - t >= len) break; t = Math.max(t, b.end) }
+  return t + len <= 23 * 60 ? t : null;
+}
+const overlaps = (date, s, e) => blocksOn(date).some(b => b.start < e && b.end > s);
+function behindList(){
+  return state.subjects.map(s => ({s, x:planCalc(s)})).filter(o => o.x && o.x.left > 0 && o.x.total && o.x.done < o.x.sollY && o.x.done < o.x.total);
+}
+function catchUp(sid){
+  const x = planCalc(subj(sid)); if (!x) return;
+  const n = Math.max(1, x.sollY - x.done), len = Math.max(15, Math.min(120, Math.ceil(n * 1.5 / 15) * 15));
+  const now = new Date(), from = Math.ceil((now.getHours() * 60 + now.getMinutes()) / 15) * 15;
+  const st = freeGap(dayKey(), len, from);
+  if (st === null) return toast('Heute gibt es keine freie Lücke mehr. Plane den Block für morgen ein.');
+  blockSheet({date:dayKey(), start:st, end:st + len, type:'learn', sid, lec: x.focus && !['none','all'].includes(x.focus.key) ? x.focus.key : '', title:`Rückstand aufholen: ${x.focus ? x.focus.name : x.p.name}`, goal:n});
+}
+/* Lernzeiten einplanen */
+let schedDraft = null;
+function scheduleSheet(sid){
+  const x = planCalc(subj(sid)); if (!x) return;
+  if (!schedDraft || schedDraft.sid !== sid) schedDraft = {sid, start:9 * 60, end:10 * 60 + 30, off:new Set()};
+  const d = schedDraft, today = dayKey(), nowM = new Date().getHours() * 60 + new Date().getMinutes();
+  const days = [...x.learn.map((dt, i) => ({dt, i, rev:false})), ...x.rev.map(dt => ({dt, rev:true}))].filter(o => ymd(o.dt) > today || (ymd(o.dt) === today && nowM < d.start));
+  const props = days.map(o => { const k = ymd(o.dt);
+    const us = o.rev ? [] : x.units.filter(u => o.i >= u.from && o.i <= u.to);
+    const title = o.rev ? `${x.p.name}: wiederholen` : us.length ? us.map(u => u.name).join(' + ') + ' lernen' : `${x.p.name}: lernen`;
+    const lec = !o.rev && us.length === 1 && !['none','all'].includes(us[0].key) ? us[0].key : '';
+    const busy = overlaps(k, d.start, d.end) || pItems().some(b => b.k === 'cal' && b.fromPlan === sid && b.date === k);
+    return {k, dt:o.dt, title, lec, busy} });
+  d.props = props;
+  const n = props.filter(p => !p.busy && !d.off.has(p.k)).length;
+  openSheet(`<form class="form" data-form="sched" style="gap:14px" novalidate><h2>Lernzeiten einplanen</h2>
+    <p>Wann lernst du meistens? Die App schlägt dir für jeden Lerntag bis zum Test «${esc(x.p.name)}» einen Block vor. Tage, an denen zu dieser Zeit schon etwas eingetragen ist, lässt sie aus. Jeden Block kannst du danach im Kalender verschieben, ändern oder löschen.</p>
+    <div class="two"><div class="field"><label class="lbl" for="sc-start">Von</label><input type="time" id="sc-start" step="300" value="${hm(d.start)}"></div>
+      <div class="field"><label class="lbl" for="sc-end">Bis</label><input type="time" id="sc-end" step="300" value="${hm(d.end)}"></div></div>
+    <div class="setup-group"><span class="lbl">Vorschläge</span>
+      ${props.length ? props.map(p => `<button type="button" class="check-row ${p.busy || d.off.has(p.k) ? '' : 'on'}" data-action="sc-toggle" data-k="${p.k}" ${p.busy ? 'disabled' : ''}><span class="box"></span><span class="rr-t"><b>${dLabel(p.dt)}</b> ${hm(d.start)} · ${esc(p.title)}</span><span class="n">${p.busy ? 'schon belegt' : ''}</span></button>`).join('')
+        : '<p class="small muted">Keine Lerntage mehr bis zum Test.</p>'}</div>
+    <div id="sc-err" class="err" hidden></div>
+    <div class="sheet-actions"><button type="button" class="btn" data-action="sheet-no">Abbrechen</button><button type="submit" class="btn primary" ${n ? '' : 'disabled'}>${n} ${n === 1 ? 'Block' : 'Blöcke'} einplanen</button></div></form>`);
+}
+function readSched(){ const d = schedDraft; if (!d) return; const a = parseHm($('#sc-start') && $('#sc-start').value), b = parseHm($('#sc-end') && $('#sc-end').value); if (a !== null) d.start = a; if (b !== null) d.end = b }
+function saveSched(){
+  readSched(); const d = schedDraft; if (!d) return;
+  if (d.end <= d.start) { const e = $('#sc-err'); e.textContent = 'Das Ende muss nach dem Beginn liegen.'; e.hidden = false; return }
+  const list = (d.props || []).filter(p => !p.busy && !d.off.has(p.k));
+  list.forEach(p => putPItem(normPItem({id:uid(), k:'cal', date:p.k, start:d.start, end:d.end, title:p.title, type:'learn', sid:d.sid, lec:p.lec, note:'', repeat:0, u:Date.now(), fromPlan:d.sid})));
+  schedDraft = null; closeSheet(); toast(`${list.length} ${list.length === 1 ? 'Block' : 'Blöcke'} eingeplant – du kannst sie jederzeit ändern`);
+  ls.set('cal-mode', 'week'); go({name:'day', date: list[0] ? list[0].k : dayKey()});
+}
+
 /* Tagesansicht */
 function weekStart(dt){ const d = addD(dt, 0); const wd = (d.getDay() + 6) % 7; return addD(d, -wd) }
 function calBar(){
   const wk = calMode() === 'week';
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="home">${I.back}Fächer</button>
     <div class="seg cal-seg" role="tablist"><button class="${wk ? '' : 'on'}" data-action="cal-mode" data-m="day" role="tab" aria-selected="${!wk}">Tag</button><button class="${wk ? 'on' : ''}" data-action="cal-mode" data-m="week" role="tab" aria-selected="${wk}">Woche</button></div>
+    <button class="icon-btn" data-action="blk-target" style="color:var(--accent)" aria-label="Vorschlag aus dem Prüfungsplan">${I.target}</button>
     <button class="btn ghost" data-action="blk-new" style="color:var(--accent)" aria-label="Block hinzufügen">${I.plus}</button></div>`;
+}
+function targetSheet(){
+  const xs = state.subjects.map(s => ({s, x:planCalc(s)})).filter(o => o.x && o.x.left > 0 && o.x.total);
+  if (!xs.length) return openSheet(`<h2>Vorschlag aus dem Prüfungsplan</h2><p>Du hast noch keinen Prüfungsplan. Erstelle ihn auf der Seite eines Fachs mit «Prüfungsplan erstellen». Danach schlägt dir die App hier jeden Tag einen Lernblock mit deinem Tagesziel vor.</p>
+    <div class="sheet-actions"><button class="btn primary" data-action="sheet-no">Verstanden</button></div>`);
+  if (xs.length === 1) return openSheet(`<h2>${esc(xs[0].x.p.name)} · ${esc(xs[0].s.name)}</h2><p>${todayText(xs[0].x)}</p>
+    <div class="sheet-actions" style="flex-wrap:wrap"><button class="btn" data-action="plan-sched" data-id="${esc(xs[0].s.id)}">Lernzeiten für alle Tage einplanen</button><button class="btn primary" data-action="blk-sugg" data-id="${esc(xs[0].s.id)}">Heute einplanen</button></div>`);
+  openSheet(`<h2>Welchen Test einplanen?</h2>${xs.map(({s, x}) => `<button type="button" class="check-row" data-action="blk-sugg" data-id="${esc(s.id)}"><span class="rr-t"><b>${esc(x.p.name)}</b> · ${esc(s.name)}</span><span class="n">${x.isRev ? 'Wiederholen' : `noch ${Math.max(0, x.goalT - x.done)} Karten`}</span></button>`).join('')}
+    <div class="sheet-actions"><button class="btn" data-action="sheet-no">Abbrechen</button></div>`);
 }
 const calMode = () => ls.get('cal-mode') === 'week' ? 'week' : 'day';
 function viewDay(){
+  autoDoneBlocks(); syncPlanTodos();
   if (calMode() === 'week') return viewWeek();
   const date = state.view.date || dayKey(), dt = pYmd(date), today = dayKey();
   calBar();
@@ -2277,6 +2416,8 @@ function viewDay(){
   const sugg = (date === today) ? state.subjects.map(s => ({s, x:planCalc(s)})).filter(o => o.x && o.x.left > 0 && o.x.total && (o.x.isLearn || o.x.isRev) && o.x.done < Math.max(o.x.goalT, o.x.isRev ? o.x.total : 0) + (o.x.isRev ? 1 : 0)) : [];
   const now = new Date(), nowM = now.getHours() * 60 + now.getMinutes();
   const open = todosAll().filter(t => !t.done && t.due && t.due <= date);
+  const exd = examDays(), ex = exd[date] || [];
+  const behind = date === today ? behindList() : [];
   mainEl.innerHTML = `<div class="day-head">
       <div><h1>${DAYS_LONG[dt.getDay()]}, ${dt.getDate()}. ${MONTHS[dt.getMonth()]}</h1>
       <span class="small muted">${list.length ? `${list.length} ${list.length === 1 ? 'Block' : 'Blöcke'} · ${durText(list.filter(b => b.type !== 'break').reduce((a, b) => a + b.end - b.start, 0))} geplant` : 'Noch nichts geplant'}</span></div>
@@ -2284,7 +2425,10 @@ function viewDay(){
       ${date !== today ? `<button class="btn ghost" data-action="day-go" data-d="${today}">Heute</button>` : ''}
       <button class="icon-btn flip-x" data-action="day-go" data-d="${ymd(addD(dt, 7))}" aria-label="Woche vor">${I.back}</button></div></div>
     <div class="wk-strip">${week.map(d => { const k = ymd(d), n = blocksOn(k).length;
-      return `<button data-action="day-go" data-d="${k}" class="${k === date ? 'on' : ''} ${k === today ? 'today' : ''}" aria-label="${DAYS_LONG[d.getDay()]} ${d.getDate()}."><span>${WDN[d.getDay()]}</span><b>${d.getDate()}</b><i class="${n ? 'has' : ''}"></i></button>` }).join('')}</div>
+      return `<button data-action="day-go" data-d="${k}" class="${k === date ? 'on' : ''} ${k === today ? 'today' : ''} ${exd[k] ? 'exam' : ''}" aria-label="${DAYS_LONG[d.getDay()]} ${d.getDate()}.${exd[k] ? ', Prüfung' : ''}"><span>${WDN[d.getDay()]}</span><b>${d.getDate()}</b><i class="${n ? 'has' : ''}"></i></button>` }).join('')}</div>
+    ${ex.map(e => `<button class="exam-band" data-action="open-subject" data-id="${esc(e.sid)}">${I.pin}<span><b>${esc(e.name)}</b> · ${esc(e.subj)}</span></button>`).join('')}
+    ${behind.map(({s, x}) => { const n = x.sollY - x.done, m = Math.max(15, Math.min(120, Math.ceil(n * 1.5 / 15) * 15));
+      return `<div class="sugg warn"><span>${I.target}<span><b>${n} ${n === 1 ? 'Karte' : 'Karten'} im Rückstand</b><span class="small">${esc(x.p.name)} · Heute ${durText(m)} extra einplanen?</span></span></span><button class="btn" data-action="catch-up" data-id="${esc(s.id)}">Einplanen</button></div>` }).join('')}
     ${sugg.map(({s, x}) => `<div class="sugg"><span>${I.cal}<span><b>Vorschlag aus dem Prüfungsplan</b><span class="small">${esc(s.name)} · ${x.isRev ? 'Wiederholen' : `${esc(x.focus ? x.focus.name : '')}, noch ${Math.max(0, x.goalT - x.done)} Karten`}</span></span></span>
       <button class="btn" data-action="blk-sugg" data-id="${esc(s.id)}">Einplanen</button></div>`).join('')}
     ${open.length ? `<button class="sugg due" data-action="todos"><span>${I.list}<span><b>${open.length} ${open.length === 1 ? 'Aufgabe ist' : 'Aufgaben sind'} bis ${date === today ? 'heute' : 'diesen Tag'} fällig</b><span class="small">${esc(open.slice(0, 2).map(t => t.title).join(' · '))}${open.length > 2 ? ' …' : ''}</span></span></span>${I.chev}</button>` : ''}
@@ -2293,7 +2437,8 @@ function viewDay(){
       ${lanes.map(({b, lane, n}) => { const dn = blockDone(b, date), h = Math.max(22, y(b.end) - y(b.start));
         return `<div class="ev ${dn ? 'is-done' : ''} ${h < 44 ? 'short' : ''}" data-t="${b.type}" data-bid="${esc(b.id)}" style="top:${y(b.start)}px;height:${h}px;left:calc(56px + (100% - 56px) * ${lane} / ${n});width:calc((100% - 56px) / ${n} - 3px)">
           <button class="ev-chk" data-action="blk-done" data-id="${esc(b.id)}" aria-label="${dn ? 'Als offen markieren' : 'Als erledigt markieren'}" aria-pressed="${dn}"></button>
-          <div class="ev-tx"><b>${esc(blockTitle(b))}</b><span>${hm(b.start)} – ${hm(b.end)}${h >= 44 ? ` · ${durText(b.end - b.start)}` : ''}${b.repeat ? ' · ↻' : ''}</span>${h >= 64 && blockMeta(b) ? `<span>${esc(blockMeta(b))}</span>` : ''}</div>
+          <div class="ev-tx"><b>${esc(blockTitle(b))}</b><span>${hm(b.start)} – ${hm(b.end)}${h >= 44 ? ` · ${durText(b.end - b.start)}` : ''}${b.repeat ? ' · ↻' : ''}</span>${(() => { const pr = h >= 54 ? blockProgress(b, date) : null;
+            return pr ? `<span class="ev-prog"><i style="width:${pr.goal ? Math.min(100, pr.n / pr.goal * 100) : 0}%"></i></span><span>${pr.text}</span>` : h >= 64 && blockMeta(b) ? `<span>${esc(blockMeta(b))}</span>` : '' })()}</div>
           ${!dn && b.sid && subj(b.sid) && ['learn','exam','lesson','video'].includes(b.type) && h >= 44 ? `<button class="ev-go" data-action="blk-start" data-id="${esc(b.id)}">${I.play}${b.type === 'learn' ? 'Lernen' : 'Öffnen'}</button>` : ''}
           <span class="ev-rs" data-rs="${esc(b.id)}" aria-hidden="true"></span></div>` }).join('')}
       ${date === today && nowM >= from * 60 ? `<div class="tl-now" style="top:${y(nowM)}px"></div>` : ''}
@@ -2321,13 +2466,16 @@ function viewWeek(){
       ${weekStart(pYmd(today)).getTime() !== ws.getTime() ? `<button class="btn ghost" data-action="day-go" data-d="${today}">Heute</button>` : ''}
       <button class="icon-btn flip-x" data-action="day-go" data-d="${ymd(addD(dt, 7))}" aria-label="Woche vor">${I.back}</button></div></div>
     <div class="wv">
-      <div class="wv-head">${per.map(p => `<button data-action="week-day" data-d="${p.k}" class="${p.k === today ? 'today' : ''}" aria-label="${DAYS_LONG[p.d.getDay()]} ${p.d.getDate()}. öffnen"><span>${WDN[p.d.getDay()]}</span><b>${p.d.getDate()}</b></button>`).join('')}</div>
+      <div class="wv-head">${per.map(p => { const e = examDays()[p.k]; return `<button data-action="week-day" data-d="${p.k}" class="${p.k === today ? 'today' : ''} ${e ? 'exam' : ''}" aria-label="${DAYS_LONG[p.d.getDay()]} ${p.d.getDate()}.${e ? ', Prüfung' : ''} öffnen"><span>${WDN[p.d.getDay()]}</span><b>${p.d.getDate()}</b>${e ? `<em title="${esc(e.map(x => x.name).join(', '))}">${esc(e[0].name.length > 9 ? 'Test' : e[0].name)}</em>` : ''}</button>` }).join('')}</div>
       <div class="tl wtl" id="tlw" style="height:${H}px" data-from="${from}" data-ws="${ymd(ws)}">
         ${[...Array(DAY_TO - from)].map((_, i) => `<div class="tl-h" style="top:${i * HOUR_H}px"><span>${String(from + i).padStart(2, '0')}</span></div>`).join('')}
         ${per.map((p, ci) => `<div class="wv-col ${p.k === today ? 'today' : ''}" style="left:calc(var(--wl) + (100% - var(--wl)) * ${ci} / 7);width:calc((100% - var(--wl)) / 7)"></div>`).join('')}
         ${per.map((p, ci) => layoutLanes(p.list).map(({b, lane, n}) => { const dn = blockDone(b, p.k), h = Math.max(18, y(b.end) - y(b.start));
           return `<div class="ev wev ${dn ? 'is-done' : ''}" data-t="${b.type}" data-bid="${esc(b.id)}" data-date="${p.k}" style="top:${y(b.start)}px;height:${h}px;left:calc(var(--wl) + (100% - var(--wl)) * ${ci} / 7 + (100% - var(--wl)) / 7 * ${lane} / ${n} + 1px);width:calc((100% - var(--wl)) / 7 / ${n} - 2px)">
-            <div class="ev-tx"><b>${esc(blockTitle(b))}</b>${h >= 36 ? `<span>${hm(b.start)}</span>` : ''}</div><span class="ev-rs" data-rs="${esc(b.id)}" aria-hidden="true"></span></div>` }).join('')).join('')}
+            <button class="ev-chk" data-action="blk-done" data-id="${esc(b.id)}" data-date="${p.k}" aria-label="${dn ? 'Als offen markieren' : 'Als erledigt markieren'}" aria-pressed="${dn}"></button>
+            <div class="ev-tx"><b>${esc(blockTitle(b))}</b>${h >= 36 ? `<span>${hm(b.start)}</span>` : ''}</div>
+            ${!dn && b.sid && subj(b.sid) && ['learn','exam','lesson','video'].includes(b.type) && h >= 70 ? `<button class="ev-go" data-action="blk-start" data-id="${esc(b.id)}">${I.play}${b.type === 'learn' ? 'Lernen' : 'Öffnen'}</button>` : ''}
+            <span class="ev-rs" data-rs="${esc(b.id)}" aria-hidden="true"></span></div>` }).join('')).join('')}
         ${per.some(p => p.k === today) && nowM >= from * 60 ? `<div class="tl-now wnow" style="top:${y(nowM)}px;left:calc(var(--wl) + (100% - var(--wl)) * ${per.findIndex(p => p.k === today)} / 7);width:calc((100% - var(--wl)) / 7)"></div>` : ''}
       </div></div>
     <p class="small muted" style="text-align:center;margin:14px 0 0">Tippe auf einen Tag oben für die Tagesansicht, auf eine freie Stelle für einen neuen Block. Block halten und ziehen verschiebt ihn, auch auf einen anderen Tag.</p>`;
@@ -2406,7 +2554,7 @@ function blockSheet(o){
   const ex = o.id && state.planner.items[o.id];
   if (ex) { blkDraft = {...JSON.parse(JSON.stringify(ex))}; blkDraft.ctx = o.ctx || state.view.date || dayKey() }
   else blkDraft = {id:uid(), k:'cal', date:o.date || state.view.date || dayKey(), start:o.start ?? 8 * 60, end:o.end ?? 9 * 60, title:o.title || '', type:o.type || 'learn',
-    sid:o.sid || '', lec:o.lec || '', note:'', repeat:0, done:false, doneDates:[], skip:[], todoId:o.todoId || '', isNew:true};
+    sid:o.sid || '', lec:o.lec || '', note:'', repeat:0, done:false, doneDates:[], skip:[], todoId:o.todoId || '', goal:o.goal || 0, isNew:true};
   renderBlockSheet();
 }
 function readBlkInputs(){
@@ -2469,11 +2617,12 @@ async function deleteBlock(){
   b.del = 1; putPItem(b); blkDraft = null; render(); toast('Block gelöscht');
 }
 let blkDelRes = null;
-function toggleBlockDone(id){
-  const b = state.planner.items[id]; if (!b) return; const date = state.view.date || dayKey();
+function toggleBlockDone(id, d){
+  const b = state.planner.items[id]; if (!b) return; const date = d || state.view.date || dayKey();
   let now;
   if (b.repeat) { now = !b.doneDates.includes(date); b.doneDates = now ? [...b.doneDates, date] : b.doneDates.filter(x => x !== date) }
   else { now = !b.done; b.done = now }
+  if (!now) b.autoSkip = [date]; 
   putPItem(b);
   const t = b.todoId && state.planner.items[b.todoId];
   if (now && t && !t.del && !t.done) { t.done = true; t.doneAt = Date.now(); putPItem(t); toast('Erledigt – auch die Aufgabe ist abgehakt') }
@@ -2490,18 +2639,23 @@ function startBlock(id){
   }
   go({name:'subject', id:sid, lec: lec || 'all'});
   if (b.type === 'exam') setTimeout(() => examSetupSheet(sid), 50);
+  if (b.type === 'video') {
+    const vs = videosOf(sid).filter(v => !lec || v.lectureId === lec), v = vs.find(x => !x.watched) || vs[0];
+    if (v) setTimeout(() => playVideo(v.id), 50); else toast(lec ? 'In dieser Vorlesung gibt es noch kein Video' : 'In diesem Fach gibt es noch kein Video');
+  }
 }
 function suggestBlock(sid){
   const x = planCalc(subj(sid)); if (!x) return;
   const now = new Date(), m = Math.ceil((now.getHours() * 60 + now.getMinutes()) / 15) * 15;
   const n = x.isRev ? 60 : Math.max(30, Math.min(180, Math.ceil(Math.max(1, x.goalT - x.done) * 1.5 / 15) * 15));
   const lec = !x.isRev && x.focus && x.focus.key !== 'none' && x.focus.key !== 'all' ? x.focus.key : '';
-  blockSheet({date:dayKey(), start:Math.min(m, 1380), end:Math.min(1440, Math.min(m, 1380) + n), type:'learn', sid, lec,
-    title: x.isRev ? `${x.p.name}: wiederholen` : `${x.focus ? x.focus.name : ''}: ${Math.max(1, x.goalT - x.done)} Karten`});
+  blockSheet({date:state.view.name === 'day' && state.view.date ? state.view.date : dayKey(), start:Math.min(m, 1380), end:Math.min(1440, Math.min(m, 1380) + n), type:'learn', sid, lec,
+    title: x.isRev ? `${x.p.name}: wiederholen` : `${x.focus ? x.focus.name : ''}: ${Math.max(1, x.goalT - x.done)} Karten`, goal: x.isRev ? 0 : Math.max(1, x.goalT - x.doneBefore)});
 }
 
 /* To-dos */
 function viewTodos(){
+  syncPlanTodos();
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="home">${I.back}Fächer</button><div class="bar-title center">To-dos</div>
     <button class="btn ghost" data-action="day" style="color:var(--accent)">${I.cal}Tagesplan</button></div>`;
   const today = dayKey(), wkEnd = ymd(addD(pYmd(today), 7)), all = todosAll();
@@ -3172,9 +3326,15 @@ const actions = {
     if (d.repeat) d.doneDates = d.doneDates.includes(k) ? d.doneDates.filter(x => x !== k) : [...d.doneDates, k]; else d.done = !d.done; renderBlockSheet() },
   'day-go': el => { state.view.date = el.dataset.d; state.view.scrolled = false; render() },
   'blk-new': () => { const n = new Date(), m = Math.min(1380, Math.ceil((n.getHours() * 60 + n.getMinutes()) / 15) * 15); blockSheet({start:m, end:Math.min(1440, m + 60)}) },
-  'blk-done': el => toggleBlockDone(el.dataset.id),
+  'blk-done': el => toggleBlockDone(el.dataset.id, el.dataset.date),
   'blk-start': el => startBlock(el.dataset.id),
-  'blk-sugg': el => suggestBlock(el.dataset.id),
+  'blk-sugg': el => { closeSheet(); suggestBlock(el.dataset.id) },
+  'blk-target': () => targetSheet(),
+  'catch-up': el => catchUp(el.dataset.id),
+  'plan-sched': el => { schedDraft = null; scheduleSheet(el.dataset.id) },
+  'sc-toggle': el => { readSched(); const k = el.dataset.k; schedDraft.off.has(k) ? schedDraft.off.delete(k) : schedDraft.off.add(k); scheduleSheet(schedDraft.sid) },
+  'plan-todos': el => { const n = writePlanTodos(el.dataset.id); render(); toast(`${n} ${n === 1 ? 'Aufgabe' : 'Aufgaben'} in der To-do-Liste`) },
+  'pl-todos': () => { readPlanInputs(); planSel.todos = planSel.todos === false; planSheet(planSel.sid) },
   'b-preset': el => { readBlkInputs(); const [n, t] = BPRESETS[+el.dataset.i]; const L = blkDraft.sid && blkDraft.lec && lecturesOf(blkDraft.sid).find(x => x.id === blkDraft.lec);
     blkDraft.title = t === 'break' ? 'Pause' : (L ? `${L.name.split(' ').slice(0, 2).join(' ')}: ${n}` : n); blkDraft.type = t; renderBlockSheet() },
   'b-type': el => { readBlkInputs(); blkDraft.type = el.dataset.k; renderBlockSheet() },
@@ -3229,6 +3389,7 @@ document.addEventListener('submit', e => {
   else if (e.target.dataset.form === 'block') saveBlock();
   else if (e.target.dataset.form === 'todo') saveTodo();
   else if (e.target.dataset.form === 'todo-quick') quickTodo();
+  else if (e.target.dataset.form === 'sched') saveSched();
 });
 function onBind(e){
   if (e.target.classList && e.target.classList.contains('grow-ta')) autoGrow(e.target);
@@ -3252,6 +3413,7 @@ document.addEventListener('input', onBind);
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'b-sid' && blkDraft) { readBlkInputs(); renderBlockSheet(); return }
+  if ((t.id === 'sc-start' || t.id === 'sc-end') && schedDraft) { readSched(); scheduleSheet(schedDraft.sid); return }
   if (t.id === 't-sid' && todoDraft) { readTodoInputs(); renderTodoSheet(); return }
   if ((t.id === 'b-date') && blkDraft) { readBlkInputs(); const r = $('.check-row[data-action=b-rep]'); if (r && isYmd(blkDraft.date)) r.lastChild.textContent = `Jede Woche wiederholen (${WDN[pYmd(blkDraft.date).getDay()]})`; return }
   if (t.dataset && 'vfile' in t.dataset) {
