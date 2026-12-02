@@ -485,7 +485,10 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 
 /* Textformatierung */
 .c-rot{color:var(--c-rot)}.c-orange{color:var(--c-orange)}.c-gruen{color:var(--c-gruen)}.c-blau{color:var(--c-blau)}.c-violett{color:var(--c-violett)}
-.fmt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
+.fmt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;position:sticky;top:calc(var(--st) + 66px);z-index:8;margin:0 0 4px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.fmt-bar.idle button{opacity:.45}
+.fmt-hint{font-size:13px;color:var(--muted);margin-left:4px}
+@media (max-width:420px){.fmt-hint{display:none}}
 .fmt-bar button{min-width:40px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:16px;font-weight:700}
 .fmt-bar .dotc{min-width:0;width:34px;height:34px;padding:0;border-radius:50%;background:var(--cc);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
 .fmt-bar .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
@@ -646,13 +649,13 @@ const L = {
 /* Textformatierung: **fett** und [farbe]Text[/farbe] */
 const FMT_COLORS = [['rot','Rot'],['orange','Orange'],['gruen','Grün'],['blau','Blau'],['violett','Violett']];
 const fmtInline = h => {
-  h = h.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>'); // fett gilt nur innerhalb einer Zeile, damit ein vergessenes ** nicht die nächste Zeile mitnimmt
   for (let i = 0; i < 3; i++) h = h.replace(/\[(rot|orange|gruen|blau|violett)\]([\s\S]*?)\[\/\1\]/g, '<span class="c-$1">$2</span>');
   return h;
 };
 const fmt = t => fmtInline(esc(t));
-const plain = t => String(t ?? '').replace(/\*\*([\s\S]+?)\*\*/g, '$1').replace(/\[\/?(rot|orange|gruen|blau|violett)\]/g, '');
-const hasFmt = t => /\*\*[\s\S]+?\*\*|\[(rot|orange|gruen|blau|violett)\]/.test(t || '');
+const plain = t => String(t ?? '').replace(/\*\*([^\n]+?)\*\*/g, '$1').replace(/\[\/?(rot|orange|gruen|blau|violett)\]/g, '');
+const hasFmt = t => /\*\*[^\n]+?\*\*|\[(rot|orange|gruen|blau|violett)\]/.test(t || '');
 const CHARS = [
   ['Griechisch', 'α β γ δ ε ζ η θ ι κ λ μ ν ξ π ρ σ τ υ φ χ ψ ω Γ Δ Θ Λ Π Σ Φ Ψ Ω'],
   ['Mathe und Statistik', '± × ÷ · = ≠ ≈ ≡ < > ≤ ≥ ∞ √ ∛ ∑ ∏ ∫ ∂ ∆ ∝ % ‰ ° ′ ″ ¹ ² ³ ⁴ ⁿ ⁻ ₀ ₁ ₂ ₃ ₙ ½ ⅓ ¼ ¾ x̄ ȳ p̂ μ̂ σ̂ r² η² χ² ∈ ∉ ∅ ∩ ∪ ⊂ ⊆ ∀ ∃ ¬ ∧ ∨'],
@@ -741,6 +744,7 @@ function hydrate(root){
   root.querySelectorAll('img[data-thumb]:not([src])').forEach(async im => { const r = await mediaURL(im.dataset.thumb); if (r) im.src = r.url });
   root.querySelectorAll('textarea.grow-ta').forEach(autoGrow);
   root.querySelectorAll('textarea.fmt').forEach(updatePreview);
+  placeFmtBar(root);
   root.querySelectorAll('[data-mid]:not([data-ready])').forEach(async el => {
     el.dataset.ready = '1';
     const r = await mediaURL(el.dataset.mid);
@@ -764,18 +768,36 @@ function hydrate(root){
 /* ---------- Werkzeugleiste für Textformatierung ---------- */
 let fmtTarget = null;
 const fmtAnchor = ta => ta.parentElement && ta.parentElement.matches('.opt-head, .kp-ed-top') ? ta.parentElement : ta;
-function showFmtBar(ta){
-  fmtTarget = ta;
+/* Eine feste Leiste oben im Formular (bleibt beim Scrollen sichtbar). Sie wandert nicht mehr von Feld zu Feld,
+   deshalb verschiebt sich der Text beim Antippen nicht mehr – sonst traf die Markierung auf iPhone/iPad den falschen Text. */
+function fmtBarEl(){
   let bar = document.getElementById('fmt-bar');
   if (!bar) {
     bar = document.createElement('div'); bar.id = 'fmt-bar'; bar.className = 'fmt-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Formatierung');
     bar.innerHTML = `<button type="button" data-action="fmt-bold" aria-label="Fett">F</button><span class="sep"></span>`
       + FMT_COLORS.map(([c, n]) => `<button type="button" class="dotc" style="--cc:var(--c-${c})" data-action="fmt-color" data-c="${c}" aria-label="Farbe ${n}"></button>`).join('')
-      + `<span class="sep"></span><button type="button" data-action="fmt-chars" aria-label="Sonderzeichen">Ω</button>`;
+      + `<span class="sep"></span><button type="button" data-action="fmt-chars" aria-label="Sonderzeichen">Ω</button><span class="fmt-hint">Text markieren, dann tippen</span>`;
   }
-  const a = fmtAnchor(ta);
-  if (bar.nextElementSibling !== a) a.before(bar);
+  return bar;
 }
+function placeFmtBar(root){
+  const first = root.querySelector('textarea.fmt'); if (!first) return;
+  const host = first.closest('form') || root, bar = fmtBarEl();
+  if (host.firstElementChild !== bar) host.prepend(bar);
+  if (!fmtTarget || !document.body.contains(fmtTarget)) { fmtTarget = null; bar.classList.add('idle') }
+}
+function showFmtBar(ta){
+  fmtTarget = ta; const bar = fmtBarEl(); bar.classList.remove('idle');
+  if (!document.body.contains(bar)) placeFmtBar(ta.closest('form') || ta.parentElement);
+}
+/* Letzte Markierung merken: Safari auf iPhone/iPad verliert sie beim Tippen auf die Leiste */
+let fmtSel = null;
+const rememberSel = () => { const a = document.activeElement; if (a && a.matches && a.matches('textarea.fmt')) fmtSel = {ta:a, s:a.selectionStart, e:a.selectionEnd} };
+document.addEventListener('selectionchange', rememberSel);
+document.addEventListener('select', rememberSel, true);
+document.addEventListener('keyup', rememberSel, true);
+document.addEventListener('pointerup', rememberSel, true);
+document.addEventListener('input', rememberSel, true);
 function updatePreview(ta){
   const a = fmtAnchor(ta);
   let pv = a.nextElementSibling && a.nextElementSibling.classList.contains('fmt-prev') ? a.nextElementSibling : null;
@@ -786,13 +808,18 @@ function updatePreview(ta){
 }
 function fmtWrap(a, b){
   const ta = fmtTarget; if (!ta || !document.body.contains(ta)) return;
-  const s0 = ta.selectionStart, e0 = ta.selectionEnd, v = ta.value, sel = v.slice(s0, e0);
+  let s0 = ta.selectionStart, e0 = ta.selectionEnd;
+  const live = document.activeElement === ta && s0 !== e0;
+  if (!live && fmtSel && fmtSel.ta === ta && fmtSel.e <= ta.value.length) { s0 = fmtSel.s; e0 = fmtSel.e }
+  const v = ta.value, sel = v.slice(s0, e0);
   if (sel.length >= a.length + b.length && sel.startsWith(a) && sel.endsWith(b)) ta.setRangeText(sel.slice(a.length, sel.length - b.length), s0, e0, 'select');
   else if (s0 !== e0 && v.slice(s0 - a.length, s0) === a && v.slice(e0, e0 + b.length) === b) ta.setRangeText(sel, s0 - a.length, e0 + b.length, 'select');
   else if (s0 === e0) { ta.setRangeText(a + b, s0, e0, 'end'); ta.selectionStart = ta.selectionEnd = s0 + a.length }
+  else if (a === '**' && sel.includes('\n')) ta.setRangeText(sel.split('\n').map(l => l.trim() ? l.replace(/^(\s*)(.*?)(\s*)$/, `$1${a}$2${b}$3`) : l).join('\n'), s0, e0, 'select');
   else ta.setRangeText(a + sel + b, s0, e0, 'select');
   ta.dispatchEvent(new Event('input', {bubbles:true}));
-  ta.focus();
+  ta.focus({preventScroll:true});
+  fmtSel = {ta, s:ta.selectionStart, e:ta.selectionEnd};
 }
 function charsSheet(){
   if (!fmtTarget) return;
@@ -3262,7 +3289,8 @@ const actions = {
   'fmt-chars': () => charsSheet(),
   'ins-char': el => {
     const ta = fmtTarget; if (!ta || !document.body.contains(ta)) return;
-    ta.setRangeText(el.dataset.c, ta.selectionStart, ta.selectionEnd, 'end');
+    const ss = fmtSel && fmtSel.ta === ta ? fmtSel : {s:ta.selectionStart, e:ta.selectionEnd};
+    ta.setRangeText(el.dataset.c, ss.s, ss.e, 'end'); fmtSel = {ta, s:ta.selectionStart, e:ta.selectionEnd};
     ta.dispatchEvent(new Event('input', {bubbles:true}));
     el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 250);
   },
