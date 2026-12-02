@@ -647,6 +647,11 @@ const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' 
 const isIPhone = /iPhone|iPod/.test(ua);
 const isMac = !isIOS && /Macintosh/.test(ua);
 const isSafari = /Safari/.test(ua) && !/Chrome|CriOS|FxiOS|EdgiOS|Edg\//.test(ua);
+const isWin = /Windows/.test(ua), isAndroid = /Android/.test(ua);
+const isEdge = /Edg\//.test(ua), isChrome = /Chrome\//.test(ua) && !isEdge && !/OPR\//.test(ua), isFirefox = /Firefox\//.test(ua);
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (state.view.name === 'home') render() });
+window.addEventListener('appinstalled', () => { installEvt = null; ls.set('hint-closed', '1'); if (state.view.name === 'home') render() });
 const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const ls = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch {} }, rm(k){ try { localStorage.removeItem(k) } catch {} } };
 
@@ -908,9 +913,15 @@ function installHint(){
   if (isIOS && isSafari) txt = `<b>Als App installieren:</b> Tippe in Safari auf «Teilen» und dann auf «Zum Home-Bildschirm».`;
   else if (isIOS) txt = `<b>Als App installieren:</b> Öffne diese Seite in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm».`;
   else if (isMac && isSafari) txt = `<b>Als App installieren:</b> Wähle in Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».`;
-  else if (isMac) txt = `<b>Als App installieren:</b> Öffne diese Seite in Safari und wähle «Ablage» → «Zum Dock hinzufügen».`;
-  else txt = `<b>Als App installieren:</b> Öffne diese Seite in Safari und füge sie zum Home-Bildschirm bzw. zum Dock hinzu.`;
-  return `<div class="hint-box"><p>${txt} Lege deine Karten erst danach in der installierten App an: Sie hat einen eigenen Speicher, getrennt vom Browser.</p>
+  else if (isAndroid) txt = `<b>Als App installieren:</b> Tippe in Chrome oben rechts auf «⋮» und dann auf «App installieren» bzw. «Zum Startbildschirm hinzufügen».`;
+  else if (isEdge) txt = `<b>Als App installieren:</b> Klicke in Edge oben rechts auf «…» → «Apps» → «Diese Website als App installieren». Danach findest du die App im Startmenü${isWin ? ' und kannst sie an die Taskleiste anheften' : ''}.`;
+  else if (isChrome) txt = `<b>Als App installieren:</b> Klicke in Chrome rechts in der Adressleiste auf das Installieren-Symbol (Bildschirm mit Pfeil) oder im Menü «⋮» auf «Streamen, speichern und teilen» → «Seite als App installieren».${isWin ? ' Danach findest du die App im Startmenü.' : ''}`;
+  else if (isMac) txt = `<b>Als App installieren:</b> Öffne diese Seite in Safari und wähle «Ablage» → «Zum Dock hinzufügen». In Chrome geht es auch über das Installieren-Symbol in der Adressleiste.`;
+  else if (isWin) txt = `<b>Als App installieren:</b> Öffne diese Seite in <b>Microsoft Edge</b> oder <b>Google Chrome</b>${isFirefox ? ' (Firefox kann keine Apps installieren)' : ''}. Dort kannst du sie als App installieren; sie erscheint dann im Startmenü.`;
+  else txt = `<b>Als App installieren:</b> Öffne diese Seite in Safari, Edge oder Chrome und installiere sie als App bzw. füge sie zum Home-Bildschirm hinzu.`;
+  const own = isIOS || (isMac && isSafari);
+  return `<div class="hint-box"><div style="flex:1;min-width:0"><p style="margin:0">${txt}${own ? ' Lege deine Karten erst danach in der installierten App an: Sie hat einen eigenen Speicher, getrennt vom Browser.' : ''}</p>
+    ${installEvt ? `<button class="btn primary" data-action="install-app" style="margin-top:10px">Jetzt installieren</button>` : ''}</div>
     <button class="icon-btn" data-action="close-hint" aria-label="Hinweis schliessen">${I.close}</button></div>`;
 }
 
@@ -2781,10 +2792,16 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v21';
+const APP_VERSION = 'v22';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
+    <p><b>Windows:</b> Öffne die Adresse in <b>Microsoft Edge</b> oder <b>Google Chrome</b> (Firefox kann keine Apps installieren).</p>
+    <ul><li><b>Edge:</b> oben rechts auf «…» klicken → «Apps» → «Diese Website als App installieren».</li>
+    <li><b>Chrome:</b> rechts in der Adressleiste auf das Installieren-Symbol (Bildschirm mit Pfeil) klicken, oder Menü «⋮» → «Streamen, speichern und teilen» → «Seite als App installieren».</li></ul>
+    <p>Danach findest du die App im <b>Startmenü</b>. Mit Rechtsklick → «An Taskleiste anheften» hast du sie immer griffbereit. Sie öffnet sich in einem eigenen Fenster wie ein normales Programm.</p>
+    <p><b>Android:</b> In Chrome oben rechts «⋮» → «App installieren» bzw. «Zum Startbildschirm hinzufügen».</p>
+    <p>Damit deine Karten auf allen Geräten gleich sind, meldest du dich überall mit demselben Konto an (siehe «Auf allen Geräten»).</p>
     <p>Die App funktioniert auch ohne Internet. Neue Versionen lädt sie von selbst, wenn du sie ein- bis zweimal neu öffnest.</p>`},
   {id:'subjects', t:'Fächer und Vorlesungen', go:'new-subject', g:'Fach anlegen', b:`<p>Alles ist nach <b>Fächern</b> geordnet, zum Beispiel «History of Psychology». Ein neues Fach legst du auf der Startseite mit dem Plus an.</p>
     <p>Innerhalb eines Fachs kannst du <b>Vorlesungen</b> anlegen («+ Vorlesung»). Die Kacheln oben auf der Fachseite sind Filter: Tippst du auf eine Vorlesung, siehst du nur deren Karten, Lektionen und Videos.</p>
@@ -3488,6 +3505,7 @@ const actions = {
   'sheet-no': () => closeSheet(false),
   'sheet-yes': () => closeSheet(true),
   'help': () => go({name:'help'}),
+  'install-app': async () => { if (!installEvt) return; const e = installEvt; installEvt = null; try { await e.prompt(); await e.userChoice } catch {} render() },
   'settings': () => go({name:'settings'}),
   'help-go': el => helpGo(el.dataset.go),
   'tour': () => tourSheet(0),
