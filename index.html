@@ -744,7 +744,7 @@ function hydrate(root){
   root.querySelectorAll('img[data-thumb]:not([src])').forEach(async im => { const r = await mediaURL(im.dataset.thumb); if (r) im.src = r.url });
   root.querySelectorAll('textarea.grow-ta').forEach(autoGrow);
   root.querySelectorAll('textarea.fmt').forEach(updatePreview);
-  placeFmtBar(root);
+  placeFmtBar(root); noAutocorrect(root);
   root.querySelectorAll('[data-mid]:not([data-ready])').forEach(async el => {
     el.dataset.ready = '1';
     const r = await mediaURL(el.dataset.mid);
@@ -839,8 +839,17 @@ function toast(msg){
   document.body.appendChild(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 2600);
 }
 let modalResolve = null;
+/* Keine automatische Korrektur (iPhone/iPad ersetzte z. B. «strebt» durch «street»). Rechtschreibprüfung bleibt:
+   falsche Wörter werden unterstrichen, Vorschläge erscheinen über der Tastatur, ersetzt wird nur, wenn man selbst tippt. */
+function noAutocorrect(root){
+  root.querySelectorAll('textarea, input[type=text], input[type=search], input:not([type])').forEach(el => {
+    if (!el.hasAttribute('autocorrect')) el.setAttribute('autocorrect', 'off');
+  });
+}
+document.addEventListener('focusin', e => { const t = e.target; if (t && t.matches && t.matches('textarea, input[type=text], input[type=search]') && !t.hasAttribute('autocorrect')) t.setAttribute('autocorrect', 'off') }, true);
 function openSheet(html){
   layer.innerHTML = `<div class="overlay" data-action="close-sheet"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+  noAutocorrect(layer);
   const f = layer.querySelector('[autofocus]'); if (f && !isIOS) f.focus();
 }
 function closeSheet(val){ layer.innerHTML = ''; if (blkDelRes) { const r = blkDelRes; blkDelRes = null; r(val || null) } if (modalResolve) { const r = modalResolve; modalResolve = null; r(val) } }
