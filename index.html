@@ -297,6 +297,29 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .check-row.on .box{background:var(--accent);border-color:var(--accent)}
 .check-row.on .box::after{content:"";width:9px;height:5px;border:2.5px solid var(--accent-ink);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .check-row:disabled{opacity:.5;cursor:default}
+.help-btn{color:var(--accent)}
+.set-h{font-size:14px;text-transform:none;color:var(--muted);margin:18px 4px 8px;font-weight:600}
+.set-group{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.set-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:14px 16px;border-top:1px solid var(--line);font-size:16px}
+.set-row:first-child{border-top:0}.set-row>svg:first-child{width:24px;height:24px;flex:none;color:var(--accent)}
+.set-row>span{flex:1;display:grid;gap:2px;min-width:0}.set-row>svg:last-child{width:16px;height:16px;color:var(--muted);flex:none}@media (max-width:400px){.hide-xs{display:none}}.help-btn svg{width:24px;height:24px}
+.help-head h1{margin:0 0 6px}.help-head p{margin:0 0 14px}
+.help-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.help-tools input{flex:1 1 220px;min-width:0}
+.help-list{display:grid;gap:10px}
+.help-item{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.help-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;font-weight:700;font-size:17px;cursor:pointer}
+.help-item summary::-webkit-details-marker{display:none}
+.help-item summary svg{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .2s}
+.help-item[open] summary svg{transform:rotate(90deg)}
+.help-body{padding:0 18px 16px;line-height:1.55}.help-body p{margin:0 0 10px}.help-body ul{margin:0 0 10px;padding-left:20px}.help-body li{margin:0 0 6px}
+.help-body code{background:var(--surface2);padding:1px 5px;border-radius:5px;font-size:.92em}
+.help-body .btn{margin-top:4px}.help-body .btn svg{width:16px;height:16px}
+.tour{display:grid;justify-items:center;text-align:center;gap:6px}
+.tour-art{width:96px;height:96px;border-radius:28px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:6px 0 8px}
+.tour-art>svg{width:44px;height:44px}.tour-art .deck-art{transform:scale(.42)}.tour-art{overflow:hidden}
+.tour h2{margin:0}.tour p{margin:0 0 6px;max-width:420px}
+.tour-dots{display:flex;gap:7px;margin:6px 0 4px}.tour-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tour-dots i.on{background:var(--accent);width:20px;border-radius:4px}
+.tour .sheet-actions{width:100%}
 .org{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
 .org-b{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;color:var(--ink);min-width:0}
 .org-b>svg{width:26px;height:26px;flex:none;color:var(--accent)}.org-b>span{display:grid;gap:2px;min-width:0}
@@ -667,6 +690,8 @@ const num = (n, lang) => String(n).replace('.', L[lang].dec);
 
 /* Symbole */
 const I = {
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2v.1"/></svg>',
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg>',
   target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></svg>',
@@ -865,7 +890,7 @@ function ask({title, text, ok='OK', danger=false}){
 function go(view){
   if (view.name === 'subject' && view.lec === undefined && state.lastSubj && state.lastSubj.id === view.id) view.lec = state.lastSubj.lec;
   state.view = view; state.err = '';
-  if (state.pendingReload && ['home','subject','stats','day','todos'].includes(view.name)) { state.pendingReload = false; load().then(() => { render(); window.scrollTo(0, 0) }); return }
+  if (state.pendingReload && ['home','subject','stats','day','todos','help','settings'].includes(view.name)) { state.pendingReload = false; load().then(() => { render(); window.scrollTo(0, 0) }); return }
   render(); window.scrollTo(0, 0);
 }
 
@@ -873,7 +898,7 @@ function go(view){
 function render(){
   const v = state.view.name;
   ({home:viewHome, subject:viewSubject, edit:viewEdit, learn:viewLearn, done:viewDone, exam:viewExam, 'exam-result':viewExamResult,
-    lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos})[v]();
+    lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos, help:viewHelp, settings:viewSettings})[v]();
   hydrate(mainEl);
 }
 
@@ -892,8 +917,10 @@ function installHint(){
 function viewHome(){
   barEl.innerHTML = `<div class="bar-in"><div class="bar-title brand"><span class="brand-mark"></span>Karteikarten</div>
     <button class="btn ghost sync-btn" data-action="account" data-s="${state.sync.status}" aria-label="Synchronisierung">${I.cloud}<span id="sync-ind">${syncLabel()}</span></button>
-    <button class="btn ghost" data-action="backup" style="color:var(--accent)">${I.box}Import</button></div>`;
+    <button class="btn ghost" data-action="backup" style="color:var(--accent)" aria-label="Import und Backup">${I.box}<span class="hide-xs">Import</span></button>
+    <button class="icon-btn help-btn" data-action="settings" aria-label="Einstellungen">${I.gear}</button></div>`;
   const s = state.subjects;
+  if (!s.length && !ls.get('tour-done')) { ls.set('tour-done', '1'); setTimeout(() => { if (state.view.name === 'home' && !layer.innerHTML) tourSheet(0) }, 350) }
   if (!s.length) {
     mainEl.innerHTML = installHint() + homeOrg() + `<div class="empty"><div class="deck-art"><i></i><i></i><i></i></div>
       <h1>Willkommen</h1><p>Lege zuerst ein Fach an, zum Beispiel «Biologische Psychologie». Darin sammelst du deine Karten.</p>
@@ -2753,6 +2780,110 @@ function planTodo(id){
   blockSheet({date: t.due && t.due > dayKey() ? dayKey() : dayKey(), start:m, end:Math.min(1440, m + 60), title:t.title, type, sid:t.sid, lec:t.lec, todoId:t.id});
 }
 
+/* ---------- Hilfe und Einführung ---------- */
+const APP_VERSION = 'v21';
+const HELP = [
+  {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
+    <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
+    <p>Die App funktioniert auch ohne Internet. Neue Versionen lädt sie von selbst, wenn du sie ein- bis zweimal neu öffnest.</p>`},
+  {id:'subjects', t:'Fächer und Vorlesungen', go:'new-subject', g:'Fach anlegen', b:`<p>Alles ist nach <b>Fächern</b> geordnet, zum Beispiel «History of Psychology». Ein neues Fach legst du auf der Startseite mit dem Plus an.</p>
+    <p>Innerhalb eines Fachs kannst du <b>Vorlesungen</b> anlegen («+ Vorlesung»). Die Kacheln oben auf der Fachseite sind Filter: Tippst du auf eine Vorlesung, siehst du nur deren Karten, Lektionen und Videos.</p>
+    <p>Mit dem <b>Stift</b> bei den Vorlesungen kannst du sie umbenennen, ordnen oder löschen. Mit «Auswählen» verschiebst du mehrere Karten in eine andere Vorlesung.</p>`},
+  {id:'cards', t:'Karten erstellen', go:'help-card', g:'Neue Karte', b:`<p>Auf der Fachseite tippst du auf «Neue Karte» und wählst den Kartentyp:</p>
+    <ul><li><b>Karteikarte:</b> Frage vorne, Antwort hinten.</li>
+    <li><b>Single Choice:</b> genau eine Antwort ist richtig.</li>
+    <li><b>Multiple Choice:</b> eine oder mehrere Antworten sind richtig.</li>
+    <li><b>K-prim:</b> vier Aussagen, jede ist richtig oder falsch. Alle vier richtig gibt 1 Punkt, drei richtig 0,5 Punkte, sonst 0.</li></ul>
+    <p>Zu jeder Antwort kannst du eine <b>Erklärung</b> schreiben, warum sie richtig oder falsch ist. Du wählst die Sprache der Karte (Deutsch oder Englisch) und kannst <b>Anhänge</b> hinzufügen: Fotos, Videos oder PDF.</p>
+    <p>Eine bestehende Karte änderst du mit dem <b>Stift</b> in der Kartenliste. Eine Karteikarte lässt sich mit «In Choice-Frage umwandeln» zu einer Choice-Frage machen.</p>`},
+  {id:'format', t:'Text formatieren', go:null, b:`<p>Beim Schreiben steht oben eine Leiste: <b>F</b> macht fett, die farbigen Punkte färben den Text, <b>Ω</b> fügt Sonderzeichen ein.</p>
+    <p>Markiere zuerst den Text und tippe dann auf den Knopf. Im Feld siehst du Zeichen wie <code>**fett**</code> oder <code>[rot]…[/rot]</code>, darunter in der <b>Vorschau</b>, wie es aussieht.</p>
+    <p>Fett gilt immer nur innerhalb einer Zeile. Steht irgendwo ein einzelnes <code>**</code> zu viel, bleibt es einfach als Sternchen sichtbar und du kannst es löschen.</p>`},
+  {id:'learn', t:'Lernen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Lernen starten»</b>. Du wählst, welche Vorlesungen und welche Fragetypen du üben willst, zum Beispiel nur K-prim.</p>
+    <p>Bei Karteikarten tippst du auf die Karte, um sie umzudrehen, dann auf <b>«Gewusst»</b> oder <b>«Nochmal üben»</b>. Bei Choice-Fragen wählst du deine Antworten und tippst auf «Prüfen». Karten, die du nochmal üben willst, kommen ein paar Karten später wieder.</p>
+    <p><b>Weiterlernen:</b> Hörst du mittendrin auf, merkt sich die App die Stelle. Beim nächsten «Lernen starten» steht oben «Weiterlernen, wo du aufgehört hast». Mit «Von vorne» beginnst du neu.</p>`},
+  {id:'exam', t:'Prüfungsmodus', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Mit «Prüfung starten» übst du wie in einem echten Test: Du beantwortest alle Fragen, erst am Ende gibt es die Auswertung mit Punkten und Erklärungen. Mit «Fehler nochmal prüfen» übst du nur die falschen Fragen.</p>
+    <p>Karteikarten bewertest du in der Prüfung selbst.</p>`},
+  {id:'lessons', t:'Lektionen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Eine Lektion ist wie ein Kapitel in einer Theorie-App: Text zum Lesen, dazwischen Fragen. Du kannst Lektionen selbst schreiben oder als Datei importieren. Mit dem Stift ordnest du eine Lektion einer Vorlesung zu.</p>`},
+  {id:'videos', t:'Videos', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Jedes Fach hat einen Bereich <b>Videos</b>. Du kannst einen <b>Link</b> einfügen (YouTube wird direkt in der App abgespielt, andere Links öffnen sich) oder eine <b>Videodatei</b> von deinem Gerät hinzufügen. Dateien bis 50 MB werden mit deinen anderen Geräten geteilt, grössere bleiben nur auf diesem Gerät.</p>
+    <p>Mit dem Haken markierst du ein Video als gesehen.</p>`},
+  {id:'plan', t:'Prüfungsplan', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Prüfungsplan erstellen»</b>. Du gibst Name und Datum des Tests ein, welche Vorlesungen drankommen, an welchen Wochentagen du lernst und wie viele Tage du vor dem Test nur wiederholen willst.</p>
+    <p>Die App verteilt die Vorlesungen auf die Tage, grosse Vorlesungen bekommen mehr Tage. Sie zeigt dir, ob du <b>im Plan, voraus oder im Rückstand</b> bist, und dein <b>Tagesziel</b>. Eine Karte zählt als erledigt, sobald du sie einmal gewusst bzw. ganz richtig beantwortet hast.</p>
+    <p>Knöpfe: «Heute lernen» startet die richtige Vorlesung, «Ganzer Plan» zeigt die Tage, «Lernzeiten einplanen» setzt Lernblöcke in deinen Kalender, «Aufgaben erstellen» legt To-dos pro Vorlesung an.</p>`},
+  {id:'day', t:'Tagesplan und Woche', go:'day', g:'Tagesplan öffnen', b:`<p>Der Tagesplan sieht aus wie ein Kalender. Oben wechselst du zwischen <b>Tag</b> und <b>Woche</b>.</p>
+    <ul><li><b>Neuer Block:</b> auf eine freie Stelle oder auf + tippen. Titel selbst schreiben oder einen Vorschlag antippen, dazu Art, Fach, Vorlesung und Zeit. Auf Wunsch «jede Woche wiederholen».</li>
+    <li><b>Verschieben:</b> Block halten und ziehen. Mit dem Griff unten änderst du die Dauer. Kurz antippen öffnet ihn zum Bearbeiten.</li>
+    <li><b>Abhaken:</b> Kreis links im Block. Erledigtes wird grau.</li>
+    <li><b>Starten:</b> «Lernen» öffnet die Vorlesung dort, wo du aufgehört hast; bei Videos startet das Video.</li>
+    <li><b>Zielscheibe oben:</b> Vorschläge aus deinem Prüfungsplan.</li></ul>
+    <p>Lernblöcke zeigen ihren Fortschritt («4 von 6 Karten heute») und haken sich selbst ab, wenn das Ziel erreicht ist. Am Testtag steht oben ein rotes Band.</p>`},
+  {id:'todos', t:'To-dos', go:'todos', g:'To-dos öffnen', b:`<p>Hier schreibst du auf, was du noch machen musst. Tippst du auf eine Aufgabe, kannst du Fach, Vorlesung, Frist und Notiz ergänzen. Die Liste ist nach Fristen geordnet.</p>
+    <p>Mit dem <b>Kalender-Symbol</b> setzt du eine Aufgabe als Block in den Tagesplan. Hakst du den Block ab, ist auch die Aufgabe erledigt.</p>`},
+  {id:'stats', t:'Statistik und Fortschritt', go:'stats', g:'Statistik öffnen', b:`<p>Die Statistik zeigt, wie viele Karten <b>sicher</b>, <b>am Üben</b> oder <b>neu</b> sind, deine Erfolgsquote, deine Lernserie und die letzten 7 Tage.</p>
+    <p>Den Fortschritt kannst du zurücksetzen: für ein Fach auf der Fachseite unter «Fortschritt» oder für alles in der Statistik. Karten und Lektionen bleiben dabei erhalten.</p>`},
+  {id:'sync', t:'Auf allen Geräten (Synchronisieren)', go:'account', g:'Anmelden', b:`<p>Tippe auf der Startseite auf die <b>Wolke</b> und erstelle ein Konto mit E-Mail und Passwort. Danach melde dich auf jedem Gerät mit demselben Konto an. Karten, Fortschritt, Pläne, Tagesplan und To-dos sind dann überall gleich.</p>
+    <p>Ohne Anmeldung bleiben deine Daten nur auf diesem einen Gerät. Niemand sonst sieht deine Karten.</p>`},
+  {id:'backup', t:'Backup und Import', go:'backup', g:'Import öffnen', b:`<p>Über <b>«Import»</b> auf der Startseite erstellst du ein <b>Backup</b>: eine Datei (.kartei) mit all deinen Karten, Anhängen und Fortschritt. Bewahre sie an einem sicheren Ort auf.</p>
+    <p>Bekommst du eine .kartei-Datei, zum Beispiel Karten von einer Freundin, importierst du sie ebenfalls über «Import». Fächer mit gleichem Namen werden zusammengeführt, doppelte Karten nicht nochmals angelegt.</p>`},
+];
+function viewSettings(){
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="home">${I.back}Fächer</button><div class="bar-title center">Einstellungen</div><span style="width:72px"></span></div>`;
+  const row = (act, icon, t, sub) => `<button class="set-row" data-action="${act}">${I[icon]}<span><b>${t}</b>${sub ? `<span class="small muted">${sub}</span>` : ''}</span>${I.chev}</button>`;
+  mainEl.innerHTML = `<h1 style="margin:0 0 14px">Einstellungen</h1>
+    <h2 class="set-h">Hilfe</h2><div class="set-group">
+      ${row('help', 'help', 'Anleitung', 'Hier tippen: So funktioniert die App – alle Bereiche erklärt')}
+      ${row('tour', 'play', 'Einführung ansehen', 'Die kurze Tour vom ersten Start')}</div>
+    <h2 class="set-h">Daten</h2><div class="set-group">
+      ${row('account', 'cloud', 'Konto und Synchronisieren', (() => { const se = session.get(); return se ? 'Angemeldet' + (se.user && se.user.email ? ': ' + esc(se.user.email) : '') : 'Nicht angemeldet – Daten nur auf diesem Gerät' })())}
+      ${row('backup', 'box', 'Backup und Import', '.kartei-Dateien sichern und einlesen')}
+      ${row('stats', 'list', 'Statistik und Fortschritt', 'Lernstand ansehen oder zurücksetzen')}</div>
+    <p class="small muted" style="text-align:center;margin:22px 0 0">Version ${esc(APP_VERSION)}</p>`;
+}
+function viewHelp(){
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="settings">${I.back}Einstellungen</button><div class="bar-title center">Anleitung</div><span style="width:72px"></span></div>`;
+  const q = (state.view.q || '').trim().toLowerCase();
+  const hit = h => !q || (h.t + ' ' + h.b.replace(/<[^>]+>/g, ' ')).toLowerCase().includes(q);
+  const list = HELP.filter(hit);
+  mainEl.innerHTML = `<div class="help-head"><h1>So funktioniert die App</h1>
+      <p class="muted">Tippe auf ein Thema, um es aufzuklappen. Mit «Ausprobieren» springst du direkt an die richtige Stelle.</p>
+      <div class="help-tools"><input type="search" id="help-q" placeholder="Suchen, z. B. K-prim oder Backup" value="${esc(state.view.q || '')}" aria-label="Anleitung durchsuchen" autocomplete="off">
+      <button class="btn" data-action="tour">${I.play}Einführung ansehen</button></div></div>
+    ${list.length ? `<div class="help-list">${list.map(h => `<details class="help-item" ${q || state.view.open === h.id ? 'open' : ''} data-id="${h.id}"><summary>${esc(h.t)}${I.chev}</summary>
+      <div class="help-body">${h.b}${h.go ? `<button class="btn" data-action="help-go" data-go="${h.go}">${esc(h.g)}${I.chev}</button>` : ''}</div></details>`).join('')}</div>`
+      : `<p class="muted">Nichts gefunden. Versuche ein anderes Wort.</p>`}`;
+}
+function helpGo(target){
+  if (target === 'help-card' || target === 'help-subject') {
+    if (!state.subjects.length) return newSubjectSheet();
+    if (target === 'help-subject' && state.subjects.length > 1) return go({name:'home'});
+    return go({name:'subject', id:state.subjects[0].id});
+  }
+  if (target === 'day') return go({name:'day', date:dayKey()});
+  if (target === 'todos') return go({name:'todos'});
+  if (target === 'stats') return go({name:'stats'});
+  if (target === 'new-subject') { go({name:'home'}); return newSubjectSheet() }
+  if (target === 'account') { go({name:'home'}); return accountSheet() }
+  if (target === 'backup') { go({name:'home'}); return backupSheet() }
+}
+/* Einführung beim ersten Öffnen */
+const TOUR = [
+  {i:'deck', t:'Willkommen', p:'Hier lernst du mit eigenen Karteikarten und Choice-Fragen, planst deine Prüfungen und behältst deinen Tag im Blick.'},
+  {i:'plus', t:'Fächer und Karten', p:'Lege ein Fach an, darin Vorlesungen und deine Karten: Karteikarte, Single Choice, Multiple Choice oder K-prim, mit Erklärungen und Bildern.'},
+  {i:'play', t:'Lernen', p:'Mit «Lernen starten» wählst du Vorlesungen und Fragetypen. Hörst du mittendrin auf, macht die App beim nächsten Mal dort weiter.'},
+  {i:'cal', t:'Planen', p:'Der Prüfungsplan verteilt den Stoff bis zum Test. Im Tagesplan und in den To-dos planst du, wann du was machst.'},
+  {i:'cloud', t:'Auf allen Geräten', p:'Melde dich über die Wolke auf der Startseite an, dann sind deine Karten auf iPhone, iPad und Mac gleich. Die ganze Anleitung findest du jederzeit über das Zahnrad oben unter «Einstellungen».'},
+];
+let tourStep = 0;
+function tourSheet(step){
+  tourStep = Math.max(0, Math.min(TOUR.length - 1, step || 0)); const s = TOUR[tourStep], last = tourStep === TOUR.length - 1;
+  openSheet(`<div class="tour">
+    <div class="tour-art">${s.i === 'deck' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3h9A2.5 2.5 0 0 1 21 5.5v9a2.5 2.5 0 0 1-2.5 2.5H16M6.5 12h6M6.5 15.5h4"/></svg>' : I[s.i]}</div>
+    <h2>${s.t}</h2><p>${s.p}</p>
+    <div class="tour-dots" aria-label="Schritt ${tourStep + 1} von ${TOUR.length}">${TOUR.map((_, k) => `<i class="${k === tourStep ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="sheet-actions">${tourStep ? `<button class="btn" data-action="tour-step" data-n="${tourStep - 1}">Zurück</button>` : `<button class="btn" data-action="tour-end">Überspringen</button>`}
+      ${last ? `<button class="btn primary" data-action="tour-end">Los geht's</button>` : `<button class="btn primary" data-action="tour-step" data-n="${tourStep + 1}">Weiter</button>`}</div></div>`);
+}
+
 function viewStats(){
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="home">${I.back}Fächer</button><div class="bar-title center">Statistik</div><div style="width:92px"></div></div>`;
   const ov = overall(), days = [];
@@ -3356,6 +3487,12 @@ const actions = {
   'close-sheet': (el, e) => { if (e.target === el) closeSheet(false) },
   'sheet-no': () => closeSheet(false),
   'sheet-yes': () => closeSheet(true),
+  'help': () => go({name:'help'}),
+  'settings': () => go({name:'settings'}),
+  'help-go': el => helpGo(el.dataset.go),
+  'tour': () => tourSheet(0),
+  'tour-step': el => tourSheet(+el.dataset.n),
+  'tour-end': () => { ls.set('tour-done', '1'); closeSheet() },
   'day': () => go({name:'day', date:dayKey()}),
   'cal-mode': el => { ls.set('cal-mode', el.dataset.m); state.view.scrolled = false; render() },
   'week-day': el => { ls.set('cal-mode', 'day'); state.view.date = el.dataset.d; state.view.scrolled = false; render() },
@@ -3447,6 +3584,13 @@ function onBind(e){
   if (b === 'subjectId') { d.lectureId = ''; render() }
 }
 document.addEventListener('input', onBind);
+document.addEventListener('input', e => {
+  if (e.target.id !== 'help-q') return;
+  const q = e.target.value.trim().toLowerCase(); state.view.q = e.target.value;
+  let n = 0;
+  document.querySelectorAll('.help-item').forEach(d => { const ok = !q || d.textContent.toLowerCase().includes(q); d.hidden = !ok; if (ok) n++; d.open = !!q && ok });
+  let em = $('#help-empty'); if (!n && !em) { em = document.createElement('p'); em.id = 'help-empty'; em.className = 'muted'; em.textContent = 'Nichts gefunden. Versuche ein anderes Wort.'; $('.help-list').after(em) } else if (n && em) em.remove();
+});
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'b-sid' && blkDraft) { readBlkInputs(); renderBlockSheet(); return }
