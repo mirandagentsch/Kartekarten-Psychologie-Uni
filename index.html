@@ -298,6 +298,11 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .check-row.on .box::after{content:"";width:9px;height:5px;border:2.5px solid var(--accent-ink);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .check-row:disabled{opacity:.5;cursor:default}
 .help-btn{color:var(--accent)}
+.use-row{display:grid;gap:6px;margin:12px 0}.use-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.use-top span{color:var(--muted);font-size:14px}
+.use-bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.use-bar i{display:block;height:100%;background:var(--good);border-radius:99px}
+.use-row.warn .use-bar i{background:var(--bad)}
+.use-kv{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.use-h{font-size:16px;margin:18px 0 4px}.use-alert{background:var(--bad-soft);color:var(--bad);border-radius:var(--r-sm);padding:10px 12px}
 .set-h{font-size:14px;text-transform:none;color:var(--muted);margin:18px 4px 8px;font-weight:600}
 .set-group{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 .set-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:14px 16px;border-top:1px solid var(--line);font-size:16px}
@@ -2220,9 +2225,10 @@ function planBlock(s){
 }
 function homeOrg(){
   syncPlanTodos(); autoDoneBlocks();
+  const uc = usageCache(), warnUse = usagePct(uc) >= .8 ? `<button class="sugg warn" data-action="usage" style="margin-bottom:14px"><span>${I.box}<span><b>Speicher wird knapp</b><span class="small">${esc(usageSubtitle())}</span></span></span>${I.chev}</button>` : '';
   const today = dayKey(), bl = blocksOn(today), left = bl.filter(b => !blockDone(b, today)).length, nx = bl.find(b => !blockDone(b, today) && b.end > new Date().getHours() * 60 + new Date().getMinutes());
   const open = todosAll().filter(t => !t.done), late = open.filter(t => t.due && t.due <= today).length;
-  return `<div class="org">
+  return warnUse + `<div class="org">
     <button class="org-b" data-action="day">${I.cal}<span><b>Tagesplan</b><span class="small muted">${bl.length ? (left ? (nx ? `Als Nächstes ${hm(nx.start)}: ${esc(blockTitle(nx))}` : `heute noch ${left} offen`) : 'heute alles erledigt') : 'heute nichts geplant'}</span></span></button>
     <button class="org-b" data-action="todos">${I.list}<span><b>To-dos</b><span class="small muted">${open.length ? `${open.length} offen${late ? ` · ${late} fällig` : ''}` : 'nichts offen'}</span></span></button></div>`;
 }
@@ -2792,7 +2798,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v22';
+const APP_VERSION = 'v23';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -2853,8 +2859,44 @@ function viewSettings(){
     <h2 class="set-h">Daten</h2><div class="set-group">
       ${row('account', 'cloud', 'Konto und Synchronisieren', (() => { const se = session.get(); return se ? 'Angemeldet' + (se.user && se.user.email ? ': ' + esc(se.user.email) : '') : 'Nicht angemeldet – Daten nur auf diesem Gerät' })())}
       ${row('backup', 'box', 'Backup und Import', '.kartei-Dateien sichern und einlesen')}
-      ${row('stats', 'list', 'Statistik und Fortschritt', 'Lernstand ansehen oder zurücksetzen')}</div>
+      ${row('stats', 'list', 'Statistik und Fortschritt', 'Lernstand ansehen oder zurücksetzen')}
+      ${row('usage', 'box', 'Speicher', usageSubtitle())}</div>
     <p class="small muted" style="text-align:center;margin:22px 0 0">Version ${esc(APP_VERSION)}</p>`;
+}
+/* Speicher-Anzeige: ruft die Supabase-Funktion usage_overview() auf (einmalig im SQL Editor einzurichten).
+   Alle sehen ihre eigenen Zahlen; die Gesamtzahlen (Datenbank, Dateien, Konten) nur das Admin-Konto. */
+const LIMITS = {db:500 * 1024 * 1024, files:1024 * 1024 * 1024};
+const fmtBytes = n => n < 1024 * 1024 ? `${Math.max(0, Math.round(n / 1024))} KB` : n < 1024 ** 3 ? `${(n / 1024 / 1024).toFixed(n < 10 * 1024 * 1024 ? 1 : 0).replace('.', ',')} MB` : `${(n / 1024 ** 3).toFixed(2).replace(/\.?0+$/, '').replace('.', ',')} GB`;
+const usageCache = () => { try { return JSON.parse(ls.get('usage-cache') || 'null') } catch { return null } };
+const usagePct = u => u && u.admin ? Math.max(u.db_bytes / LIMITS.db, u.files_bytes / LIMITS.files) : 0;
+function usageSubtitle(){
+  const u = usageCache(); if (!u) return 'Wie viel Platz du in Supabase brauchst';
+  return u.admin ? `Datenbank ${fmtBytes(u.db_bytes)} von 500 MB · Dateien ${fmtBytes(u.files_bytes)} von 1 GB` : `Deine Daten: ${fmtBytes((u.my_items_bytes || 0) + (u.my_files_bytes || 0))}`;
+}
+async function usageSheet(){
+  if (!syncConfigured() || !session.get()) return openSheet(`<h2>Speicher</h2><p>Melde dich zuerst über die Wolke an. Der Speicher wird nur für angemeldete Konten angezeigt.</p><div class="sheet-actions"><button class="btn" data-action="sheet-no">Schliessen</button><button class="btn primary" data-action="account">Anmelden</button></div>`);
+  openSheet(`<h2>Speicher</h2><p class="muted">Wird geladen …</p>`);
+  let u;
+  try { const r = await sb('/rest/v1/rpc/usage_overview', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'}); u = await r.json() }
+  catch (e) {
+    const missing = e.status === 404 || /usage_overview|function|PGRST202/i.test(e.message || '');
+    return openSheet(`<h2>Speicher</h2><p>${missing ? 'Die Speicher-Anzeige ist in Supabase noch nicht eingerichtet. Dafür muss die Besitzerin der App einmalig ein kleines Stück Code im SQL Editor von Supabase ausführen.' : 'Der Speicher konnte gerade nicht geladen werden. Prüfe die Internetverbindung und versuche es nochmals.'}</p><p class="small muted">${esc(e.message || '')}</p><div class="sheet-actions"><button class="btn" data-action="sheet-no">Schliessen</button></div>`);
+  }
+  u.at = Date.now(); ls.set('usage-cache', JSON.stringify(u));
+  const bar = (label, used, max, extra) => { const pc = Math.min(100, used / max * 100), warn = pc >= 80;
+    return `<div class="use-row ${warn ? 'warn' : ''}"><div class="use-top"><b>${label}</b><span>${fmtBytes(used)} von ${fmtBytes(max)} · ${pc < 1 ? 'unter 1' : Math.round(pc)} %</span></div><div class="use-bar"><i style="width:${Math.max(pc, .5)}%"></i></div>${extra ? `<span class="small muted">${extra}</span>` : ''}</div>` };
+  openSheet(`<h2>Speicher</h2>
+    ${u.admin ? `<p class="small muted">Kostenloser Supabase-Plan, alle Konten zusammen.</p>
+      ${bar('Datenbank', u.db_bytes, LIMITS.db, 'Karten, Pläne, To-dos und Konten. Etwa 20–30 MB belegt Supabase schon für die Grundeinrichtung.')}
+      ${bar('Dateien', u.files_bytes, LIMITS.files, `${u.files} ${u.files === 1 ? 'Datei' : 'Dateien'} (Fotos, Videos, PDF)`)}
+      <div class="use-kv"><span>Konten</span><b>${u.users}</b></div>
+      ${usagePct(u) >= .8 ? `<p class="use-alert">Der Speicher wird knapp. Lösche nicht mehr benötigte Videodateien oder nutze YouTube-Links statt Dateien.</p>` : ''}` : ''}
+    <h3 class="use-h">Deine eigenen Daten</h3>
+    <div class="use-kv"><span>Karten, Pläne, To-dos</span><b>${fmtBytes(u.my_items_bytes || 0)}</b></div>
+    <div class="use-kv"><span>Dateien (${u.my_files || 0})</span><b>${fmtBytes(u.my_files_bytes || 0)}</b></div>
+    <p class="small muted" style="margin-top:12px">Nicht angezeigt werden die monatlichen Downloads (Egress, 5 GB) und ob das Projekt pausiert ist. Das siehst du im Supabase-Dashboard unter «Usage».</p>
+    <div class="sheet-actions"><button class="btn primary" data-action="sheet-no">Fertig</button></div>`);
+  if (state.view.name === 'settings') render();
 }
 function viewHelp(){
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="settings">${I.back}Einstellungen</button><div class="bar-title center">Anleitung</div><span style="width:72px"></span></div>`;
@@ -3505,6 +3547,7 @@ const actions = {
   'sheet-no': () => closeSheet(false),
   'sheet-yes': () => closeSheet(true),
   'help': () => go({name:'help'}),
+  'usage': () => usageSheet(),
   'install-app': async () => { if (!installEvt) return; const e = installEvt; installEvt = null; try { await e.prompt(); await e.userChoice } catch {} render() },
   'settings': () => go({name:'settings'}),
   'help-go': el => helpGo(el.dataset.go),
