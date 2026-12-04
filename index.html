@@ -32,14 +32,14 @@ LAYOUT: eine ruhige Spalte bis 820px, Kacheln im Raster, auf dem iPhone alles un
   --r:18px; --r-sm:12px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
   --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-  --c-rot:#C9302C; --c-orange:#B86200; --c-gruen:#1E8A5A; --c-blau:#2F5FD0; --c-violett:#7A4CC2;
+  --c-rot:#C9302C; --c-orange:#B86200; --c-gruen:#1E8A5A; --c-blau:#2F5FD0; --c-violett:#7A4CC2; --c-pink:#C2366F; --c-tuerkis:#0F7F7A; --c-grau:#6B6F78;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
   --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#14161B; --surface:#1E2128; --surface2:#23262E; --ink:#ECEDF0; --muted:#9A9EA8; --line:#2E323B;
-    --c-rot:#FF7A6B; --c-orange:#F5A445; --c-gruen:#4CC892; --c-blau:#8FA8FF; --c-violett:#B99CFF;
+    --c-rot:#FF7A6B; --c-orange:#F5A445; --c-gruen:#4CC892; --c-blau:#8FA8FF; --c-violett:#B99CFF; --c-pink:#FF8CBC; --c-tuerkis:#5FD3CB; --c-grau:#A9AEB8;
     --accent:#7D93FF; --accent-ink:#0E1220; --accent-soft:#262E4D;
     --good:#4CC892; --good-soft:#163328; --bad:#FF7A63; --bad-soft:#3A1F1B; --warn-soft:#3A3020;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
@@ -512,7 +512,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .viewer-bar .btn{min-height:40px;font-size:14px;padding:0 12px}
 
 /* Textformatierung */
-.c-rot{color:var(--c-rot)}.c-orange{color:var(--c-orange)}.c-gruen{color:var(--c-gruen)}.c-blau{color:var(--c-blau)}.c-violett{color:var(--c-violett)}
+.c-rot{color:var(--c-rot)}.c-orange{color:var(--c-orange)}.c-gruen{color:var(--c-gruen)}.c-blau{color:var(--c-blau)}.c-violett{color:var(--c-violett)}.c-pink{color:var(--c-pink)}.c-tuerkis{color:var(--c-tuerkis)}.c-grau{color:var(--c-grau)}
 .fmt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;position:sticky;top:calc(var(--st) + 66px);z-index:8;margin:0 0 4px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
 .fmt-bar.idle button{opacity:.45}
 .fmt-hint{font-size:13px;color:var(--muted);margin-left:4px}
@@ -523,6 +523,36 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .fmt-prev{font-size:15px;line-height:1.5;background:var(--surface2);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
 .fmt-prev-l{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .fmt-prev p{margin:0 0 6px}.fmt-prev ul{margin:0;padding-left:20px}
+textarea.fmt{tab-size:3;-moz-tab-size:3}
+.rich{white-space:normal;display:block;text-align:left}
+.rich .fl{display:flex;gap:.45em;padding-left:calc(var(--lv,0) * 1.5em);margin:.08em 0}
+.rich .fb{flex:none;min-width:.9em;color:var(--accent);font-weight:700}
+.rich .ft{flex:1;min-width:0}
+.rich .fh{font-weight:750;font-size:1.13em;margin:.35em 0 .12em;padding-left:calc(var(--lv,0) * 1.5em)}
+.rich .fh:first-child{margin-top:0}
+.rich .fe{height:.55em}
+.rich hr{border:0;border-top:1.5px solid var(--line);margin:.55em 0}
+mark{background:#FAD27A;color:#412402;border-radius:3px;padding:0 .12em}
+@media (prefers-color-scheme:dark){mark{background:#8A6414;color:#FFF3D6}}
+.fsm{font-size:.8em;color:var(--muted)}
+.fbox{border-left:4px solid var(--bx);background:var(--bxb);color:var(--bxt);border-radius:0 10px 10px 0;padding:.4em .75em .5em;margin:.4em 0}
+.fbox>b{display:block;font-size:.8em;letter-spacing:.03em;text-transform:uppercase;margin-bottom:.1em}
+.fb-def{--bx:#639922;--bxb:#EAF3DE;--bxt:#27500A}.fb-bsp{--bx:#378ADD;--bxb:#E6F1FB;--bxt:#0C447C}.fb-mrk{--bx:#E24B4A;--bxb:#FCEBEB;--bxt:#791F1F}.fb-ach{--bx:#EF9F27;--bxb:#FAEEDA;--bxt:#633806}
+@media (prefers-color-scheme:dark){.fb-def{--bxb:#1F2E12;--bxt:#C0DD97}.fb-bsp{--bxb:#14283D;--bxt:#B5D4F4}.fb-mrk{--bxb:#3A1A1A;--bxt:#F7C1C1}.fb-ach{--bxb:#3A2A12;--bxt:#FAC775}}
+.fbox .fb{color:var(--bx)}
+.ftab-w{overflow-x:auto;margin:.4em 0}
+.ftab{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.35}
+.ftab th,.ftab td{border:1px solid var(--line);padding:.35em .55em;text-align:left;vertical-align:top}
+.ftab th{background:var(--surface2);font-weight:700}
+.fmt-bar{flex-wrap:wrap}
+.fmt-bar .dotc-s{display:inline-block;width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--c-rot),var(--c-orange),var(--c-gruen),var(--c-blau),var(--c-violett),var(--c-pink),var(--c-rot));vertical-align:-2px}
+.fmt-bar mark{padding:0 3px}
+.fmt-pop{flex-basis:100%;display:grid;gap:6px;padding:6px 4px 2px;border-top:1px solid var(--line);margin-top:2px}
+.fmt-pop[hidden]{display:none}
+.fp-l{font-size:12.5px;color:var(--muted);font-weight:600}
+.fp-row{display:flex;flex-wrap:wrap;gap:6px}
+.fmt-bar .fp-box{background:var(--bxb);color:var(--bxt);border-color:var(--bx);font-size:14px}
+.tb-grid{display:grid;gap:6px}.tb-grid input{min-width:0;width:100%;padding:8px}.tb-grid input.th{font-weight:700;background:var(--surface2)}
 .chars{display:flex;flex-wrap:wrap;gap:6px}
 .chars button{min-width:44px;height:44px;padding:0 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:20px}
 .chars button.hit{background:var(--accent-soft);border-color:var(--accent)}
@@ -679,16 +709,71 @@ const L = {
     basic:'Flashcard', single:'Single choice', multi:'Multiple choice', kprim:'K-prim', dec:'.',
     reveal:'Reveal answer', next:'Continue', finish:'Finish lesson', lessonDone:'Lesson completed',  selfQ:'Did you know it?', selfYes:'Knew it', selfNo:'Did not know', selfTag:'Self-assessment', unanswered:'Not answered'}
 };
-/* Textformatierung: **fett** und [farbe]Text[/farbe] */
-const FMT_COLORS = [['rot','Rot'],['orange','Orange'],['gruen','Grün'],['blau','Blau'],['violett','Violett']];
+/* Textformatierung (als Text gespeichert, daher Sync/Backup unverändert):
+   inline: **fett**, [k]kursiv[/k], [u]unterstrichen[/u], ==Marker==, ~~durchgestrichen~~, [klein]…[/klein], [hoch]…[/hoch], [tief]…[/tief], [farbe]…[/farbe]
+   Zeilen: Tab = Einrückung (bis 3), «# » Überschrift, «- » Punkt je Ebene (• ◦ ▪), «* » ★, «-> » →, eigene Zeichen • ◦ ▪ ★ → ✓ – ✗, «1. » Nummer, «---» Linie
+   Blöcke: [Definition]/[Beispiel]/[Merke]/[Achtung] … [/…], [Tabelle] Zeilen mit «|» [/Tabelle] */
+const FMT_COLORS = [['rot','Rot'],['orange','Orange'],['gruen','Grün'],['blau','Blau'],['violett','Violett'],['pink','Pink'],['tuerkis','Türkis'],['grau','Grau']];
+const COLOR_RX = 'rot|orange|gruen|blau|violett|pink|tuerkis|grau';
+const BOXES = [['Definition','def'],['Beispiel','bsp'],['Merke','mrk'],['Achtung','ach']];
 const fmtInline = h => {
   h = h.replace(/\*\*([^\n]+?)\*\*/g, '<strong>$1</strong>'); // fett gilt nur innerhalb einer Zeile, damit ein vergessenes ** nicht die nächste Zeile mitnimmt
-  for (let i = 0; i < 3; i++) h = h.replace(/\[(rot|orange|gruen|blau|violett)\]([\s\S]*?)\[\/\1\]/g, '<span class="c-$1">$2</span>');
+  h = h.replace(/==([^\n=][^\n]*?)==/g, '<mark>$1</mark>').replace(/~~([^\n~][^\n]*?)~~/g, '<s>$1</s>');
+  for (let i = 0; i < 3; i++) {
+    h = h.replace(new RegExp(`\\[(${COLOR_RX})\\]([\\s\\S]*?)\\[\\/\\1\\]`, 'g'), '<span class="c-$1">$2</span>');
+    h = h.replace(/\[k\]([\s\S]*?)\[\/k\]/g, '<em>$1</em>').replace(/\[u\]([\s\S]*?)\[\/u\]/g, '<u>$1</u>').replace(/\[klein\]([\s\S]*?)\[\/klein\]/g, '<span class="fsm">$1</span>')
+      .replace(/\[hoch\]([\s\S]*?)\[\/hoch\]/g, '<sup>$1</sup>').replace(/\[tief\]([\s\S]*?)\[\/tief\]/g, '<sub>$1</sub>');
+  }
   return h;
 };
-const fmt = t => fmtInline(esc(t));
-const plain = t => String(t ?? '').replace(/\*\*([^\n]+?)\*\*/g, '$1').replace(/\[\/?(rot|orange|gruen|blau|violett)\]/g, '');
-const hasFmt = t => /\*\*[^\n]+?\*\*|\[(rot|orange|gruen|blau|violett)\]/.test(t || '');
+const BULLET_CH = '•◦▪★→✓–✗➤';
+const RICH_RX = new RegExp(`^(\\t|#{1,3}\\s|[-*]\\s|->\\s|[${BULLET_CH}]\\s|\\d{1,2}[.)]\\s|---\\s*$|\\s*\\[(Definition|Beispiel|Merke|Achtung|Tabelle)\\])`, 'm');
+const needsRich = t => RICH_RX.test(String(t || ''));
+function richLine(line){
+  let lv = 0; while (line[lv] === '\t' && lv < 6) lv++;
+  let r = line.slice(lv); lv = Math.min(lv, 3);
+  if (/^---\s*$/.test(r)) return '<hr>';
+  if (!r.trim()) return '<div class="fe"></div>';
+  let m;
+  if ((m = /^#{1,3}\s+(.*)$/.exec(r))) return `<div class="fh" style="--lv:${lv}">${fmtInline(esc(m[1]))}</div>`;
+  let b = null;
+  if ((m = /^-\s+(.*)$/.exec(r)) && !/^->/.test(r)) { b = ['•','◦','▪','▪'][lv]; r = m[1] }
+  else if ((m = /^->\s+(.*)$/.exec(r))) { b = '→'; r = m[1] }
+  else if ((m = /^\*\s+(.*)$/.exec(r))) { b = '★'; r = m[1] }
+  else if ((m = new RegExp(`^([${BULLET_CH}])\\s+(.*)$`).exec(r))) { b = m[1]; r = m[2] }
+  else if ((m = /^(\d{1,2}[.)])\s+(.*)$/.exec(r))) { b = m[1]; r = m[2] }
+  const t = fmtInline(esc(r));
+  return b ? `<div class="fl" style="--lv:${lv}"><span class="fb">${esc(b)}</span><span class="ft">${t}</span></div>` : `<div class="fl fl0" style="--lv:${lv}"><span class="ft">${t}</span></div>`;
+}
+function richBlock(lines){
+  let out = '', i = 0;
+  while (i < lines.length) {
+    const L = lines[i], bm = /^\s*\[(Definition|Beispiel|Merke|Achtung)\](.*)$/.exec(L);
+    if (bm) {
+      const kind = bm[1], end = `[/${kind}]`; let inner = [], rest = bm[2], j = i;
+      while (true) {
+        const k = rest.indexOf(end);
+        if (k >= 0) { inner.push(rest.slice(0, k)); break }
+        inner.push(rest); j++; if (j >= lines.length) break; rest = lines[j];
+      }
+      while (inner.length && !inner[0].trim()) inner.shift(); while (inner.length && !inner[inner.length - 1].trim()) inner.pop();
+      out += `<div class="fbox fb-${BOXES.find(x => x[0] === kind)[1]}"><b>${kind}</b>${richBlock(inner)}</div>`; i = j + 1; continue;
+    }
+    if (/^\s*\[Tabelle\]\s*$/.test(L)) {
+      const rows = []; let j = i + 1;
+      while (j < lines.length && !/^\s*\[\/Tabelle\]\s*$/.test(lines[j])) { if (lines[j].trim()) rows.push(lines[j].split('|').map(c => c.trim())); j++ }
+      const n = Math.max(1, ...rows.map(r => r.length));
+      out += `<div class="ftab-w"><table class="ftab">${rows.map((r, ri) => `<tr>${[...Array(n)].map((_, ci) => { const tag = ri === 0 ? 'th' : 'td'; return `<${tag}>${fmtInline(esc(r[ci] || ''))}</${tag}>` }).join('')}</tr>`).join('')}</table></div>`;
+      i = j + 1; continue;
+    }
+    out += richLine(L); i++;
+  }
+  return out;
+}
+const fmt = t => needsRich(t) ? `<div class="rich">${richBlock(String(t ?? '').replace(/\r/g, '').split('\n'))}</div>` : fmtInline(esc(t));
+const plain = t => String(t ?? '').replace(/\*\*([^\n]+?)\*\*/g, '$1').replace(/==([^\n]+?)==/g, '$1').replace(/~~([^\n]+?)~~/g, '$1')
+  .replace(new RegExp(`\\[\\/?(${COLOR_RX}|k|u|klein|hoch|tief|Definition|Beispiel|Merke|Achtung|Tabelle)\\]`, 'g'), '').replace(/^\t+/gm, '').replace(/^#{1,3}\s+/gm, '').replace(/^---\s*$/gm, '');
+const hasFmt = t => new RegExp(`\\*\\*[^\\n]+?\\*\\*|==[^\\n]+?==|~~[^\\n]+?~~|\\[(${COLOR_RX}|k|u|klein|hoch|tief)\\]`).test(t || '') || needsRich(t);
 const CHARS = [
   ['Griechisch', 'α β γ δ ε ζ η θ ι κ λ μ ν ξ π ρ σ τ υ φ χ ψ ω Γ Δ Θ Λ Π Σ Φ Ψ Ω'],
   ['Mathe und Statistik', '± × ÷ · = ≠ ≈ ≡ < > ≤ ≥ ∞ √ ∛ ∑ ∏ ∫ ∂ ∆ ∝ % ‰ ° ′ ″ ¹ ² ³ ⁴ ⁿ ⁻ ₀ ₁ ₂ ₃ ₙ ½ ⅓ ¼ ¾ x̄ ȳ p̂ μ̂ σ̂ r² η² χ² ∈ ∉ ∅ ∩ ∪ ⊂ ⊆ ∀ ∃ ¬ ∧ ∨'],
@@ -809,11 +894,77 @@ function fmtBarEl(){
   let bar = document.getElementById('fmt-bar');
   if (!bar) {
     bar = document.createElement('div'); bar.id = 'fmt-bar'; bar.className = 'fmt-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Formatierung');
-    bar.innerHTML = `<button type="button" data-action="fmt-bold" aria-label="Fett">F</button><span class="sep"></span>`
-      + FMT_COLORS.map(([c, n]) => `<button type="button" class="dotc" style="--cc:var(--c-${c})" data-action="fmt-color" data-c="${c}" aria-label="Farbe ${n}"></button>`).join('')
-      + `<span class="sep"></span><button type="button" data-action="fmt-chars" aria-label="Sonderzeichen">Ω</button><span class="fmt-hint">Text markieren, dann tippen</span>`;
+    bar.innerHTML = `<button type="button" data-action="fmt-bold" aria-label="Fett">F</button><button type="button" data-action="fmt-wrap" data-a="[k]" data-b="[/k]" aria-label="Kursiv" style="font-style:italic;font-family:Georgia,serif">K</button><button type="button" data-action="fmt-wrap" data-a="[u]" data-b="[/u]" aria-label="Unterstrichen" style="text-decoration:underline">U</button>
+      <button type="button" data-action="fmt-wrap" data-a="==" data-b="==" aria-label="Textmarker"><mark>ab</mark></button><button type="button" data-action="fmt-head" aria-label="Überschrift">H</button>
+      <span class="sep"></span><button type="button" data-action="fmt-indent" data-d="-1" aria-label="Ausrücken">|←</button><button type="button" data-action="fmt-indent" data-d="1" aria-label="Einrücken">→|</button>
+      <button type="button" data-action="fmt-pop" data-p="bul" aria-label="Aufzählungszeichen">•▾</button><button type="button" data-action="fmt-pop" data-p="col" aria-label="Farbe"><span class="dotc-s"></span>▾</button><button type="button" data-action="fmt-pop" data-p="box" aria-label="Kasten">▣▾</button>
+      <button type="button" data-action="fmt-chars" aria-label="Sonderzeichen">Ω</button><button type="button" data-action="fmt-pop" data-p="more" aria-label="Mehr Formatierungen">Mehr▾</button>
+      <div class="fmt-pop" hidden></div>`;
   }
   return bar;
+}
+const FMT_POPS = {
+  bul: () => `<span class="fp-l">Aufzählung (gilt für die ganze Zeile)</span><div class="fp-row">${[['-','• ◦ ▪ automatisch je Ebene'],['★','Stern'],['→','Pfeil'],['✓','Haken'],['–','Strich'],['✗','Kreuz'],['1.','Nummeriert']].map(([c, n]) => `<button type="button" data-action="fmt-bullet" data-c="${c}" aria-label="${n}" title="${n}">${c === '-' ? '•' : c}</button>`).join('')}<button type="button" data-action="fmt-bullet" data-c="" aria-label="Ohne Zeichen" title="Ohne Zeichen">✕</button></div>`,
+  col: () => `<span class="fp-l">Textfarbe</span><div class="fp-row">${FMT_COLORS.map(([c, n]) => `<button type="button" class="dotc" style="--cc:var(--c-${c})" data-action="fmt-color" data-c="${c}" aria-label="Farbe ${n}" title="${n}"></button>`).join('')}</div>`,
+  box: () => `<span class="fp-l">Kasten um den markierten Text</span><div class="fp-row">${BOXES.map(([k, c]) => `<button type="button" class="fp-box fb-${c}" data-action="fmt-box" data-k="${k}">${k}</button>`).join('')}</div>`,
+  more: () => `<span class="fp-l">Mehr</span><div class="fp-row"><button type="button" data-action="fmt-wrap" data-a="~~" data-b="~~" aria-label="Durchgestrichen"><s>S</s></button><button type="button" data-action="fmt-wrap" data-a="[klein]" data-b="[/klein]" aria-label="Klein und grau"><span class="fsm">klein</span></button>
+    <button type="button" data-action="fmt-wrap" data-a="[hoch]" data-b="[/hoch]" aria-label="Hochgestellt">x²</button><button type="button" data-action="fmt-wrap" data-a="[tief]" data-b="[/tief]" aria-label="Tiefgestellt">x₂</button>
+    <button type="button" data-action="fmt-table" aria-label="Tabelle">Tabelle</button><button type="button" data-action="fmt-hr" aria-label="Trennlinie">— Linie</button></div>`,
+};
+function fmtPop(name){
+  const bar = fmtBarEl(), pop = bar.querySelector('.fmt-pop');
+  if (!name || (!pop.hidden && pop.dataset.p === name)) { pop.hidden = true; pop.dataset.p = ''; return }
+  pop.innerHTML = FMT_POPS[name](); pop.dataset.p = name; pop.hidden = false;
+}
+/* Ganze Zeilen der Markierung bearbeiten (Einrücken, Überschrift, Aufzählung) */
+function fmtLines(fn){
+  const ta = fmtTarget; if (!ta || !document.body.contains(ta)) return;
+  let s0 = ta.selectionStart, e0 = ta.selectionEnd;
+  if (document.activeElement !== ta && fmtSel && fmtSel.ta === ta && fmtSel.e <= ta.value.length) { s0 = fmtSel.s; e0 = fmtSel.e }
+  const v = ta.value, ls = v.lastIndexOf('\n', s0 - 1) + 1; let le = v.indexOf('\n', e0 > s0 && v[e0 - 1] === '\n' ? e0 - 1 : e0); if (le < 0) le = v.length;
+  const lines = v.slice(ls, le).split('\n'), out = lines.map((l, i) => fn(l, i, lines.length)), txt = out.join('\n');
+  ta.setRangeText(txt, ls, le, 'select');
+  if (lines.length === 1) { const d = txt.length - lines[0].length; const c = Math.max(ls, Math.min(ls + txt.length, e0 + d)); ta.selectionStart = ta.selectionEnd = c }
+  ta.dispatchEvent(new Event('input', {bubbles:true})); ta.focus({preventScroll:true}); fmtSel = {ta, s:ta.selectionStart, e:ta.selectionEnd};
+}
+const BUL_PREFIX = new RegExp(String.raw`^(\t*)(->\s+|[-*]\s+|[${BULLET_CH}]\s+|\d{1,2}[.)]\s+)?`);
+function fmtIndent(d){ fmtLines(l => d > 0 ? (l.match(/^\t*/)[0].length < 3 ? '\t' + l : l) : l.replace(/^\t/, '')) }
+function fmtHead(){ fmtLines(l => { const m = /^(\t*)(#{1,3}\s+)?(.*)$/.exec(l); return m[2] ? m[1] + m[3] : m[1] + '# ' + m[3].replace(BUL_PREFIX, '') }) }
+function fmtBullet(c){ fmtLines((l, i) => { const m = BUL_PREFIX.exec(l), ind = m[1], rest = l.slice(m[0].length).replace(/^#{1,3}\s+/, '');
+  if (!l.trim() && i > 0) return l; const pre = c === '' ? '' : c === '1.' ? `${i + 1}. ` : `${c} `; return ind + pre + rest }) }
+function fmtBox(kind){
+  const ta = fmtTarget; if (!ta || !document.body.contains(ta)) return;
+  let s0 = ta.selectionStart, e0 = ta.selectionEnd;
+  if (document.activeElement !== ta && fmtSel && fmtSel.ta === ta && fmtSel.e <= ta.value.length) { s0 = fmtSel.s; e0 = fmtSel.e }
+  const v = ta.value, sel = v.slice(s0, e0), pre = s0 > 0 && v[s0 - 1] !== '\n' ? '\n' : '', post = e0 < v.length && v[e0] !== '\n' ? '\n' : '';
+  const ins = `${pre}[${kind}]\n${sel || ''}\n[/${kind}]${post}`;
+  ta.setRangeText(ins, s0, e0, 'end'); if (!sel) ta.selectionStart = ta.selectionEnd = s0 + pre.length + kind.length + 3;
+  ta.dispatchEvent(new Event('input', {bubbles:true})); ta.focus({preventScroll:true}); fmtSel = {ta, s:ta.selectionStart, e:ta.selectionEnd};
+}
+function fmtInsertLine(txt){
+  const ta = fmtTarget; if (!ta || !document.body.contains(ta)) return;
+  let p = ta.selectionEnd; if (document.activeElement !== ta && fmtSel && fmtSel.ta === ta) p = fmtSel.e;
+  const v = ta.value; const le = v.indexOf('\n', p); p = le < 0 ? v.length : le;
+  const pre = p > 0 ? '\n' : '';
+  ta.setRangeText(pre + txt, p, p, 'end');
+  ta.dispatchEvent(new Event('input', {bubbles:true})); ta.focus({preventScroll:true}); fmtSel = {ta, s:ta.selectionStart, e:ta.selectionEnd};
+}
+let tableDraft = null;
+function tableSheet(){
+  if (!fmtTarget) return;
+  if (!tableDraft) tableDraft = {cols:3, rows:3, cells:{}};
+  const d = tableDraft;
+  openSheet(`<form class="form" data-form="table" style="gap:12px" novalidate><h2>Vergleichstabelle</h2>
+    <p class="small">Die erste Zeile ist die Kopfzeile, zum Beispiel <b>leer | Freud | Jung</b>. Später kannst du die Tabelle direkt im Text ändern: Jede Zeile ist eine Tabellenzeile, die Spalten sind mit | getrennt.</p>
+    <div class="two"><div class="setup-group"><span class="lbl">Spalten</span><div class="seg">${[2, 3, 4].map(n => `<button type="button" class="${d.cols === n ? 'on' : ''}" data-action="tb-cols" data-n="${n}">${n}</button>`).join('')}</div></div>
+      <div class="setup-group"><span class="lbl">Zeilen</span><div class="seg">${[2, 3, 4, 5, 6].map(n => `<button type="button" class="${d.rows === n ? 'on' : ''}" data-action="tb-rows" data-n="${n}">${n}</button>`).join('')}</div></div></div>
+    <div class="tb-grid" style="grid-template-columns:repeat(${d.cols},minmax(0,1fr))">${[...Array(d.rows)].map((_, r) => [...Array(d.cols)].map((_, c) => `<input type="text" data-tc="${r}-${c}" value="${esc(d.cells[r + '-' + c] || '')}" placeholder="${r === 0 ? (c === 0 ? '' : c === 1 ? 'Freud' : c === 2 ? 'Jung' : 'Titel') : c === 0 ? (r === 1 ? 'Entstehung' : 'Merkmal') : ''}" class="${r === 0 ? 'th' : ''}" aria-label="Zeile ${r + 1}, Spalte ${c + 1}">`).join('')).join('')}</div>
+    <div class="sheet-actions"><button type="button" class="btn" data-action="sheet-no">Abbrechen</button><button type="submit" class="btn primary">Tabelle einfügen</button></div></form>`);
+}
+function readTable(){ document.querySelectorAll('[data-tc]').forEach(i => { tableDraft.cells[i.dataset.tc] = i.value.replace(/\|/g, '/') }) }
+function insertTable(){
+  readTable(); const d = tableDraft, rows = [...Array(d.rows)].map((_, r) => [...Array(d.cols)].map((_, c) => (d.cells[r + '-' + c] || '').trim()).join(' | '));
+  tableDraft = null; closeSheet(); fmtInsertLine(`[Tabelle]\n${rows.join('\n')}\n[/Tabelle]`);
 }
 function placeFmtBar(root){
   const first = root.querySelector('textarea.fmt'); if (!first) return;
@@ -2798,7 +2949,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v23';
+const APP_VERSION = 'v24';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -2819,9 +2970,15 @@ const HELP = [
     <li><b>K-prim:</b> vier Aussagen, jede ist richtig oder falsch. Alle vier richtig gibt 1 Punkt, drei richtig 0,5 Punkte, sonst 0.</li></ul>
     <p>Zu jeder Antwort kannst du eine <b>Erklärung</b> schreiben, warum sie richtig oder falsch ist. Du wählst die Sprache der Karte (Deutsch oder Englisch) und kannst <b>Anhänge</b> hinzufügen: Fotos, Videos oder PDF.</p>
     <p>Eine bestehende Karte änderst du mit dem <b>Stift</b> in der Kartenliste. Eine Karteikarte lässt sich mit «In Choice-Frage umwandeln» zu einer Choice-Frage machen.</p>`},
-  {id:'format', t:'Text formatieren', go:null, b:`<p>Beim Schreiben steht oben eine Leiste: <b>F</b> macht fett, die farbigen Punkte färben den Text, <b>Ω</b> fügt Sonderzeichen ein.</p>
-    <p>Markiere zuerst den Text und tippe dann auf den Knopf. Im Feld siehst du Zeichen wie <code>**fett**</code> oder <code>[rot]…[/rot]</code>, darunter in der <b>Vorschau</b>, wie es aussieht.</p>
-    <p>Fett gilt immer nur innerhalb einer Zeile. Steht irgendwo ein einzelnes <code>**</code> zu viel, bleibt es einfach als Sternchen sichtbar und du kannst es löschen.</p>`},
+  {id:'format', t:'Text formatieren', go:null, b:`<p>Beim Schreiben steht oben eine Leiste. Markiere zuerst den Text, dann tippe auf den Knopf. Unter dem Feld siehst du in der <b>Vorschau</b>, wie es aussieht.</p>
+    <ul><li><b>F</b> fett, <b>K</b> kursiv, <b>U</b> unterstrichen, <mark>ab</mark> Textmarker, <b>H</b> Überschrift</li>
+    <li><b>|← →|</b> aus- und einrücken (bis 3 Ebenen). Mit Tastatur geht es auch mit <b>Tab</b> und <b>Shift + Tab</b>.</li>
+    <li><b>•▾</b> Aufzählung: • ◦ ▪ automatisch je Ebene, oder ★ → ✓ – ✗ und 1. 2. 3.</li>
+    <li><b>Farbe▾</b> 8 Farben, <b>▣▾</b> Kästen: Definition, Beispiel, Merke, Achtung</li>
+    <li><b>Mehr▾</b> durchgestrichen, klein und grau, hoch- und tiefgestellt, Vergleichstabelle, Trennlinie</li>
+    <li><b>Ω</b> Sonderzeichen</li></ul>
+    <p><b>Abkürzungen beim Tippen:</b> <code># </code> am Zeilenanfang = Überschrift, <code>- </code> = Punkt, <code>* </code> = Stern, <code>-&gt; </code> = Pfeil, <code>==Wort==</code> = Textmarker, <code>---</code> = Linie.</p>
+    <p>Fett gilt immer nur innerhalb einer Zeile. Steht irgendwo ein einzelnes <code>**</code> zu viel, bleibt es als Sternchen sichtbar und du kannst es löschen. Eine Tabelle kannst du später direkt im Text ändern: jede Zeile eine Tabellenzeile, Spalten mit | getrennt.</p>`},
   {id:'learn', t:'Lernen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Lernen starten»</b>. Du wählst, welche Vorlesungen und welche Fragetypen du üben willst, zum Beispiel nur K-prim.</p>
     <p>Bei Karteikarten tippst du auf die Karte, um sie umzudrehen, dann auf <b>«Gewusst»</b> oder <b>«Nochmal üben»</b>. Bei Choice-Fragen wählst du deine Antworten und tippst auf «Prüfen». Karten, die du nochmal üben willst, kommen ein paar Karten später wieder.</p>
     <p><b>Weiterlernen:</b> Hörst du mittendrin auf, merkt sich die App die Stelle. Beim nächsten «Lernen starten» steht oben «Weiterlernen, wo du aufgehört hast». Mit «Von vorne» beginnst du neu.</p>`},
@@ -3484,7 +3641,17 @@ const actions = {
   'sync-now': () => { setSync('busy'); sync() },
   'sign-out': () => signOut(),
   'fmt-bold': () => fmtWrap('**', '**'),
-  'fmt-color': el => fmtWrap(`[${el.dataset.c}]`, `[/${el.dataset.c}]`),
+  'fmt-color': el => { fmtWrap(`[${el.dataset.c}]`, `[/${el.dataset.c}]`); fmtPop() },
+  'fmt-wrap': el => { fmtWrap(el.dataset.a, el.dataset.b); fmtPop() },
+  'fmt-head': () => fmtHead(),
+  'fmt-indent': el => fmtIndent(+el.dataset.d),
+  'fmt-pop': el => fmtPop(el.dataset.p),
+  'fmt-bullet': el => { fmtBullet(el.dataset.c); fmtPop() },
+  'fmt-box': el => { fmtBox(el.dataset.k); fmtPop() },
+  'fmt-hr': () => { fmtInsertLine('---'); fmtPop() },
+  'fmt-table': () => { fmtPop(); tableDraft = null; tableSheet() },
+  'tb-cols': el => { readTable(); tableDraft.cols = +el.dataset.n; tableSheet() },
+  'tb-rows': el => { readTable(); tableDraft.rows = +el.dataset.n; tableSheet() },
   'fmt-chars': () => charsSheet(),
   'ins-char': el => {
     const ta = fmtTarget; if (!ta || !document.body.contains(ta)) return;
@@ -3602,6 +3769,7 @@ document.addEventListener('click', e => {
   const fn = actions[el.dataset.action]; if (fn) fn(el, e);
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Tab' && e.target.matches && e.target.matches('textarea.fmt')) { e.preventDefault(); fmtTarget = e.target; fmtSel = null; fmtIndent(e.shiftKey ? -1 : 1); return }
   if (e.key === 'Escape' && layer.innerHTML) { const pl = layer.querySelector('[data-action=video-close]'); closeSheet(false); if (pl) render(); return }
   const t = e.target;
   if ((e.key === 'Enter' || e.key === ' ') && t.dataset && t.dataset.action === 'flip') { e.preventDefault(); actions.flip(t) }
@@ -3625,6 +3793,7 @@ document.addEventListener('submit', e => {
   else if (e.target.dataset.form === 'todo') saveTodo();
   else if (e.target.dataset.form === 'todo-quick') quickTodo();
   else if (e.target.dataset.form === 'sched') saveSched();
+  else if (e.target.dataset.form === 'table') insertTable();
 });
 function onBind(e){
   if (e.target.classList && e.target.classList.contains('grow-ta')) autoGrow(e.target);
