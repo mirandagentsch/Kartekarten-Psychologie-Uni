@@ -394,6 +394,32 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .ev.dragging{z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:.95;transition:none}
 .no-select{user-select:none;-webkit-user-select:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;min-height:50px;box-shadow:0 1px 2px rgba(30,25,15,.05)}
+.search-box:focus-within{border-color:var(--accent)}
+button.search-open{width:100%;margin:0 0 16px;font:inherit;font-size:16px;color:var(--muted);text-align:left;cursor:pointer}
+button.search-open span{flex:1}
+.search-box svg{width:20px;height:20px;color:var(--muted);flex:none}
+.search-box input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);outline:none;min-height:46px;padding:0}
+.search-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.search-res{margin-top:16px}
+.lec-chips{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--padx,16px));margin-right:calc(-1 * var(--padx,16px));padding:2px var(--padx,16px) 4px;scrollbar-width:none}
+.lec-chips::-webkit-scrollbar{display:none}
+.lec-chips .chip-t{flex:none;white-space:nowrap}
+.search-res .count{margin:0 0 8px}
+.srow{cursor:pointer}
+.srow:hover{border-color:var(--accent)}
+.snip{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.snip-l{font-weight:650;margin-right:6px}
+mark.hit{background:#FFE07A;color:#1B1D22;border-radius:3px;padding:0 1px}
+.cs-q{font-family:var(--round);font-size:19px;font-weight:700;margin:10px 0 14px;line-height:1.35}
+.cs-a{line-height:1.5}
+.cs-opts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cs-opts li{display:flex;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2)}
+.cs-opts li.ok{border-color:var(--good);background:var(--good-soft)}
+.cs-mark{width:16px;flex:none;font-weight:800;color:var(--good)}
+.cs-opts li.no .cs-mark{color:var(--bad)}
+.cs-ex{font-size:14px;color:var(--muted);margin-top:4px}
+.cs-media img{max-width:100%;border-radius:10px;margin:6px 0}
 .chip-t{min-height:36px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:600;font-size:14px}
 .chip-t.on{border-color:var(--accent);background:var(--accent-soft)}
 .presets{margin-top:-6px}.presets .chip-t{min-height:32px;padding:4px 10px;font-size:13px;font-weight:500;color:var(--muted)}
@@ -798,6 +824,7 @@ const num = (n, lang) => String(n).replace('.', L[lang].dec);
 
 /* Symbole */
 const I = {
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2v.1"/></svg>',
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg>',
@@ -1078,7 +1105,7 @@ function ask({title, text, ok='OK', danger=false}){
 function go(view){
   if (view.name === 'subject' && view.lec === undefined && state.lastSubj && state.lastSubj.id === view.id) view.lec = state.lastSubj.lec;
   state.view = view; state.err = '';
-  if (state.pendingReload && ['home','subject','stats','day','todos','help','settings'].includes(view.name)) { state.pendingReload = false; load().then(() => { render(); window.scrollTo(0, 0) }); return }
+  if (state.pendingReload && ['home','subject','stats','day','todos','help','settings','search'].includes(view.name)) { state.pendingReload = false; load().then(() => { render(); window.scrollTo(0, 0) }); return }
   render(); window.scrollTo(0, 0);
 }
 
@@ -1086,7 +1113,7 @@ function go(view){
 function render(){
   const v = state.view.name;
   ({home:viewHome, subject:viewSubject, edit:viewEdit, learn:viewLearn, done:viewDone, exam:viewExam, 'exam-result':viewExamResult,
-    lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos, help:viewHelp, settings:viewSettings})[v]();
+    lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos, help:viewHelp, settings:viewSettings, search:viewSearch})[v]();
   hydrate(mainEl);
 }
 
@@ -1128,6 +1155,7 @@ function viewHome(){
       <div><b>${ov.total ? pct(ov.right, ov.total) + ' %' : '–'}</b><span>Erfolgsquote</span></div>
       <div><b>${ov.streak}</b><span>${ov.streak === 1 ? 'Tag' : 'Tage'} in Folge</span></div>
       <span class="more">Statistik ansehen ›</span></button>` : ''}
+    <button class="search-box search-open" data-action="search" aria-label="Karten suchen">${I.search}<span>Karten suchen, z. B. law of effect</span></button>
     ${homeOrg()}
     ${homePlans()}
     <div class="intro"><div><h1>Deine Fächer</h1>
@@ -1152,7 +1180,7 @@ function viewSubject(){
   if (!state.sel || state.sel.sid !== s.id) state.sel = {on:false, ids:new Set(), sid:s.id};
   state.lastSubj = {id:s.id, lec:f};
   const sel = state.sel;
-  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="home">${I.back}Fächer</button><div class="bar-title"></div></div>`;
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="home">${I.back}Fächer</button><div class="bar-title"></div><button class="icon-btn" data-action="search" data-sid="${esc(s.id)}" aria-label="In diesem Fach suchen">${I.search}</button></div>`;
   const byType = TYPES.map(t => [t, cs.filter(x => x.type === t).length]).filter(x => x[1]).map(([t, n]) => `${n} ${t === 'basic' && n !== 1 ? 'Karteikarten' : TYPE_NAMES[t]}`).join(' · ');
   mainEl.innerHTML = `<section class="hero" style="--c:${c}">
       <div class="hero-top"><span class="dot"></span>Fach</div>
@@ -1570,7 +1598,7 @@ async function saveDraft(again){
     } else { state.cards.push(c); toast('Karte gespeichert') }
     ls.set('last-lang', d.lang);
     if (again) { state.draft = newDraft(d.subjectId, d.type, d.lang, d.lectureId); state.err = ''; render(); window.scrollTo(0, 0) }
-    else { state.draft = null; go({name:'subject', id:d.subjectId, lec: state.view.back || (d.lectureId || 'all')}) }
+    else { state.draft = null; if (state.view.ret) go(state.view.ret); else go({name:'subject', id:d.subjectId, lec: state.view.back || (d.lectureId || 'all')}) }
   } catch (err) {
     for (const id of created) await del('media', id).catch(() => {});
     state.err = (err && err.name === 'QuotaExceededError') ? 'Der Speicher auf diesem Gerät ist voll. Entferne grosse Videos oder lösche alte Karten.' : 'Speichern hat nicht geklappt. Bitte versuche es noch einmal.';
@@ -2976,7 +3004,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v27';
+const APP_VERSION = 'v28';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -3006,6 +3034,10 @@ const HELP = [
     <li><b>Ω</b> Sonderzeichen</li></ul>
     <p><b>Abkürzungen beim Tippen:</b> <code># </code> am Zeilenanfang = Überschrift, <code>- </code> = Punkt, <code>* </code> = Stern, <code>-&gt; </code> = Pfeil, <code>==Wort==</code> = Textmarker, <code>---</code> = Linie.</p>
     <p>Fett gilt immer nur innerhalb einer Zeile. Steht irgendwo ein einzelnes <code>**</code> zu viel, bleibt es als Sternchen sichtbar und du kannst es löschen. Eine Tabelle kannst du später direkt im Text ändern: jede Zeile eine Tabellenzeile, Spalten mit | getrennt.</p>`},
+  {id:'search', t:'Karten suchen', go:'search', g:'Suche öffnen', b:`<p>Auf der Startseite tippst du auf das Feld <b>«Karten suchen»</b> und gibst ein Stichwort ein, zum Beispiel «law of effect». In einem Fach findest du oben rechts eine <b>Lupe</b>, die nur in diesem Fach sucht.</p>
+    <p><b>Wo du suchst:</b> «Alle Fächer», ein einzelnes Fach oder darunter eine einzelne Vorlesung. Hast du im Fach gerade eine Vorlesung ausgewählt, sucht die Lupe direkt darin.</p>
+    <p><b>Was gefunden wird:</b> Frage, Antwort, Antwortoptionen und Erklärungen, auch die kleinen Übersetzungen. Bei mehreren Wörtern kommen Karten, die alle Wörter enthalten. Gross- und Kleinschreibung und Umlaute spielen keine Rolle, und Wortteile reichen: «reinforc» findet auch «reinforcement».</p>
+    <p>Treffer sind <b>gelb</b> markiert. Tippst du auf ein Ergebnis, siehst du die ganze Karte; mit «Bearbeiten» änderst du sie und kommst danach zu deinen Suchergebnissen zurück.</p>`},
   {id:'learn', t:'Lernen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Lernen starten»</b>. Du wählst, welche Vorlesungen und welche Fragetypen du üben willst, zum Beispiel nur K-prim.</p>
     <p>Bei Karteikarten tippst du auf die Karte, um sie umzudrehen, dann auf <b>«Gewusst»</b> oder <b>«Nochmal üben»</b>. Bei Choice-Fragen wählst du deine Antworten und tippst auf «Prüfen». Karten, die du nochmal üben willst, kommen ein paar Karten später wieder.</p>
     <p><b>Weiterlernen:</b> Hörst du mittendrin auf, merkt sich die App die Stelle. Beim nächsten «Lernen starten» steht oben «Weiterlernen, wo du aufgehört hast». Mit «Von vorne» beginnst du neu.</p>`},
@@ -3082,6 +3114,125 @@ async function usageSheet(){
     <div class="sheet-actions"><button class="btn primary" data-action="sheet-no">Fertig</button></div>`);
   if (state.view.name === 'settings') render();
 }
+/* ---------- Kartensuche (v28) ----------
+   Mehrere Stichwörter: Eine Karte passt, wenn alle Wörter irgendwo darin vorkommen (Frage, Antwort, Antwortoptionen,
+   Erklärungen, auch kleine Übersetzungen). Gross/klein, Akzente und ß/ss spielen keine Rolle; Wortteile reichen
+   («reinforc» findet «reinforcement»). Karten mit dem ganzen Ausdruck und Treffern in der Frage stehen oben. */
+function normMap(s){
+  let n = ''; const map = [];
+  for (let i = 0; i < s.length; i++) {
+    const x = s[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ß/g, 'ss');
+    for (const ch of x) { n += ch; map.push(i) }
+  }
+  return {n, map};
+}
+const normTxt = s => normMap(String(s || '')).n;
+const searchWords = q => normTxt(q).replace(/[«»"“”„‚‘’()]/g, ' ').split(/\s+/).filter(Boolean);
+function cardFields(c){
+  const f = [];
+  if (c.type === 'basic') f.push(['Antwort', c.answer]);
+  else (c.options || []).forEach((o, i) => { f.push([`Antwort ${i + 1}`, o.text]); if (o.explanation) f.push([`Erklärung ${i + 1}`, o.explanation]) });
+  return f.map(([l, t]) => [l, plain(t || '').replace(/\s+/g, ' ').trim()]).filter(x => x[1]);
+}
+function searchCards(q, sid, lec){
+  const W = searchWords(q); if (!W.length) return [];
+  const P = W.join(' '), out = [];
+  for (const c of state.cards) {
+    if (sid && c.subjectId !== sid) continue;
+    if (sid && lec && !inFilter(c, lec)) continue;
+    const Q = normTxt(plain(c.question || '').replace(/\s+/g, ' ')), F = cardFields(c);
+    const all = Q + '\n' + F.map(x => normTxt(x[1])).join('\n');
+    if (!W.every(w => all.includes(w))) continue;
+    out.push({c, F, score: (Q.includes(P) ? 100 : 0) + (all.includes(P) ? 40 : 0) + W.filter(w => Q.includes(w)).length * 10});
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function markRanges(s, W){
+  const {n, map} = normMap(s), R = [], M = [];
+  const P = W.join(' '), find = w => { let i = 0; while ((i = n.indexOf(w, i)) >= 0) { R.push([map[i], map[i + w.length - 1] + 1]); i += w.length } };
+  if (W.length > 1) find(P);
+  for (const w of W) if (w.length >= 3 || W.length === 1) find(w);
+  R.sort((a, b) => a[0] - b[0]);
+  for (const r of R) { if (M.length && r[0] <= M[M.length - 1][1]) M[M.length - 1][1] = Math.max(M[M.length - 1][1], r[1]); else M.push(r.slice()) }
+  return M;
+}
+function markStr(s, W){ let h = '', p = 0; for (const [a, b] of markRanges(s, W)) { h += esc(s.slice(p, a)) + '<mark class="hit">' + esc(s.slice(a, b)) + '</mark>'; p = b } return h + esc(s.slice(p)) }
+function markDom(root, W){
+  if (!root || !W.length) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) nodes.push(tw.currentNode);
+  for (const t of nodes) {
+    const R = markRanges(t.data, W); if (!R.length) continue;
+    const f = document.createDocumentFragment(); let p = 0;
+    for (const [a, b] of R) { f.append(t.data.slice(p, a)); const m = document.createElement('mark'); m.className = 'hit'; m.textContent = t.data.slice(a, b); f.append(m); p = b }
+    f.append(t.data.slice(p)); t.replaceWith(f);
+  }
+}
+function hitSnippet(F, W){
+  let best = null, bn = 0;
+  for (const x of F) { const n = normTxt(x[1]), k = W.filter(w => n.includes(w)).length; if (k > bn) { bn = k; best = x } }
+  if (!best) return '';
+  const [l, t] = best, {n, map} = normMap(t);
+  let at = n.indexOf(W.join(' ')); if (at < 0) at = Math.min(...W.map(w => n.indexOf(w)).filter(i => i >= 0));
+  const o = map[at]; let a = Math.max(0, o - 60), b = Math.min(t.length, o + 160);
+  if (a > 0) { const sp = t.indexOf(' ', a); if (sp > 0 && sp < o) a = sp + 1 }
+  if (b < t.length) { const sp = t.lastIndexOf(' ', b); if (sp > o) b = sp }
+  return `<div class="snip"><span class="snip-l">${esc(l)}:</span>${a > 0 ? '… ' : ''}${markStr(t.slice(a, b), W)}${b < t.length ? ' …' : ''}</div>`;
+}
+function viewSearch(){
+  const v = state.view, subs = state.subjects, ae = document.activeElement;
+  const had = ae && ae.id === 'search-q', caret = had ? ae.selectionStart : null;
+  const fromSubj = v.from && v.from.name === 'subject' && subj(v.from.id);
+  if (!v.sid && subs.length === 1) v.sid = subs[0].id;
+  const lecs = v.sid ? lecturesOf(v.sid) : [];
+  if (v.lec && v.lec !== 'none' && !lecs.some(L => L.id === v.lec)) v.lec = '';
+  const noLec = v.sid && lecs.length && cardsOf(v.sid).some(c => !lecOf(c));
+  const lecChips = lecs.length ? `<div class="search-chips lec-chips">${[['', 'Alle Vorlesungen'], ...lecs.map(L => [L.id, L.name]), ...(noLec ? [['none', 'Ohne Vorlesung']] : [])]
+    .map(([id, nm]) => `<button class="chip-t ${(v.lec || '') === id ? 'on' : ''}" data-action="search-lec" data-id="${esc(id)}">${esc(nm)}</button>`).join('')}</div>` : '';
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="search-back">${I.back}${fromSubj ? 'Fach' : 'Fächer'}</button><div class="bar-title center">Karten suchen</div><span style="width:72px"></span></div>`;
+  mainEl.innerHTML = `<label class="search-box">${I.search}<input type="search" id="search-q" value="${esc(v.q || '')}" placeholder="Stichwort, z. B. law of effect" aria-label="Karten durchsuchen" autocomplete="off" autocapitalize="off" enterkeyhint="search"></label>
+    ${subs.length > 1 ? `<div class="search-chips">${[['', 'Alle Fächer'], ...subs.map(x => [x.id, x.name])].map(([id, nm]) => `<button class="chip-t ${(v.sid || '') === id ? 'on' : ''}" data-action="search-sid" data-id="${esc(id)}">${esc(nm)}</button>`).join('')}</div>` : ''}
+    ${lecChips}
+    <div class="search-res" id="search-res"></div>`;
+  renderSearchResults();
+  const lc = $('.lec-chips'), on = lc && lc.querySelector('.chip-t.on');
+  if (on && on.offsetLeft + on.offsetWidth > lc.clientWidth) lc.scrollLeft = on.offsetLeft - (lc.clientWidth - on.offsetWidth) / 2;
+  const inp = $('#search-q');
+  if (inp && (had || v.focus)) { inp.focus(); const k = caret ?? inp.value.length; try { inp.setSelectionRange(k, k) } catch {} }
+  v.focus = false;
+}
+function renderSearchResults(){
+  const box = $('#search-res'); if (!box || state.view.name !== 'search') return;
+  const v = state.view, W = searchWords(v.q || '');
+  if (!W.length) { box.innerHTML = `<p class="muted small">Gib ein oder mehrere Stichwörter ein. Gesucht wird in Fragen, Antworten, Antwortoptionen und Erklärungen, auch in den kleinen Übersetzungen. Gross- und Kleinschreibung spielt keine Rolle, und Wortteile reichen: «reinforc» findet auch «reinforcement».</p>`; return }
+  const res = searchCards(v.q, v.sid, v.lec), more = res.length > 200;
+  const L = v.sid && v.lec ? (v.lec === 'none' ? {name:'ohne Vorlesung'} : lecturesOf(v.sid).find(x => x.id === v.lec)) : null, S = v.sid && subj(v.sid);
+  const where = L ? ` in «${esc(L.name)}»` : S && state.subjects.length > 1 ? ` in «${esc(S.name)}»` : state.subjects.length > 1 ? ' in allen Fächern' : '';
+  box.innerHTML = res.length ? `<p class="muted small count">${res.length} ${res.length === 1 ? 'Karte' : 'Karten'}${where}${more ? ' · die ersten 200 werden angezeigt' : ''}</p>
+    <ul class="clist">${res.slice(0, 200).map(r => searchRow(r, W)).join('')}</ul>`
+    : `<div class="empty" style="padding:24px 12px"><p>${W.length > 1 ? 'Keine Karte' + where + ' enthält alle diese Wörter.' : 'Keine Karte' + where + ' enthält dieses Wort.'}${L ? ' Tippe auf «Alle Vorlesungen», um in allen Vorlesungen zu suchen.' : ` Versuche ein kürzeres oder anderes Stichwort${W.length > 1 ? `, zum Beispiel nur «${esc(W[W.length - 1])}»` : ''}.`}</p></div>`;
+  box.querySelectorAll('.crow-q').forEach(el => markDom(el, W));
+  hydrate(box);
+}
+function searchRow({c, F}, W){
+  const s = subj(c.subjectId), L = lecOf(c), multi = state.subjects.length > 1 && !state.view.sid;
+  return `<li class="crow srow" data-action="search-open" data-id="${esc(c.id)}" tabindex="0" role="button"><div class="crow-main">
+    <div class="crow-tags"><span class="tag t-${esc(c.type)}">${esc(TYPE_NAMES[c.type] || '')}</span>${multi && s ? `<span class="tag">${esc(s.name)}</span>` : ''}${L && !state.view.lec ? `<span class="tag t-lec">${esc(L.name)}</span>` : ''}</div>
+    <div class="crow-q">${fmt(c.question) || '<span class="muted">(nur Anhang)</span>'}</div>${hitSnippet(F, W)}</div>
+    <button class="icon-btn" data-action="edit-card" data-id="${esc(c.id)}" aria-label="Karte bearbeiten">${I.edit}</button></li>`;
+}
+function cardSheet(id){
+  const c = cardById(id); if (!c) return;
+  const W = searchWords(state.view.q || ''), s = subj(c.subjectId), L = lecOf(c);
+  const med = list => (list || []).map(m => `<div class="cs-media" data-mid="${esc(m.id)}"></div>`).join('');
+  const body = c.type === 'basic' ? `<div class="cs-a">${fmt(c.answer)}</div>${med(c.aMedia)}`
+    : `<ul class="cs-opts">${(c.options || []).map(o => { const ok = c.type === 'kprim' ? o.correct === true : !!o.correct;
+        return `<li class="${ok ? 'ok' : 'no'}"><span class="cs-mark">${c.type === 'kprim' ? (ok ? '+' : '−') : (ok ? '✓' : '')}</span><div style="min-width:0"><div>${fmt(o.text)}</div>${o.explanation ? `<div class="cs-ex">${fmt(o.explanation)}</div>` : ''}${med(o.media)}</div></li>` }).join('')}</ul>`;
+  openSheet(`<div class="crow-tags"><span class="tag t-${esc(c.type)}">${esc(TYPE_NAMES[c.type] || '')}</span>${s ? `<span class="tag">${esc(s.name)}</span>` : ''}${L ? `<span class="tag t-lec">${esc(L.name)}</span>` : ''}</div>
+    <div class="cs-q">${fmt(c.question)}</div>${med(c.qMedia)}${body}
+    <div class="sheet-actions"><button class="btn" data-action="sheet-no">Schliessen</button><button class="btn primary" data-action="edit-card" data-id="${esc(c.id)}">${I.edit}Bearbeiten</button></div>`);
+  layer.querySelectorAll('.cs-q, .cs-a, .cs-opts').forEach(el => markDom(el, W)); hydrate(layer);
+}
 function viewHelp(){
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="settings">${I.back}Einstellungen</button><div class="bar-title center">Anleitung</div><span style="width:72px"></span></div>`;
   const q = (state.view.q || '').trim().toLowerCase();
@@ -3104,6 +3255,7 @@ function helpGo(target){
   if (target === 'day') return go({name:'day', date:dayKey()});
   if (target === 'todos') return go({name:'todos'});
   if (target === 'stats') return go({name:'stats'});
+  if (target === 'search') return go({name:'search', q:'', sid:'', lec:'', focus:true, from:{name:'home'}});
   if (target === 'new-subject') { go({name:'home'}); return newSubjectSheet() }
   if (target === 'account') { go({name:'home'}); return accountSheet() }
   if (target === 'backup') { go({name:'home'}); return backupSheet() }
@@ -3351,7 +3503,9 @@ function editCard(id){
   if (c.type === 'basic') { d.answer = c.answer || ''; d.aMedia = (c.aMedia || []).slice() }
   else d.options = (c.options || []).map(o => ({text:o.text || '', correct: c.type === 'kprim' ? o.correct === true : !!o.correct, explanation:o.explanation || '', media:(o.media || []).slice()}));
   d.snap = JSON.stringify(draftSnapshot(d));
-  state.draft = d; go({name:'edit', back:state.view.lec});
+  if (layer.innerHTML) closeSheet(false);
+  const ret = state.view.name === 'search' ? {name:'search', q:state.view.q, sid:state.view.sid, lec:state.view.lec, from:state.view.from} : null;
+  state.draft = d; go({name:'edit', back:state.view.lec, ret});
 }
 
 /* ---------- Umwandeln ---------- */
@@ -3586,7 +3740,9 @@ const actions = {
     if (d.convertFrom) { if (!(await ask({title:'Umwandlung abbrechen?', text:'Deine Karteikarte bleibt unverändert.', ok:'Abbrechen', danger:true}))) return }
     else if (d.editId) { if (JSON.stringify(draftSnapshot(d)) !== d.snap && !(await ask({title:'Änderungen verwerfen?', text:'Die Karte bleibt so, wie sie vorher war.', ok:'Verwerfen', danger:true}))) return }
     else if (dirty && !(await ask({title:'Karte verwerfen?', text:'Was du eingegeben hast, geht verloren.', ok:'Verwerfen', danger:true}))) return;
-    const sid = d.subjectId, back = state.view.back; state.draft = null; go({name:'subject', id:sid, lec:back || 'all'});
+    const sid = d.subjectId, back = state.view.back; state.draft = null;
+    if (state.view.ret) return go(state.view.ret);
+    go({name:'subject', id:sid, lec:back || 'all'});
   },
   'set-type': el => { setType(el.dataset.t); ls.set('last-type', el.dataset.t) },
   'set-lang': el => { state.draft.lang = el.dataset.l; render() },
@@ -3745,6 +3901,13 @@ const actions = {
   'usage': () => usageSheet(),
   'install-app': async () => { if (!installEvt) return; const e = installEvt; installEvt = null; try { await e.prompt(); await e.userChoice } catch {} render() },
   'settings': () => go({name:'settings'}),
+  'search': el => go({name:'search', q:'', sid:el.dataset.sid || '', focus:true,
+    lec: el.dataset.sid && state.view.name === 'subject' && state.view.lec && state.view.lec !== 'all' ? state.view.lec : '',
+    from: state.view.name === 'subject' ? {name:'subject', id:state.view.id, lec:state.view.lec} : {name:'home'}}),
+  'search-back': () => go(state.view.from || {name:'home'}),
+  'search-sid': el => { state.view.sid = el.dataset.id; state.view.lec = ''; state.view.focus = false; render() },
+  'search-lec': el => { state.view.lec = el.dataset.id; state.view.focus = false; render() },
+  'search-open': el => cardSheet(el.dataset.id),
   'help-go': el => helpGo(el.dataset.go),
   'tour': () => tourSheet(0),
   'tour-step': el => tourSheet(+el.dataset.n),
@@ -3802,6 +3965,7 @@ document.addEventListener('keydown', e => {
   const t = e.target;
   if ((e.key === 'Enter' || e.key === ' ') && t.dataset && t.dataset.action === 'flip') { e.preventDefault(); actions.flip(t) }
   if ((e.key === 'Enter' || e.key === ' ') && t.dataset && t.dataset.action === 'sel-toggle') { e.preventDefault(); actions['sel-toggle'](t) }
+  if (e.key === 'Enter' && t.dataset && t.dataset.action === 'search-open') { e.preventDefault(); cardSheet(t.dataset.id) }
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
@@ -3842,6 +4006,12 @@ function onBind(e){
   if (b === 'subjectId') { d.lectureId = ''; render() }
 }
 document.addEventListener('input', onBind);
+let searchTimer = 0;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'search-q') return;
+  state.view.q = e.target.value;
+  clearTimeout(searchTimer); searchTimer = setTimeout(renderSearchResults, 120);
+});
 document.addEventListener('input', e => {
   if (e.target.id !== 'help-q') return;
   const q = e.target.value.trim().toLowerCase(); state.view.q = e.target.value;
