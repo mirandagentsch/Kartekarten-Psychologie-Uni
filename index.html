@@ -524,6 +524,7 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .fmt-prev-l{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .fmt-prev p{margin:0 0 6px}.fmt-prev ul{margin:0;padding-left:20px}
 textarea.fmt{tab-size:3;-moz-tab-size:3}
+textarea.grow-ta{resize:none;overflow:hidden}
 .rich{white-space:normal;display:block;text-align:left}
 .rich .fl{display:flex;gap:.45em;padding-left:calc(var(--lv,0) * 1.5em);margin:.08em 0}
 .rich .fb{flex:none;min-width:.9em;color:var(--accent);font-weight:700}
@@ -1017,7 +1018,19 @@ document.addEventListener('focusin', e => { if (e.target.matches && e.target.mat
 document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.fmt-bar button')) e.preventDefault() });
 
 /* ---------- Kleine Hilfen ---------- */
-function autoGrow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px' }
+/* Textfeld wächst mit. Beim Schrumpfen kurz auf 'auto' setzen, dabei aber die Scrollposition festhalten,
+   sonst springt die Seite beim Tippen weg (v26). */
+function autoGrow(t){
+  if (t.scrollHeight > t.clientHeight) { t.style.height = t.scrollHeight + 2 + 'px'; return }
+  const keep = [];
+  for (let p = t.parentElement; p; p = p.parentElement) if (p.scrollTop) keep.push([p, p.scrollTop]);
+  const y = window.scrollY, h = t.offsetHeight;
+  t.style.minHeight = ''; t.style.height = 'auto';
+  const nh = t.scrollHeight + 2;
+  t.style.height = nh + 'px';
+  if (nh !== h) { keep.forEach(([p, s]) => { p.scrollTop = s }); if (window.scrollY !== y) window.scrollTo(0, y) }
+  else { keep.forEach(([p, s]) => { if (p.scrollTop !== s) p.scrollTop = s }); if (window.scrollY !== y) window.scrollTo(0, y) }
+}
 let toastTimer;
 function toast(msg){
   document.querySelectorAll('.toast').forEach(t => t.remove());
@@ -1025,14 +1038,16 @@ function toast(msg){
   document.body.appendChild(t); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 2600);
 }
 let modalResolve = null;
-/* Keine automatische Korrektur (iPhone/iPad ersetzte z. B. «strebt» durch «street»). Rechtschreibprüfung bleibt:
-   falsche Wörter werden unterstrichen, Vorschläge erscheinen über der Tastatur, ersetzt wird nur, wenn man selbst tippt. */
-function noAutocorrect(root){
-  root.querySelectorAll('textarea, input[type=text], input[type=search], input:not([type])').forEach(el => {
-    if (!el.hasAttribute('autocorrect')) el.setAttribute('autocorrect', 'off');
-  });
+/* Keine automatische Korrektur (iPhone/iPad ersetzte z. B. «strebt» durch «street») und keine Unterstreichungen
+   der Rechtschreibprüfung (v26). Wortvorschläge über der Tastatur bleiben; ersetzt wird nur, wenn man selbst tippt. */
+function quietField(el){
+  if (!el.hasAttribute('autocorrect')) el.setAttribute('autocorrect', 'off');
+  if (!el.hasAttribute('spellcheck')) el.setAttribute('spellcheck', 'false');
 }
-document.addEventListener('focusin', e => { const t = e.target; if (t && t.matches && t.matches('textarea, input[type=text], input[type=search]') && !t.hasAttribute('autocorrect')) t.setAttribute('autocorrect', 'off') }, true);
+function noAutocorrect(root){
+  root.querySelectorAll('textarea, input[type=text], input[type=search], input:not([type])').forEach(quietField);
+}
+document.addEventListener('focusin', e => { const t = e.target; if (t && t.matches && t.matches('textarea, input[type=text], input[type=search]')) quietField(t) }, true);
 function openSheet(html){
   layer.innerHTML = `<div class="overlay" data-action="close-sheet"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
   noAutocorrect(layer);
@@ -1455,17 +1470,17 @@ function viewEdit(){
       <div class="seg two"><button type="button" class="${d.lang === 'de' ? 'on' : ''}" data-action="set-lang" data-l="de">Deutsch</button>
       <button type="button" class="${d.lang === 'en' ? 'on' : ''}" data-action="set-lang" data-l="en">English</button></div></div>
     <div class="field"><label class="lbl" for="f-q">${d.type === 'kprim' ? 'Frage bzw. Einleitung' : 'Frage'}</label>
-      <textarea class="fmt" id="f-q" rows="3" data-bind="question" placeholder="${d.lang === 'en' ? 'e.g. What does the hippocampus do?' : 'z. B. Welche Funktion hat der Hippocampus?'}">${esc(d.question)}</textarea>
+      <textarea class="fmt grow-ta" id="f-q" rows="3" data-bind="question" placeholder="${d.lang === 'en' ? 'e.g. What does the hippocampus do?' : 'z. B. Welche Funktion hat der Hippocampus?'}">${esc(d.question)}</textarea>
       ${mediaEditor('q', 'Anhang zur Frage')}</div>
     ${d.type === 'basic' ? `<div class="field"><label class="lbl" for="f-a">Antwort (Rückseite)</label>
-      <textarea class="fmt" id="f-a" rows="4" data-bind="answer">${esc(d.answer)}</textarea>${mediaEditor('a', 'Anhang zur Antwort')}</div>` : ''}
+      <textarea class="fmt grow-ta" id="f-a" rows="4" data-bind="answer">${esc(d.answer)}</textarea>${mediaEditor('a', 'Anhang zur Antwort')}</div>` : ''}
     ${opts ? `<div class="field"><span class="lbl">Antwortoptionen</span>
       <p class="sub">${d.type === 'single' ? 'Markiere genau eine Antwort als richtig.' : 'Markiere alle richtigen Antworten (mindestens eine).'} Schreibe zu jeder Option, warum sie richtig oder falsch ist.</p>
       ${d.options.map((o, i) => `<div class="opt-ed"><div class="opt-head">
           <button type="button" class="mark ${d.type === 'single' ? 'radio' : ''} ${o.correct ? 'on' : ''}" data-action="toggle-correct" data-i="${i}" aria-pressed="${!!o.correct}"><span class="ck"></span>richtig</button>
           <textarea rows="1" class="fmt grow-ta" data-bind="opt.${i}.text" placeholder="Antwort ${String.fromCharCode(65 + i)}" aria-label="Antwort ${String.fromCharCode(65 + i)}">${esc(o.text)}</textarea>
           ${d.options.length > 2 ? `<button type="button" class="icon-btn" data-action="rm-opt" data-i="${i}" aria-label="Option entfernen">${I.close}</button>` : ''}</div>
-        <textarea class="fmt" rows="2" data-bind="opt.${i}.explanation" placeholder="Erklärung: Warum ist diese Antwort richtig bzw. falsch?" aria-label="Erklärung zu Antwort ${String.fromCharCode(65 + i)}">${esc(o.explanation)}</textarea>
+        <textarea class="fmt grow-ta" rows="2" data-bind="opt.${i}.explanation" placeholder="Erklärung: Warum ist diese Antwort richtig bzw. falsch?" aria-label="Erklärung zu Antwort ${String.fromCharCode(65 + i)}">${esc(o.explanation)}</textarea>
         ${mediaEditor('o' + i, 'Anhang zur Erklärung')}</div>`).join('')}
       ${d.options.length < 8 ? `<button type="button" class="btn" data-action="add-opt">${I.plus}Option hinzufügen</button>` : ''}</div>` : ''}
     ${d.type === 'kprim' ? `<div class="field"><span class="lbl">Vier Aussagen</span>
@@ -1474,7 +1489,7 @@ function viewEdit(){
           <textarea rows="1" class="fmt grow-ta" data-bind="opt.${i}.text" placeholder="Aussage ${i + 1}" aria-label="Aussage ${i + 1}">${esc(o.text)}</textarea>
           <div class="truth"><button type="button" class="t ${o.correct === true ? 'on' : ''}" data-action="set-truth" data-i="${i}" data-v="1">richtig</button>
           <button type="button" class="f ${o.correct === false ? 'on' : ''}" data-action="set-truth" data-i="${i}" data-v="0">falsch</button></div></div>
-        <textarea class="fmt" rows="2" data-bind="opt.${i}.explanation" placeholder="Erklärung: Warum ist diese Aussage richtig bzw. falsch?" aria-label="Erklärung zu Aussage ${i + 1}">${esc(o.explanation)}</textarea>
+        <textarea class="fmt grow-ta" rows="2" data-bind="opt.${i}.explanation" placeholder="Erklärung: Warum ist diese Aussage richtig bzw. falsch?" aria-label="Erklärung zu Aussage ${i + 1}">${esc(o.explanation)}</textarea>
         ${mediaEditor('o' + i, 'Anhang zur Erklärung')}</div>`).join('')}</div>` : ''}
     ${state.err ? `<div class="err" role="alert">${esc(state.err)}</div>` : ''}
     <div class="form-actions">${d.convertFrom || d.editId ? '' : `<button type="button" class="btn" data-action="save-card" data-again="1">Speichern &amp; nächste</button>`}
@@ -2949,7 +2964,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v25';
+const APP_VERSION = 'v26';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
