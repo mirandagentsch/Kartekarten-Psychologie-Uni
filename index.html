@@ -2949,7 +2949,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v24';
+const APP_VERSION = 'v25';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -3516,7 +3516,8 @@ async function importBackup(file){
       const rAt = Math.max(+(old && old.examsResetAt) || 0, +s.examsResetAt || 0);
       return {id:String(s.id), name:String(s.name || 'Fach'), color:safeColor(s.color), created:+s.created || Date.now(), examsResetAt:rAt, exams:merged.filter(x => x.at > rAt),
         lectures:normLectures(s.lectures), lecturesDeleted:Array.isArray(old && old.lecturesDeleted) ? old.lecturesDeleted : [],
-        videos:normVideos(s.videos), videosDeleted:Array.isArray(old && old.videosDeleted) ? old.videosDeleted : []};
+        videos:normVideos(s.videos), videosDeleted:Array.isArray(old && old.videosDeleted) ? old.videosDeleted : [],
+        ...(old && old.plan ? {plan:old.plan} : normPlan(s.plan) ? {plan:normPlan(s.plan)} : {})};
     }));
     if (touched.length) await putMany('subjects', touched);
     await putMany('cards', cards);
