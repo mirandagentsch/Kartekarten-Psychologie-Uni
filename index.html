@@ -623,6 +623,20 @@ table.subj tr:last-child td{border-bottom:0}
 .lrow-main{flex:1;text-align:left;border:0;background:none;padding:12px 6px 12px 16px;min-height:64px}
 .tag.t-lesson{background:color-mix(in srgb,#E0589A 14%,var(--surface));color:color-mix(in srgb,#C2367A 85%,var(--ink));border-color:transparent}
 .tag.t-done{background:var(--good-soft);color:var(--good);border-color:transparent}
+.tag.t-hard{background:var(--bad-soft,#FBE4E1);color:var(--bad);border-color:transparent}
+.btn.hard-btn{color:var(--bad)}
+.btn.hard-btn b{font-variant-numeric:tabular-nums}
+.bar-act{background:none;border:0;font:inherit;font-size:16px;color:var(--accent);padding:8px 4px;cursor:pointer;white-space:nowrap}
+.hard-row{display:flex;justify-content:center;margin-top:14px}
+.hard-tg{background:none;border:0;font:inherit;font-size:14.5px;color:var(--muted);padding:6px 10px;border-radius:10px;cursor:pointer}
+.hard-tg.on{color:var(--bad)}
+.learn-hardlbl{font-size:13px;font-weight:700;color:var(--bad);margin-right:auto}
+.note-box{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 28px;cursor:pointer;line-height:1.5}
+.note-box:hover{border-color:var(--accent)}
+.note-empty{display:block;width:100%;text-align:left;background:transparent;border:1.5px dashed var(--line);border-radius:14px;padding:16px;margin:0 0 28px;font:inherit;color:var(--muted);cursor:pointer}
+.note-form{margin:0 0 28px}
+.note-form .form-actions{margin-top:10px}
+.note-saved{font-size:13px;color:var(--muted);margin-right:auto;align-self:center}
 .section-h .btn{min-height:40px;padding:0 14px;font-size:15px}
 .lesson-title{margin:4px 0 18px}
 .lsteps{display:grid;gap:18px}
@@ -1103,9 +1117,12 @@ function ask({title, text, ok='OK', danger=false}){
   });
 }
 function go(view){
+  if (view.name === 'subject' && !view.top && state.lastSubj && state.lastSubj.page === 'lecture' && state.lastSubj.id === view.id
+      && lecPageOk(view.id, state.lastSubj.lec)) view = {name:'lecture', id:view.id, lec:state.lastSubj.lec};
+  if (view.name === 'subject') view.lec = 'all';
   if (view.name === 'subject' && view.lec === undefined && state.lastSubj && state.lastSubj.id === view.id) view.lec = state.lastSubj.lec;
   state.view = view; state.err = '';
-  if (state.pendingReload && ['home','subject','stats','day','todos','help','settings','search'].includes(view.name)) { state.pendingReload = false; load().then(() => { render(); window.scrollTo(0, 0) }); return }
+  if (state.pendingReload && ['home','subject','lecture','stats','day','todos','help','settings','search'].includes(view.name)) { state.pendingReload = false; load().then(() => { render(); window.scrollTo(0, 0) }); return }
   render(); window.scrollTo(0, 0);
 }
 
@@ -1113,7 +1130,7 @@ function go(view){
 function render(){
   const v = state.view.name;
   ({home:viewHome, subject:viewSubject, edit:viewEdit, learn:viewLearn, done:viewDone, exam:viewExam, 'exam-result':viewExamResult,
-    lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos, help:viewHelp, settings:viewSettings, search:viewSearch})[v]();
+    lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos, help:viewHelp, settings:viewSettings, search:viewSearch, lecture:viewSubject})[v]();
   hydrate(mainEl);
 }
 
@@ -1161,7 +1178,7 @@ function viewHome(){
     <div class="intro"><div><h1>Deine Fächer</h1>
       <p>${s.length} ${s.length === 1 ? 'Fach' : 'Fächer'} · ${total} ${total === 1 ? 'Karte' : 'Karten'}</p></div></div>
     <div class="subjects">${s.map(x => { const n = cardsOf(x.id).length; return `
-      <button class="tile" data-action="open-subject" data-id="${esc(x.id)}" style="--c:${safeColor(x.color)}">
+      <button class="tile" data-action="open-subject" data-top="1" data-id="${esc(x.id)}" style="--c:${safeColor(x.color)}">
         <span class="under2"></span><span class="under"></span>
         <span class="paper"><span class="tile-name">${esc(x.name)}</span><span class="tile-meta"><b>${n}</b> ${n === 1 ? 'Karte' : 'Karten'}${n ? ` · ${pct(progressOf(x.id).sure, n)} % sicher` : ''}${lessonsOf(x.id).length ? ` · ${lessonsOf(x.id).length} ${lessonsOf(x.id).length === 1 ? 'Lektion' : 'Lektionen'}` : ''}
           ${n ? `<span class="tile-bar"><i style="width:${pct(progressOf(x.id).sure, n)}%"></i></span>` : ''}</span></span>
@@ -1170,16 +1187,91 @@ function viewHome(){
     </div>`;
 }
 
+/* ---------- Vorlesungsseite (v29) ----------
+   Eigene Seite pro Vorlesung: Name, Fortschritt, Notizen, Videos, Lektionen, Karten dieser Vorlesung.
+   Der Prüfungsplan bleibt auf der Fachseite. Notizen werden wie Tagesplan-Einträge synchronisiert (kind 'stats', id 'note:n_<Vorlesung>'). */
+const lecPageOk = (sid, f) => f === 'none' ? cardsOf(sid).some(c => !lecOf(c)) || lessonsOf(sid).some(l => !lecOf(l)) || videosOf(sid).some(v => !(v.lectureId && lecturesOf(sid).some(L => L.id === v.lectureId)))
+  : !!f && lecturesOf(sid).some(L => L.id === f);
+function lecNote(sid, lec){ const x = state.planner.items['n_' + lec]; return x && !x.del && x.sid === sid ? x.note : '' }
+let noteTimer = 0;
+function saveLecNote(){
+  clearTimeout(noteTimer);
+  const t = $('#lnote-ta'), v = state.view; if (!t || v.name !== 'lecture') return;
+  const text = t.value.replace(/\s+$/, ''), old = lecNote(v.id, v.lec);
+  if (text === old) return;
+  const ex = state.planner.items['n_' + v.lec];
+  putPItem({...(ex || {}), id:'n_' + v.lec, k:'note', sid:v.id, lec:v.lec, title:'', note:text, del:undefined});
+  const m = $('.note-saved'); if (m) m.textContent = 'Gespeichert';
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'lnote-ta') return;
+  const m = $('.note-saved'); if (m) m.textContent = '';
+  clearTimeout(noteTimer); noteTimer = setTimeout(saveLecNote, 700);
+});
+function lecProgress(cs, ls){
+  const total = cs.length, sure = cs.filter(c => c.last === 'known').length, prac = cs.filter(c => c.last === 'again').length, neu = total - sure - prac;
+  const done = ls.filter(l => l.progress && l.progress.done).length;
+  if (!total && !ls.length) return '';
+  return `<div class="prog"><div class="prog-top"><b>Fortschritt</b><span>${total ? pct(sure, total) : 0} % sicher</span></div>
+    <div class="pbar" role="img" aria-label="${sure} sicher, ${prac} am Üben, ${neu} neu"><i class="sure" style="width:${total ? sure / total * 100 : 0}%"></i><i class="prac" style="width:${total ? prac / total * 100 : 0}%"></i></div>
+    <div class="legend"><span><i class="sure"></i>${sure} sicher</span><span><i class="prac"></i>${prac} am Üben</span><span><i class="neu"></i>${neu} neu</span></div>
+    ${ls.length ? `<div class="prog-more"><span>Lektionen: <b>${done} von ${ls.length}</b> abgeschlossen</span></div>` : ''}</div>`;
+}
+function viewLecture(s, f, cs, shown, shownL, sel){
+  const c = safeColor(s.color), L = f === 'none' ? {id:'none', name:'Ohne Vorlesung'} : lecturesOf(s.id).find(x => x.id === f);
+  const byType = TYPES.map(t => [t, shown.filter(x => x.type === t).length]).filter(x => x[1]).map(([t, n]) => `${n} ${t === 'basic' && n !== 1 ? 'Karteikarten' : TYPE_NAMES[t]}`).join(' · ');
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="lec-back">${I.back}<span class="back-t"></span></button><div class="bar-title"></div><button class="icon-btn" data-action="search" data-sid="${esc(s.id)}" aria-label="In dieser Vorlesung suchen">${I.search}</button></div>`;
+  barEl.querySelector('.back-t').textContent = s.name.length > 22 ? 'Fach' : s.name;
+  const note = f === 'none' ? '' : lecNote(s.id, f), editing = state.view.noteEdit && f !== 'none';
+  const notes = f === 'none' ? '' : `<div class="section-h"><h2>Notizen</h2>${note && !editing ? `<button class="btn" data-action="lnote-edit">${I.edit}Bearbeiten</button>` : ''}</div>
+    ${editing ? `<form class="note-form" onsubmit="return false"><div class="field"><textarea class="fmt grow-ta" id="lnote-ta" rows="5" placeholder="Zum Beispiel: Worum geht es in dieser Vorlesung? Was kommt an die Prüfung? Welche Folien sind wichtig?">${esc(note)}</textarea></div>
+        <div class="form-actions"><span class="note-saved"></span><button type="button" class="btn primary" data-action="lnote-done">Fertig</button></div></form>`
+      : note ? `<div class="note-box" data-action="lnote-edit" role="button" tabindex="0" aria-label="Notizen bearbeiten">${fmt(note)}</div>`
+      : `<button class="note-empty" data-action="lnote-edit">${I.plus} Notiz schreiben, zum Beispiel Infos zur Vorlesung oder zur Prüfung</button>`}`;
+  mainEl.innerHTML = `<section class="hero" style="--c:${c}">
+      <div class="hero-top"><span class="dot"></span>Vorlesung · <span class="hero-subj"></span></div>
+      <h1>${esc(L.name)}</h1>
+      <p class="counts">${shown.length ? `${shown.length} ${shown.length === 1 ? 'Karte' : 'Karten'} · ${esc(byType)}` : 'Noch keine Karten'}</p>
+      <div class="hero-actions">
+        <button class="btn primary" data-action="learn" ${shown.length ? '' : 'disabled'}>Lernen starten</button>
+        <button class="btn" data-action="exam-setup" ${shown.length ? '' : 'disabled'}>Prüfung starten</button>
+        <button class="btn" data-action="new-card">${I.plus}Neue Karte</button>
+        ${hardBtn(s.id, f)}
+      </div>${lecProgress(shown, shownL)}</section>
+    ${notes}
+    ${videosSection(s, f, true)}
+    <div class="section-h"><h2>Lektionen</h2><button class="btn" data-action="lesson-new">${I.plus}Neue Lektion</button></div>
+    ${shownL.length ? `<ul class="clist" style="margin-bottom:28px">${shownL.map(l => lessonRow(l, f)).join('')}</ul>`
+      : `<p class="muted small" style="margin:0 0 28px">Zu dieser Vorlesung gibt es noch keine Lektionen.</p>`}
+    <div class="section-h"><h2>Karten</h2>
+      <div class="sh-btns">${shown.length ? (sel.on ? `<button class="btn" data-action="sel-all">${shown.every(x => sel.ids.has(x.id)) ? 'Keine' : 'Alle'}</button>` : `<button class="btn" data-action="sel-start">Auswählen</button>`) : ''}<span class="muted small">${shown.length}</span></div></div>
+    ${shown.length ? `<ul class="clist">${shown.map(x => cardRow(x, f, sel)).join('')}</ul>`
+      : `<div class="empty" style="padding:24px 12px"><p>Zu dieser Vorlesung gibt es noch keine Karten. Tippe auf «Neue Karte», um die erste anzulegen.</p></div>`}
+    ${sel.on ? `<div class="selbar"><span><b>${sel.ids.size}</b> ausgewählt</span><button class="btn" data-action="sel-cancel">Abbrechen</button>
+      <button class="btn primary" data-action="sel-move" ${sel.ids.size ? '' : 'disabled'}>Verschieben</button></div>` : ''}`;
+  mainEl.querySelector('.hero-subj').textContent = s.name;
+}
+/* ---------- Stapel «Schwierig» (v29) ----------
+   Jede falsch beantwortete Karte kommt hinein (Lernen, Prüfungsplan, Prüfungsmodus). Sie verlässt ihn, wenn sie beim Üben
+   von «Schwierig» 2-mal hintereinander gewusst wird; bei einem neuen Fehler kommt sie wieder hinein. card.hard = Zeitpunkt, card.hardOk = Serie. */
+function markHard(c){ c.hard = Date.now(); c.hardOk = 0 }
+const hardOf = (sid, f = 'all') => cardsOf(sid).filter(c => c.hard && inFilter(c, f));
+function hardBtn(sid, f){
+  const n = hardOf(sid, f).length;
+  return `<button class="btn hard-btn" data-action="learn-hard" data-sid="${esc(sid)}" data-l="${esc(f)}" ${n ? '' : 'disabled'} title="${n ? 'Nur die schwierigen Karten üben' : 'Falsch beantwortete Karten landen hier'}">Schwierig <b>${n}</b></button>`;
+}
 function viewSubject(){
   const s = subj(state.view.id); if (!s) return go({name:'home'});
-  let f = state.view.lec || 'all';
-  if (f !== 'all' && f !== 'none' && !lecturesOf(s.id).some(L => L.id === f)) f = state.view.lec = 'all';
+  const isL = state.view.name === 'lecture';
+  let f = isL ? state.view.lec : 'all';
+  if (isL && !lecPageOk(s.id, f)) return go({name:'subject', id:s.id, top:true});
   const cs = cardsOf(s.id), c = safeColor(s.color);
   const shown = cs.filter(x => inFilter(x, f)), shownL = lessonsOf(s.id).filter(x => inFilter(x, f));
   const fName = f === 'all' ? '' : f === 'none' ? 'Ohne Vorlesung' : (lecturesOf(s.id).find(L => L.id === f) || {}).name || '';
   if (!state.sel || state.sel.sid !== s.id) state.sel = {on:false, ids:new Set(), sid:s.id};
-  state.lastSubj = {id:s.id, lec:f};
+  state.lastSubj = {id:s.id, lec:f, page: isL ? 'lecture' : 'subject'};
   const sel = state.sel;
+  if (isL) return viewLecture(s, f, cs, shown, shownL, sel);
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="home">${I.back}Fächer</button><div class="bar-title"></div><button class="icon-btn" data-action="search" data-sid="${esc(s.id)}" aria-label="In diesem Fach suchen">${I.search}</button></div>`;
   const byType = TYPES.map(t => [t, cs.filter(x => x.type === t).length]).filter(x => x[1]).map(([t, n]) => `${n} ${t === 'basic' && n !== 1 ? 'Karteikarten' : TYPE_NAMES[t]}`).join(' · ');
   mainEl.innerHTML = `<section class="hero" style="--c:${c}">
@@ -1190,6 +1282,7 @@ function viewSubject(){
         <button class="btn primary" data-action="learn" ${cs.length ? '' : 'disabled'}>Lernen starten</button>
         <button class="btn" data-action="exam-setup" ${cs.length ? '' : 'disabled'}>Prüfung starten</button>
         <button class="btn" data-action="new-card">${I.plus}Neue Karte</button>
+        ${hardBtn(s.id, 'all')}
       </div>${progressBlock(s)}</section>
     ${planBlock(s)}
     ${lecturesSection(s, f, cs)}
@@ -1237,12 +1330,12 @@ function lecturesSection(s, f, all){
     <p class="muted small" style="margin:0 0 28px">Teile deine Karten nach Vorlesungen auf. Dann lernst du gezielt eine Vorlesung oder mischst vor der Prüfung alles.</p>`;
   const none = all.filter(c => !lecOf(c));
   const vids = videosOf(s.id), noneV = vids.filter(v => !(v.lectureId && lecs.some(L => L.id === v.lectureId)));
-  const tiles = [{id:'all', name:'Alle Vorlesungen', cards:all, v:vids.length}, ...lecs.map(L => ({id:L.id, name:L.name, cards:all.filter(c => c.lectureId === L.id), v:vids.filter(x => x.lectureId === L.id).length})),
+  const tiles = [...lecs.map(L => ({id:L.id, name:L.name, cards:all.filter(c => c.lectureId === L.id), v:vids.filter(x => x.lectureId === L.id).length})),
     ...(none.length || noneV.length ? [{id:'none', name:'Ohne Vorlesung', cards:none, v:noneV.length}] : [])];
   return `<div class="section-h"><h2>Vorlesungen</h2><div class="sh-btns"><button class="btn" data-action="lec-manage" aria-label="Vorlesungen bearbeiten" title="Bearbeiten">${I.edit}</button><button class="btn" data-action="lec-add">${I.plus}Vorlesung</button></div></div>
     <div class="lecs">${tiles.map(t => { const n = t.cards.length, p = pct(t.cards.filter(c => c.last === 'known').length, n);
-      return `<button class="lec ${f === t.id ? 'on' : ''} ${t.id === 'all' ? 'lec-all' : ''}" data-action="lec-filter" data-l="${esc(t.id)}" aria-pressed="${f === t.id}">
-        <span class="lec-name">${esc(t.name)}</span><span class="lec-meta">${n} ${n === 1 ? 'Karte' : 'Karten'}${n ? ` · ${p} % sicher` : ''}${t.v ? ` · ${t.v} ${t.v === 1 ? 'Video' : 'Videos'}` : ''}</span>
+      return `<button class="lec" data-action="lec-open" data-l="${esc(t.id)}">
+        <span class="lec-name">${esc(t.name)}</span><span class="lec-meta">${n} ${n === 1 ? 'Karte' : 'Karten'}${n ? ` · ${p} % sicher` : ''}${t.v ? ` · ${t.v} ${t.v === 1 ? 'Video' : 'Videos'}` : ''}${lecNote(s.id, t.id) ? ' · Notizen' : ''}</span>
         <span class="tile-bar"><i style="width:${p}%"></i></span></button>` }).join('')}</div>`;
 }
 function lecAddSheet(after){
@@ -1304,14 +1397,14 @@ async function moveSelected(lecId){
 function learnSheet(sid){
   const lecs = lecturesOf(sid), all = cardsOf(sid);
   if (!all.length) return;
-  const f = state.view.lec && state.view.lec !== 'all' ? state.view.lec : null;
+  const f = state.view.name === 'lecture' && state.view.lec ? state.view.lec : null;
   const keys = [...lecs.map(L => L.id), ...(all.some(c => !lecOf(c)) ? ['none'] : [])];
   if (!lecSel || lecSel.sid !== sid || lecSel.mode !== 'learn') lecSel = {sid, mode:'learn', sel:new Set(f ? [f] : keys), types:new Set(TYPES)};
   if (!lecSel.types) lecSel.types = new Set(TYPES);
   const inLec = lecs.length ? all.filter(c => lecSel.sel.has(lecKey(c))) : all;
   const n = inLec.filter(c => lecSel.types.has(c.type)).length;
   const rounds = roundsOf(sid), curKey = roundKey(lecs.length ? lecSel.sel : null, lecSel.types);
-  const open = Object.entries(rounds).map(([k, r]) => ({k, r, i:roundInfo(sid, r)})).filter(x => x.i.open && (x.i.done || x.r.again)).sort((a, b) => b.r.at - a.r.at);
+  const open = Object.entries(rounds).filter(([k, r]) => !r.only && !k.startsWith('plan|')).map(([k, r]) => ({k, r, i:roundInfo(sid, r)})).filter(x => x.i.open && (x.i.done || x.r.again)).sort((a, b) => b.r.at - a.r.at);
   const curOpen = open.find(x => x.k === curKey);
   openSheet(`<h2>Was möchtest du lernen?</h2>
     ${open.length ? `<div class="setup-group"><span class="lbl">Weiterlernen, wo du aufgehört hast</span>
@@ -1365,9 +1458,9 @@ function ytId(u){
 }
 const isVideoFile = u => /\.(mp4|m4v|mov|webm)(\?|#|$)/i.test(u);
 const videoSource = u => ytId(u) ? 'YouTube' : /notebooklm\.google|gemini/i.test(u) ? 'NotebookLM' : isVideoFile(u) ? 'Videodatei' : (() => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return 'Link' } })();
-function videosSection(s, f){
+function videosSection(s, f, noSub){
   const all = videosOf(s.id), shown = all.filter(v => inFilter(v, f)), seen = shown.filter(v => v.watched).length;
-  const fName = f === 'all' ? '' : f === 'none' ? 'Ohne Vorlesung' : (lecturesOf(s.id).find(L => L.id === f) || {}).name || '';
+  const fName = f === 'all' || noSub ? '' : f === 'none' ? 'Ohne Vorlesung' : (lecturesOf(s.id).find(L => L.id === f) || {}).name || '';
   return `<div class="section-h"><h2>Videos${fName ? ` <span class="sh-sub">· ${esc(fName)}</span>` : ''}</h2><button class="btn" data-action="video-add">${I.plus}Video</button></div>
     ${shown.length ? `<p class="muted small" style="margin:-4px 0 10px">${seen} von ${shown.length} gesehen</p><ul class="clist" style="margin-bottom:28px">${shown.map(v => videoRow(v, f, s.id)).join('')}</ul>`
       : `<p class="muted small" style="margin:0 0 28px">${all.length ? 'In dieser Auswahl gibt es keine Videos.' : 'Füge Erklärvideos als Link hinzu, zum Beispiel von YouTube («Nicht gelistet») oder einen NotebookLM-Link. Sie laufen dann direkt in der App.'}</p>`}`;
@@ -1471,7 +1564,7 @@ function cardRow(c, f, sel){
   return `<li class="crow ${picking ? 'picking' : ''} ${on ? 'picked' : ''}" ${picking ? `data-action="sel-toggle" data-id="${esc(c.id)}" role="checkbox" aria-checked="${on}" tabindex="0"` : ''}>
     ${picking ? '<span class="pick-box"></span>' : ''}<div class="crow-main">
     <div class="crow-tags"><span class="tag t-${esc(c.type)}">${esc(TYPE_NAMES[c.type] || '')}</span><span class="tag">${c.lang === 'en' ? 'EN' : 'DE'}</span>
-    ${L && f === 'all' ? `<span class="tag t-lec">${esc(L.name)}</span>` : ''}${m ? `<span class="tag">${I.clip}${m}</span>` : ''}</div>
+    ${L && f === 'all' ? `<span class="tag t-lec">${esc(L.name)}</span>` : ''}${m ? `<span class="tag">${I.clip}${m}</span>` : ''}${c.hard ? '<span class="tag t-hard">Schwierig</span>' : ''}</div>
     <div class="crow-q">${fmt(c.question) || '<span class="muted">(nur Anhang)</span>'}</div>
     ${c.type === 'basic' && !picking ? `<button class="link-btn" data-action="convert" data-id="${esc(c.id)}">${I.flip}In Choice-Frage umwandeln</button>` : ''}</div>
     ${picking ? '' : `<button class="icon-btn" data-action="edit-card" data-id="${esc(c.id)}" aria-label="Karte bearbeiten">${I.edit}</button><button class="icon-btn danger" data-action="del-card" data-id="${esc(c.id)}" aria-label="Karte löschen">${I.trash}</button>`}</li>`;
@@ -1587,6 +1680,7 @@ async function saveDraft(again){
     if (d.lectureId && lecturesOf(d.subjectId).some(L => L.id === d.lectureId)) c.lectureId = d.lectureId;
     if (orig && orig.last) { c.last = orig.last; c.lastAt = orig.lastAt }
     if (orig && orig.firstKnown) c.firstKnown = orig.firstKnown;
+    if (orig && orig.hard) { c.hard = orig.hard; c.hardOk = orig.hardOk || 0 }
     if (d.type === 'basic') { c.answer = d.answer.trim(); c.aMedia = await storeFiles(d.aMedia) }
     else { c.options = []; for (const o of d.options) c.options.push({text:o.text.trim(), correct:o.correct === true, explanation:o.explanation.trim(), media: await storeFiles(o.media)}) }
     await put('cards', c);
@@ -1613,7 +1707,8 @@ const roundKey = (sel, types) => (sel ? [...sel].sort().join(',') : '*') + '|' +
 const strArr = a => Array.isArray(a) ? a.map(String).slice(0, 5000) : [];
 const normRounds = r => { const o = {}; if (r && typeof r === 'object') Object.entries(r).forEach(([k, x]) => { if (!x || typeof x !== 'object') return;
   o[k] = {sel: Array.isArray(x.sel) ? strArr(x.sel) : null, types: Array.isArray(x.types) ? strArr(x.types).filter(t => TYPES.includes(t)) : null,
-    queue:strArr(x.queue), doneIds:strArr(x.doneIds), seen:strArr(x.seen), again:+x.again || 0, pts:+x.pts || 0, maxPts:+x.maxPts || 0, at:+x.at || 0} }); return o };
+    queue:strArr(x.queue), doneIds:strArr(x.doneIds), seen:strArr(x.seen), again:+x.again || 0, pts:+x.pts || 0, maxPts:+x.maxPts || 0, at:+x.at || 0};
+  if (Array.isArray(x.only)) o[k].only = strArr(x.only) }); return o };
 const roundsOf = sid => { const m = state.learnPos.map[sid]; return m && m.rounds ? m.rounds : {} };
 let lpSaving = Promise.resolve();
 function saveLearnPos(){ const snap = JSON.parse(JSON.stringify(state.learnPos)); lpSaving = lpSaving.then(() => put('meta', snap, true)).catch(() => {}) }
@@ -1626,10 +1721,10 @@ function setRound(sid, key, round){
   saveLearnPos(); scheduleSync();
 }
 function storeRound(){
-  const s = state.session; if (!s) return;
-  const key = roundKey(s.sel, s.types);
+  const s = state.session; if (!s || s.hard) return;
+  const key = s.key || roundKey(s.sel, s.types);
   if (!s.queue.some(id => cardById(id))) return setRound(s.sid, key, null);
-  setRound(s.sid, key, {sel: s.sel ? [...s.sel] : null, types: s.types ? [...s.types] : null, queue:[...s.queue], doneIds:[...s.doneIds],
+  setRound(s.sid, key, {sel: s.sel ? [...s.sel] : null, types: s.types ? [...s.types] : null, ...(s.only ? {only:[...s.only]} : {}), queue:[...s.queue], doneIds:[...s.doneIds],
     seen:[...s.seen], again:s.again, pts:s.pts, maxPts:s.maxPts, at:Date.now()});
 }
 function roundInfo(sid, r){
@@ -1649,12 +1744,14 @@ function roundLabel(sid, r){
   const b = tps.length === avail.length ? '' : tps.map(t => t === 'basic' ? 'Karteikarten' : TYPE_NAMES[t]).join(', ');
   return [a, b].filter(Boolean).join(' · ') || 'Alle Karten';
 }
-function startLearn(sid, sel, types, resume){
-  const match = c => (!sel || sel.has(lecKey(c))) && (!types || types.has(c.type));
-  const ids = cardsOf(sid).filter(match).map(c => c.id);
+function startLearn(sid, sel, types, resume, hard, only, key0){
+  only = only ? new Set(only) : null;
+  const match = c => (!sel || sel.has(lecKey(c))) && (!types || types.has(c.type)) && (!hard || c.hard) && (!only || only.has(c.id));
+  let ids = cardsOf(sid).filter(match).map(c => c.id);
   if (!ids.length) return;
-  const key = roundKey(sel, types), r = resume ? roundsOf(sid)[key] : null;
-  state.session = {sid, sel: sel ? new Set(sel) : null, types: types ? new Set(types) : null, queue:ids, total:ids.length, done:0, known:0, again:0, pts:0, maxPts:0, seen:new Set(), doneIds:new Set(), cur:null};
+  if (hard) { resume = false; ids = shuffle(ids) }
+  const key = key0 || roundKey(sel, types), r = resume ? roundsOf(sid)[key] : null;
+  state.session = {sid, sel: sel ? new Set(sel) : null, types: types ? new Set(types) : null, queue:ids, total:ids.length, done:0, known:0, again:0, pts:0, maxPts:0, seen:new Set(), doneIds:new Set(), cur:null, hard:!!hard, left:0, only, key};
   if (r) {
     const s = state.session, ok = id => { const c = cardById(id); return c && match(c) };
     s.doneIds = new Set(r.doneIds.filter(ok));
@@ -1671,14 +1768,14 @@ function startLearn(sid, sel, types, resume){
 function nextCard(){
   const s = state.session;
   while (s.queue.length && !cardById(s.queue[0])) s.queue.shift();
-  if (!s.queue.length) { setRound(s.sid, roundKey(s.sel, s.types), null); return go({name:'done'}) }
+  if (!s.queue.length) { if (!s.hard) setRound(s.sid, s.key || roundKey(s.sel, s.types), null); return go({name:'done'}) }
   s.cur = {id:s.queue[0], flipped:false, ever:false, checked:false, sel:[], judge:[null, null, null, null], result:null};
   go({name:'learn'});
 }
 function viewLearn(){
   const s = state.session, c = cardById(s.cur.id), sb = subj(s.sid), lang = c.lang === 'en' ? 'en' : 'de', T = L[lang], cur = s.cur;
   const color = safeColor(sb && sb.color);
-  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="end-learn">${I.back}Beenden</button><div class="bar-title center"></div><div style="width:92px"></div></div>`;
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="end-learn">${I.back}Beenden</button><div class="bar-title center"></div><button class="bar-act" data-action="learn-restart">Von vorne</button></div>`;
   barEl.querySelector('.bar-title').textContent = sb ? sb.name : '';
   const pct = Math.round(s.done / s.total * 100);
   let body = '';
@@ -1703,12 +1800,14 @@ function viewLearn(){
   const showRate = c.type === 'basic' ? cur.ever : cur.checked;
   const sug = cur.checked ? (cur.result.ok ? 'known' : 'again') : '';
   mainEl.innerHTML = `<div style="--c:${color}">
+    ${s.hard ? '<div class="learn-hardlbl">Schwierig · gewusst-Serie: ' + (c.hardOk || 0) + ' von 2</div>' : s.key && s.key.startsWith('plan|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Heute laut Prüfungsplan</div>' : ''}
     <div class="learn-top"><div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <span class="count">${s.done} / ${s.total}</span></div>
     ${body}
     <div class="rate ${showRate ? '' : 'hide'}" lang="${lang}">
       <button type="button" class="btn again ${sug === 'again' ? 'suggest' : ''}" data-action="rate" data-k="0">${T.again}</button>
-      <button type="button" class="btn known ${sug === 'known' ? 'suggest' : ''}" data-action="rate" data-k="1">${T.known}</button></div></div>`;
+      <button type="button" class="btn known ${sug === 'known' ? 'suggest' : ''}" data-action="rate" data-k="1">${T.known}</button></div>
+    <div class="hard-row"><button type="button" class="hard-tg ${c.hard ? 'on' : ''}" data-action="hard-toggle">${c.hard ? '★ In «Schwierig» · entfernen' : '☆ Zu «Schwierig» hinzufügen'}</button></div></div>`;
 }
 function explBlock(kind, head, o, T){
   return `<div class="expl ${kind}"><div class="expl-h">${esc(head)}</div>
@@ -1772,22 +1871,28 @@ async function rate(known){
   c.stats = c.stats || {known:0, again:0};
   c.last = known ? 'known' : 'again'; c.lastAt = Date.now();
   record(c.subjectId, [known]);
-  if (known) { if (!c.stats.known && !c.firstKnown) c.firstKnown = Date.now(); s.known++; s.done++; c.stats.known++; s.doneIds.add(id) }
-  else { s.again++; c.stats.again++; s.queue.splice(Math.min(3, s.queue.length), 0, id) }
+  if (known) { if (!c.stats.known && !c.firstKnown) c.firstKnown = Date.now(); s.known++; s.done++; c.stats.known++; s.doneIds.add(id);
+    if (s.hard && c.hard) { c.hardOk = (c.hardOk || 0) + 1; if (c.hardOk >= 2) { delete c.hard; delete c.hardOk; s.left++ } } }
+  else { s.again++; c.stats.again++; markHard(c); s.queue.splice(Math.min(3, s.queue.length), 0, id) }
   put('cards', c).catch(() => {});
   if (s.queue.some(x => cardById(x))) storeRound();
   nextCard();
 }
 function viewDone(){
-  const s = state.session, sb = subj(s.sid);
+  const s = state.session, sb = subj(s.sid), isPlanDay = !!(s.key && s.key.startsWith('plan|'));
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="open-subject" data-id="${esc(s.sid)}">${I.back}Fach</button><div class="bar-title"></div></div>`;
   const pts = Math.round(s.pts * 10) / 10;
   mainEl.innerHTML = `<div class="done" style="--c:${safeColor(sb && sb.color)}"><div class="deck-art"><i></i><i></i><i></i></div>
-    <h1>Runde geschafft</h1><p class="muted">Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} in «${esc(sb ? sb.name : '')}» durchgearbeitet.</p>
+    <h1>${s.hard ? 'Schwierige Karten geschafft' : isPlanDay ? 'Tagesmenge geschafft' : 'Runde geschafft'}</h1><p class="muted">${isPlanDay
+      ? `Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} gewusst, die der Prüfungsplan heute vorsieht. Du kannst sie nochmals üben oder schon weitere Karten lernen.`
+      : s.hard
+      ? `Du hast alle ${s.total} schwierigen ${s.total === 1 ? 'Karte' : 'Karten'} gewusst. ${s.left ? `${s.left} ${s.left === 1 ? 'Karte hat' : 'Karten haben'} den Stapel verlassen, weil du sie 2-mal hintereinander gewusst hast.` : 'Weisst du eine Karte hier 2-mal hintereinander, verlässt sie den Stapel.'} ${hardOf(s.sid).length ? `Noch ${hardOf(s.sid).length} im Stapel.` : 'Der Stapel ist leer.'}`
+      : `Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} in «${esc(sb ? sb.name : '')}» durchgearbeitet.`}</p>
     <div class="stats"><div class="stat"><b>${s.total}</b><span>Karten gewusst</span></div>
       <div class="stat"><b>${s.again}</b><span>× nochmal geübt</span></div>
       ${s.maxPts ? `<div class="stat"><b>${num(pts, 'de')} / ${s.maxPts}</b><span>Punkte bei Choice-Fragen (erster Versuch)</span></div>` : ''}</div>
-    <div class="done-actions"><button class="btn primary" data-action="learn">Nochmal lernen</button>
+    <div class="done-actions">${!s.hard || cardsOf(s.sid).some(c => c.hard && (!s.sel || s.sel.has(lecKey(c)))) ? `<button class="btn primary" data-action="learn">${s.hard ? 'Schwierige nochmal' : isPlanDay ? `Diese ${s.total} nochmal` : 'Nochmal von vorne'}</button>` : ''}
+      ${isPlanDay ? `<button class="btn" data-action="plan-more" data-id="${esc(s.sid)}">Weitere Karten lernen</button>` : ''}
       <button class="btn" data-action="open-subject" data-id="${esc(s.sid)}">Zurück zum Fach</button></div></div>`;
 }
 
@@ -1799,7 +1904,7 @@ function examSetupSheet(sid){
   const lecs = lecturesOf(sid), allC = cardsOf(sid);
   const keys = [...lecs.map(L => L.id), ...(allC.some(c => !lecOf(c)) ? ['none'] : [])];
   if (!setup || setup.sid !== sid) {
-    const f = state.view.name === 'subject' && state.view.lec && state.view.lec !== 'all' ? state.view.lec : null;
+    const f = state.view.name === 'lecture' && state.view.lec ? state.view.lec : null;
     setup = {sid, types:new Set(TYPES), count:20, lecs:new Set(f ? [f] : keys)};
   }
   if (!setup.lecs) setup.lecs = new Set(keys);
@@ -1874,7 +1979,8 @@ async function submitExam(){
   e.results = {};
   const changed = [];
   e.ids.forEach(id => { const a = e.answers[id], c = cardById(id); a.checked = true; e.results[id] = scoreOf(c, a);
-    c.last = e.results[id].score === 1 ? 'known' : 'again'; c.lastAt = Date.now(); if (e.results[id].score === 1 && !c.firstKnown) c.firstKnown = Date.now(); changed.push(c) });
+    c.last = e.results[id].score === 1 ? 'known' : 'again'; c.lastAt = Date.now(); if (e.results[id].score === 1 && !c.firstKnown) c.firstKnown = Date.now();
+    if (e.results[id].score < 1) markHard(c); changed.push(c) });
   putMany('cards', changed).catch(() => {});
   record(e.sid, e.ids.map(id => e.results[id].score === 1));
   if (!e.retry) {
@@ -2045,7 +2151,7 @@ async function applyRemote(row){
       if (!ch) return false;
       applyResets(); await put('meta', rz, true); return true;
     }
-    const pm = /^(cal|todo):(.+)$/.exec(String(row.id));
+    const pm = /^(cal|todo|note):(.+)$/.exec(String(row.id));
     if (pm) {
       const id = pm[2], ru = +row.updated_at || 0, loc = state.planner.items[id];
       if (loc && (loc.u || 0) >= ru) return false;
@@ -2294,7 +2400,7 @@ async function resetProgress(sid){
     ok:'Zurücksetzen', danger:true});
   if (!ok) return;
   const now = Date.now(), cs = state.cards.filter(c => !sid || c.subjectId === sid), lsn = state.lessons.filter(l => !sid || l.subjectId === sid), subs = state.subjects.filter(x => !sid || x.id === sid);
-  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; c.stats = {known:0, again:0} });
+  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; delete c.hard; delete c.hardOk; c.stats = {known:0, again:0} });
   lsn.forEach(l => { l.progress = null });
   subs.forEach(x => { x.exams = []; x.examsResetAt = now });
   try {
@@ -2441,7 +2547,7 @@ function homeOrg(){
 function homePlans(){
   const xs = state.subjects.map(s => ({s, x:planCalc(s)})).filter(o => o.x && o.x.left >= 0).sort((a, b) => a.x.exam - b.x.exam);
   if (!xs.length) return '';
-  return `<div class="hplans"><h2>Prüfungen</h2>${xs.map(({s, x}) => `<button class="hplan" data-action="open-subject" data-id="${esc(s.id)}" data-tone="${x.tone}" style="--c:${safeColor(s.color)}">
+  return `<div class="hplans"><h2>Prüfungen</h2>${xs.map(({s, x}) => `<button class="hplan" data-action="open-subject" data-top="1" data-id="${esc(s.id)}" data-tone="${x.tone}" style="--c:${safeColor(s.color)}">
     <span class="hp-top"><b>${esc(x.p.name)}</b><span class="pill">${x.status}</span></span>
     <span class="small muted">${esc(s.name)} · ${dLabel(x.exam)} · ${leftText(x.left)}</span><span class="small">${todayText(x, true)}</span></button>`).join('')}</div>`;
 }
@@ -2491,9 +2597,23 @@ async function deletePlan(sid){
   delete s.plan; planSel = null;
   try { await put('subjects', s); render(); toast('Plan gelöscht') } catch { toast('Löschen hat nicht geklappt') }
 }
-function planLearn(sid){
+/* «Heute lernen» (v29): ein Stapel mit genau der Tagesmenge des Plans. Dazu gehören die Karten, die heute schon erledigt
+   wurden, und die nächsten noch offenen Karten in Plan-Reihenfolge, bis die Tagesmenge erreicht ist. Der Plan selbst
+   (Verteilung, Menge pro Tag) bleibt unverändert. An Wiederholungs- und freien Tagen wie bisher. */
+function planTodayIds(x){
+  const t0 = x.today.getTime(), cards = x.units.flatMap(u => u.cards);
+  const doneToday = cards.filter(c => planDone(c) && c.firstKnown && c.firstKnown >= t0);
+  const n = Math.max(0, x.goalT - x.doneBefore);
+  const open = cards.filter(c => !planDone(c)).slice(0, Math.max(0, n - doneToday.length));
+  return [...doneToday, ...open].map(c => c.id);
+}
+function planLearn(sid, more){
   const x = planCalc(subj(sid)); if (!x || !x.total) return;
   const lecs = lecturesOf(sid).length;
+  if (!more && x.isLearn && !x.isRev && x.done < x.total && x.left > 0) {
+    const ids = planTodayIds(x);
+    if (ids.length) return startLearn(sid, null, null, true, false, ids, 'plan|' + dayKey());
+  }
   const keys = (x.isRev || x.done >= x.total || !x.focus) ? x.units.map(u => u.key) : [x.focus.key];
   startLearn(sid, lecs ? new Set(keys) : null, new Set(TYPES), true);
 }
@@ -2513,9 +2633,10 @@ const durText = n => n < 60 ? `${n} min` : `${Math.floor(n / 60)} h${n % 60 ? ` 
 const pItems = () => Object.values(state.planner.items).filter(x => !x.del);
 const todosAll = () => pItems().filter(x => x.k === 'todo');
 function normPItem(x){
-  if (!x || typeof x !== 'object' || !['cal','todo'].includes(x.k)) return null;
-  const o = {id:String(x.id), k:x.k, title:String(x.title || '').slice(0, 200), sid: x.sid ? String(x.sid) : '', lec: x.lec ? String(x.lec) : '', note:String(x.note || '').slice(0, 4000), u:+x.u || 0};
+  if (!x || typeof x !== 'object' || !['cal','todo','note'].includes(x.k)) return null;
+  const o = {id:String(x.id), k:x.k, title:String(x.title || '').slice(0, 200), sid: x.sid ? String(x.sid) : '', lec: x.lec ? String(x.lec) : '', note:String(x.note || '').slice(0, x.k === 'note' ? 30000 : 4000), u:+x.u || 0};
   if (x.del) o.del = 1;
+  if (x.k === 'note') return o;
   if (x.k === 'cal') {
     o.date = isYmd(x.date) ? String(x.date) : dayKey(); o.type = BTN[x.type] ? x.type : 'other';
     o.start = Math.max(0, Math.min(1425, Math.round(+x.start || 0))); o.end = Math.max(o.start + 5, Math.min(1440, Math.round(+x.end || o.start + 60)));
@@ -2712,7 +2833,7 @@ function viewDay(){
       <button class="icon-btn flip-x" data-action="day-go" data-d="${ymd(addD(dt, 7))}" aria-label="Woche vor">${I.back}</button></div></div>
     <div class="wk-strip">${week.map(d => { const k = ymd(d), n = blocksOn(k).length;
       return `<button data-action="day-go" data-d="${k}" class="${k === date ? 'on' : ''} ${k === today ? 'today' : ''} ${exd[k] ? 'exam' : ''}" aria-label="${DAYS_LONG[d.getDay()]} ${d.getDate()}.${exd[k] ? ', Prüfung' : ''}"><span>${WDN[d.getDay()]}</span><b>${d.getDate()}</b><i class="${n ? 'has' : ''}"></i></button>` }).join('')}</div>
-    ${ex.map(e => `<button class="exam-band" data-action="open-subject" data-id="${esc(e.sid)}">${I.pin}<span><b>${esc(e.name)}</b> · ${esc(e.subj)}</span></button>`).join('')}
+    ${ex.map(e => `<button class="exam-band" data-action="open-subject" data-top="1" data-id="${esc(e.sid)}">${I.pin}<span><b>${esc(e.name)}</b> · ${esc(e.subj)}</span></button>`).join('')}
     ${behind.map(({s, x}) => { const n = x.sollY - x.done, m = Math.max(15, Math.min(120, Math.ceil(n * 1.5 / 15) * 15));
       return `<div class="sugg warn"><span>${I.target}<span><b>${n} ${n === 1 ? 'Karte' : 'Karten'} im Rückstand</b><span class="small">${esc(x.p.name)} · Heute ${durText(m)} extra einplanen?</span></span></span><button class="btn" data-action="catch-up" data-id="${esc(s.id)}">Einplanen</button></div>` }).join('')}
     ${sugg.map(({s, x}) => `<div class="sugg"><span>${I.cal}<span><b>Vorschlag aus dem Prüfungsplan</b><span class="small">${esc(s.name)} · ${x.isRev ? 'Wiederholen' : `${esc(x.focus ? x.focus.name : '')}, noch ${Math.max(0, x.goalT - x.done)} Karten`}</span></span></span>
@@ -3004,7 +3125,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v28';
+const APP_VERSION = 'v29';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -3016,7 +3137,8 @@ const HELP = [
     <p>Damit deine Karten auf allen Geräten gleich sind, meldest du dich überall mit demselben Konto an (siehe «Auf allen Geräten»).</p>
     <p>Die App funktioniert auch ohne Internet. Neue Versionen lädt sie von selbst, wenn du sie ein- bis zweimal neu öffnest.</p>`},
   {id:'subjects', t:'Fächer und Vorlesungen', go:'new-subject', g:'Fach anlegen', b:`<p>Alles ist nach <b>Fächern</b> geordnet, zum Beispiel «History of Psychology». Ein neues Fach legst du auf der Startseite mit dem Plus an.</p>
-    <p>Innerhalb eines Fachs kannst du <b>Vorlesungen</b> anlegen («+ Vorlesung»). Die Kacheln oben auf der Fachseite sind Filter: Tippst du auf eine Vorlesung, siehst du nur deren Karten, Lektionen und Videos.</p>
+    <p>Innerhalb eines Fachs kannst du <b>Vorlesungen</b> anlegen («+ Vorlesung»). Tippst du auf eine Vorlesung, öffnet sich ihre <b>eigene Seite</b> mit Fortschritt, Notizen, Videos, Lektionen und Karten nur dieser Vorlesung. Von dort startest du Lernen und Prüfung direkt für diese Vorlesung.</p>
+    <p><b>Notizen:</b> Auf der Vorlesungsseite schreibst du frei, was du dir merken willst, zum Beispiel was an die Prüfung kommt. Tippe auf die Notiz, um sie zu ändern; sie wird beim Tippen automatisch gespeichert und auf allen Geräten abgeglichen. Formatieren kannst du wie bei den Karten.</p>
     <p>Mit dem <b>Stift</b> bei den Vorlesungen kannst du sie umbenennen, ordnen oder löschen. Mit «Auswählen» verschiebst du mehrere Karten in eine andere Vorlesung.</p>`},
   {id:'cards', t:'Karten erstellen', go:'help-card', g:'Neue Karte', b:`<p>Auf der Fachseite tippst du auf «Neue Karte» und wählst den Kartentyp:</p>
     <ul><li><b>Karteikarte:</b> Frage vorne, Antwort hinten.</li>
@@ -3040,7 +3162,8 @@ const HELP = [
     <p>Treffer sind <b>gelb</b> markiert. Tippst du auf ein Ergebnis, siehst du die ganze Karte; mit «Bearbeiten» änderst du sie und kommst danach zu deinen Suchergebnissen zurück.</p>`},
   {id:'learn', t:'Lernen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Lernen starten»</b>. Du wählst, welche Vorlesungen und welche Fragetypen du üben willst, zum Beispiel nur K-prim.</p>
     <p>Bei Karteikarten tippst du auf die Karte, um sie umzudrehen, dann auf <b>«Gewusst»</b> oder <b>«Nochmal üben»</b>. Bei Choice-Fragen wählst du deine Antworten und tippst auf «Prüfen». Karten, die du nochmal üben willst, kommen ein paar Karten später wieder.</p>
-    <p><b>Weiterlernen:</b> Hörst du mittendrin auf, merkt sich die App die Stelle. Beim nächsten «Lernen starten» steht oben «Weiterlernen, wo du aufgehört hast». Mit «Von vorne» beginnst du neu.</p>`},
+    <p><b>Stapel «Schwierig»:</b> Jede Karte, die du falsch hast, landet zusätzlich im Stapel «Schwierig», egal ob beim Lernen, beim Prüfungsplan oder im Prüfungsmodus. Mit dem Knopf «Schwierig» auf der Fach- oder Vorlesungsseite übst du nur diese Karten. Weisst du eine Karte dort 2-mal hintereinander, verlässt sie den Stapel; hast du sie später wieder falsch, kommt sie zurück. Beim Lernen kannst du eine Karte auch selbst hinzufügen oder entfernen.</p>
+    <p><b>Weiterlernen:</b> Hörst du mittendrin auf, merkt sich die App die Stelle. Beim nächsten «Lernen starten» steht oben «Weiterlernen, wo du aufgehört hast». Mit <b>«Von vorne»</b> oben rechts beginnst du eine Runde jederzeit neu; deine Statistik bleibt dabei erhalten.</p>`},
   {id:'exam', t:'Prüfungsmodus', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Mit «Prüfung starten» übst du wie in einem echten Test: Du beantwortest alle Fragen, erst am Ende gibt es die Auswertung mit Punkten und Erklärungen. Mit «Fehler nochmal prüfen» übst du nur die falschen Fragen.</p>
     <p>Karteikarten bewertest du in der Prüfung selbst.</p>`},
   {id:'lessons', t:'Lektionen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Eine Lektion ist wie ein Kapitel in einer Theorie-App: Text zum Lesen, dazwischen Fragen. Du kannst Lektionen selbst schreiben oder als Datei importieren. Mit dem Stift ordnest du eine Lektion einer Vorlesung zu.</p>`},
@@ -3048,7 +3171,7 @@ const HELP = [
     <p>Mit dem Haken markierst du ein Video als gesehen.</p>`},
   {id:'plan', t:'Prüfungsplan', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Prüfungsplan erstellen»</b>. Du gibst Name und Datum des Tests ein, welche Vorlesungen drankommen, an welchen Wochentagen du lernst und wie viele Tage du vor dem Test nur wiederholen willst.</p>
     <p>Die App verteilt die Vorlesungen auf die Tage, grosse Vorlesungen bekommen mehr Tage. Sie zeigt dir, ob du <b>im Plan, voraus oder im Rückstand</b> bist, und dein <b>Tagesziel</b>. Eine Karte zählt als erledigt, sobald du sie einmal gewusst bzw. ganz richtig beantwortet hast.</p>
-    <p>Knöpfe: «Heute lernen» startet die richtige Vorlesung, «Ganzer Plan» zeigt die Tage, «Lernzeiten einplanen» setzt Lernblöcke in deinen Kalender, «Aufgaben erstellen» legt To-dos pro Vorlesung an.</p>`},
+    <p>Knöpfe: «Heute lernen» startet genau die Karten, die der Plan heute vorsieht. Hast du sie alle gewusst, kannst du sie mit «Diese nochmal» wiederholen oder mit «Weitere Karten lernen» schon weitermachen. «Ganzer Plan» zeigt die Tage, «Lernzeiten einplanen» setzt Lernblöcke in deinen Kalender, «Aufgaben erstellen» legt To-dos pro Vorlesung an.</p>`},
   {id:'day', t:'Tagesplan und Woche', go:'day', g:'Tagesplan öffnen', b:`<p>Der Tagesplan sieht aus wie ein Kalender. Oben wechselst du zwischen <b>Tag</b> und <b>Woche</b>.</p>
     <ul><li><b>Neuer Block:</b> auf eine freie Stelle oder auf + tippen. Titel selbst schreiben oder einen Vorschlag antippen, dazu Art, Fach, Vorlesung und Zeit. Auf Wunsch «jede Woche wiederholen».</li>
     <li><b>Verschieben:</b> Block halten und ziehen. Mit dem Griff unten änderst du die Dauer. Kurz antippen öffnet ihn zum Bearbeiten.</li>
@@ -3182,14 +3305,14 @@ function hitSnippet(F, W){
 function viewSearch(){
   const v = state.view, subs = state.subjects, ae = document.activeElement;
   const had = ae && ae.id === 'search-q', caret = had ? ae.selectionStart : null;
-  const fromSubj = v.from && v.from.name === 'subject' && subj(v.from.id);
+  const fromSubj = v.from && (v.from.name === 'subject' || v.from.name === 'lecture') && subj(v.from.id);
   if (!v.sid && subs.length === 1) v.sid = subs[0].id;
   const lecs = v.sid ? lecturesOf(v.sid) : [];
   if (v.lec && v.lec !== 'none' && !lecs.some(L => L.id === v.lec)) v.lec = '';
   const noLec = v.sid && lecs.length && cardsOf(v.sid).some(c => !lecOf(c));
   const lecChips = lecs.length ? `<div class="search-chips lec-chips">${[['', 'Alle Vorlesungen'], ...lecs.map(L => [L.id, L.name]), ...(noLec ? [['none', 'Ohne Vorlesung']] : [])]
     .map(([id, nm]) => `<button class="chip-t ${(v.lec || '') === id ? 'on' : ''}" data-action="search-lec" data-id="${esc(id)}">${esc(nm)}</button>`).join('')}</div>` : '';
-  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="search-back">${I.back}${fromSubj ? 'Fach' : 'Fächer'}</button><div class="bar-title center">Karten suchen</div><span style="width:72px"></span></div>`;
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="search-back">${I.back}${fromSubj ? (v.from.name === 'lecture' ? 'Vorlesung' : 'Fach') : 'Fächer'}</button><div class="bar-title center">Karten suchen</div><span style="width:72px"></span></div>`;
   mainEl.innerHTML = `<label class="search-box">${I.search}<input type="search" id="search-q" value="${esc(v.q || '')}" placeholder="Stichwort, z. B. law of effect" aria-label="Karten durchsuchen" autocomplete="off" autocapitalize="off" enterkeyhint="search"></label>
     ${subs.length > 1 ? `<div class="search-chips">${[['', 'Alle Fächer'], ...subs.map(x => [x.id, x.name])].map(([id, nm]) => `<button class="chip-t ${(v.sid || '') === id ? 'on' : ''}" data-action="search-sid" data-id="${esc(id)}">${esc(nm)}</button>`).join('')}</div>` : ''}
     ${lecChips}
@@ -3303,7 +3426,7 @@ function viewStats(){
     <section class="card-box"><h2>Nach Fach</h2>
       ${state.subjects.length ? `<table class="subj"><thead><tr><th>Fach</th><th class="n">sicher</th><th class="n">Quote</th><th class="n">Prüfung</th></tr></thead><tbody>
       ${state.subjects.map(s => { const p = progressOf(s.id), q = quoteOf(s.id), ex = (s.exams || []).slice(-1)[0];
-        return `<tr data-action="open-subject" data-id="${esc(s.id)}" style="cursor:pointer"><td><span class="dot" style="--c:${safeColor(s.color)};display:inline-block;margin-right:8px"></span>${esc(s.name)}</td>
+        return `<tr data-action="open-subject" data-top="1" data-id="${esc(s.id)}" style="cursor:pointer"><td><span class="dot" style="--c:${safeColor(s.color)};display:inline-block;margin-right:8px"></span>${esc(s.name)}</td>
         <td class="n">${p.total ? pct(p.sure, p.total) + ' %' : '–'}</td><td class="n">${q.t ? pct(q.r, q.t) + ' %' : '–'}</td><td class="n">${ex ? pct(ex.pts, ex.max) + ' %' : '–'}</td></tr>` }).join('')}</tbody></table>` : '<p class="muted">Noch keine Fächer.</p>'}</section>
     ${exams.length ? `<section class="card-box"><h2>Prüfungsverlauf</h2>
       <div class="trend">${exams.map(x => `<i style="height:${Math.max(4, pct(x.pts, x.max))}%" title="${esc(x.name)}: ${pct(x.pts, x.max)} % am ${fmtDate(x.at)}"></i>`).join('')}</div>
@@ -3625,6 +3748,7 @@ function normCard(c){
   if (c.last === 'known' || c.last === 'again') { out.last = c.last; out.lastAt = +c.lastAt || 0 }
   if (c.lectureId) out.lectureId = String(c.lectureId);
   if (+c.firstKnown) out.firstKnown = +c.firstKnown;
+  if (+c.hard) { out.hard = +c.hard; out.hardOk = Math.max(0, Math.min(2, +c.hardOk || 0)) }
   if (c.type === 'basic') { out.answer = String(c.answer || ''); out.aMedia = med(c.aMedia); return out }
   if (!Array.isArray(c.options)) return null;
   out.options = c.options.map(o => ({text:String(o && o.text || ''), correct:!!(o && o.correct === true), explanation:String(o && o.explanation || ''), media:med(o && o.media)}));
@@ -3639,7 +3763,8 @@ async function makeBackup(){
     const [subjects, cards, media, lessons, stats] = await Promise.all([all('subjects'), all('cards'), all('media'), all('lessons'), get('meta', 'stats')]);
     let offset = 0; const index = [], parts = [];
     for (const m of media.filter(x => x.data)) { const len = m.data.byteLength; index.push({id:m.id, name:m.name, type:m.type, size:m.size, offset, length:len}); parts.push(m.data); offset += len }
-    const json = new TextEncoder().encode(JSON.stringify({app:'karteikarten', version:1, exported:new Date().toISOString(), subjects, cards, lessons, stats: stats || null, media:index}));
+    const json = new TextEncoder().encode(JSON.stringify({app:'karteikarten', version:1, exported:new Date().toISOString(), subjects, cards, lessons, stats: stats || null, media:index,
+      notes:pItems().filter(x => x.k === 'note')}));
     const head = new TextEncoder().encode(MAGIC), lenBuf = new ArrayBuffer(4); new DataView(lenBuf).setUint32(0, json.byteLength, true);
     const blob = new Blob([head, lenBuf, json, ...parts], {type:'application/octet-stream'});
     const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -3703,6 +3828,13 @@ async function importBackup(file){
     if (touched.length) await putMany('subjects', touched);
     await putMany('cards', cards);
     await putMany('lessons', lessons);
+    for (const raw of (Array.isArray(meta.notes) ? meta.notes : [])) {
+      const x = normPItem({...raw, k:'note'}); if (!x || x.del) continue;
+      x.sid = remap[x.sid] || x.sid; if (lecMap[x.lec]) { x.lec = lecMap[x.lec]; x.id = 'n_' + x.lec }
+      const loc = state.planner.items[x.id];
+      if (loc && !loc.del && (loc.u || 0) >= x.u) continue;
+      putPItem(x);
+    }
     if (meta.stats && meta.stats.days && typeof meta.stats.days === 'object') {
       const days = state.stats.days;
       for (const [k, v] of Object.entries(meta.stats.days)) {
@@ -3727,7 +3859,18 @@ async function importBackup(file){
 /* ---------- Ereignisse ---------- */
 const actions = {
   'home': () => go({name:'home'}),
-  'open-subject': el => go({name:'subject', id:el.dataset.id}),
+  'open-subject': el => go({name:'subject', id:el.dataset.id, top:!!el.dataset.top}),
+  'lec-open': el => go({name:'lecture', id:state.view.id, lec:el.dataset.l}),
+  'lec-back': () => go({name:'subject', id:state.view.id, top:true}),
+  'learn-hard': el => { const sid = el.dataset.sid, l = el.dataset.l; if (!hardOf(sid, l || 'all').length) return; startLearn(sid, l && l !== 'all' ? new Set([l]) : null, null, false, true) },
+  'learn-restart': async () => { const s = state.session; if (!s) return;
+    if (!(await ask({title:'Von vorne beginnen?', text:'Diese Runde startet neu mit allen Karten der Auswahl. Deine Statistik und der Stapel «Schwierig» bleiben, wie sie sind.', ok:'Von vorne'}))) return;
+    startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key) },
+  'hard-toggle': () => { const s = state.session, c = s && cardById(s.cur.id); if (!c) return;
+    if (c.hard) { delete c.hard; delete c.hardOk; toast('Aus «Schwierig» entfernt') } else { markHard(c); toast('Zu «Schwierig» hinzugefügt') }
+    put('cards', c).catch(() => {}); render() },
+  'lnote-edit': () => { state.view.noteEdit = true; render(); const t = $('#lnote-ta'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length) } },
+  'lnote-done': () => { saveLecNote(); state.view.noteEdit = false; render() },
   'new-subject': () => newSubjectSheet(),
   'pick-color': el => { newColor = el.dataset.c; layer.querySelectorAll('.swatch').forEach(s => s.classList.toggle('on', s.dataset.c === newColor)) },
   'close-hint': () => { ls.set('hint-closed', '1'); render() },
@@ -3758,11 +3901,13 @@ const actions = {
   'rm-media': el => { (el.dataset.scope === 'l' ? lessonMedia : draftMedia)(el.dataset.key).splice(+el.dataset.i, 1); render() },
   'save-card': (el, e) => { e.preventDefault(); saveDraft(!!el.dataset.again) },
   'del-card': el => deleteCard(el.dataset.id),
-  'learn': () => state.view.name === 'done' ? startLearn(state.session.sid, state.session.sel, state.session.types) : learnSheet(state.view.id),
+  'learn': () => { if (state.view.name === 'done') { const s = state.session; return startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key) }
+    if (state.view.name === 'lecture' || (lecSel && lecSel.fromLec)) lecSel = null;
+    learnSheet(state.view.id); if (state.view.name === 'lecture' && lecSel) lecSel.fromLec = true },
   'lsel-toggle': el => { toggleLecSel(lecSel.sel, el.dataset.l, lecSel.sid); learnSheet(lecSel.sid) },
   'learn-go': () => { closeSheet(); startLearn(lecSel.sid, lecturesOf(lecSel.sid).length ? new Set(lecSel.sel) : null, new Set(lecSel.types)) },
   'ltype-toggle': el => { const t = el.dataset.t; if (lecSel.types.has(t)) lecSel.types.delete(t); else lecSel.types.add(t); learnSheet(lecSel.sid) },
-  'end-learn': () => { const s = state.session; if (s && s.queue.some(x => cardById(x)) && (s.doneIds.size || s.again)) toast('Gespeichert. Beim nächsten «Lernen starten» machst du hier weiter.'); go({name:'subject', id:s.sid}) },
+  'end-learn': () => { const s = state.session; if (s && !s.hard && s.queue.some(x => cardById(x)) && (s.doneIds.size || s.again)) toast('Gespeichert. Beim nächsten «Lernen starten» machst du hier weiter.'); go({name:'subject', id:s.sid}) },
   'learn-resume': el => { const sid = lecSel.sid, r = roundsOf(sid)[el.dataset.k]; if (!r) return learnSheet(sid); closeSheet();
     startLearn(sid, r.sel ? new Set(r.sel) : null, r.types ? new Set(r.types) : null, true) },
   'flip': el => {
@@ -3868,7 +4013,8 @@ const actions = {
   'lb-truth': el => { state.ldraft.blocks[+el.dataset.i].options[+el.dataset.o].correct = el.dataset.v === '1'; render() },
   'lb-addopt': el => { state.ldraft.blocks[+el.dataset.i].options.push(blankOpt()); render() },
   'lb-rmopt': el => { state.ldraft.blocks[+el.dataset.i].options.splice(+el.dataset.o, 1); render() },
-  'exam-setup': () => examSetupSheet(state.view.id || (state.exam && state.exam.sid)),
+  'exam-setup': () => { if (state.view.name === 'lecture' || (setup && setup.fromLec)) setup = null;
+    examSetupSheet(state.view.id || (state.exam && state.exam.sid)); if (state.view.name === 'lecture' && setup) setup.fromLec = true },
   'setup-type': el => { const t = el.dataset.t; if (setup.types.has(t)) { if (setup.types.size > 1) setup.types.delete(t) } else setup.types.add(t); examSetupSheet(setup.sid) },
   'esel-toggle': el => { toggleLecSel(setup.lecs, el.dataset.l, setup.sid); examSetupSheet(setup.sid) },
   'setup-count': el => { setup.count = +el.dataset.n; examSetupSheet(setup.sid) },
@@ -3902,8 +4048,8 @@ const actions = {
   'install-app': async () => { if (!installEvt) return; const e = installEvt; installEvt = null; try { await e.prompt(); await e.userChoice } catch {} render() },
   'settings': () => go({name:'settings'}),
   'search': el => go({name:'search', q:'', sid:el.dataset.sid || '', focus:true,
-    lec: el.dataset.sid && state.view.name === 'subject' && state.view.lec && state.view.lec !== 'all' ? state.view.lec : '',
-    from: state.view.name === 'subject' ? {name:'subject', id:state.view.id, lec:state.view.lec} : {name:'home'}}),
+    lec: el.dataset.sid && state.view.name === 'lecture' ? state.view.lec : '',
+    from: state.view.name === 'lecture' ? {name:'lecture', id:state.view.id, lec:state.view.lec} : state.view.name === 'subject' ? {name:'subject', id:state.view.id, top:true} : {name:'home'}}),
   'search-back': () => go(state.view.from || {name:'home'}),
   'search-sid': el => { state.view.sid = el.dataset.id; state.view.lec = ''; state.view.focus = false; render() },
   'search-lec': el => { state.view.lec = el.dataset.id; state.view.focus = false; render() },
@@ -3952,6 +4098,7 @@ const actions = {
   'pl-rev': el => { readPlanInputs(); planSel.review = +el.dataset.n; planSheet(planSel.sid) },
   'plan-del': () => deletePlan(planSel.sid),
   'plan-learn': el => planLearn(el.dataset.id),
+  'plan-more': el => planLearn(el.dataset.id, true),
   'plan-list': el => { const id = el.dataset.id; planOpen[id] = !planOpen[id]; render() },
   'noop': () => {}
 };
