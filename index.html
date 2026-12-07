@@ -455,6 +455,13 @@ mark.hit{background:#FFE07A;color:#1B1D22;border-radius:3px;padding:0 1px}
 .plan-bar b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
 .legend .soll{background:var(--ink);width:3px!important;border-radius:1px!important}
 .plan-today{margin:0}
+.stacks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink)}
+.st.next{border-color:var(--accent);background:var(--accent-soft)}
+.st.ok{color:var(--muted)}
+.st-ic{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--line);color:var(--muted)}
+.st.ok .st-ic{background:var(--good);color:#fff}.st.next .st-ic{background:var(--accent);color:#fff}
+.st-t{display:grid;gap:2px;min-width:0}.st-t b{overflow-wrap:anywhere}.st-n{font-weight:700;white-space:nowrap}
 .plan-actions{display:flex;flex-wrap:wrap;gap:8px}
 .plan-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
 .plan-list li{display:grid;grid-template-columns:minmax(0,auto) 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
@@ -1680,6 +1687,7 @@ async function saveDraft(again){
     if (d.lectureId && lecturesOf(d.subjectId).some(L => L.id === d.lectureId)) c.lectureId = d.lectureId;
     if (orig && orig.last) { c.last = orig.last; c.lastAt = orig.lastAt }
     if (orig && orig.firstKnown) c.firstKnown = orig.firstKnown;
+    if (orig && orig.revOk) { c.revOk = orig.revOk; c.revAt = orig.revAt }
     if (orig && orig.hard) { c.hard = orig.hard; c.hardOk = orig.hardOk || 0 }
     if (d.type === 'basic') { c.answer = d.answer.trim(); c.aMedia = await storeFiles(d.aMedia) }
     else { c.options = []; for (const o of d.options) c.options.push({text:o.text.trim(), correct:o.correct === true, explanation:o.explanation.trim(), media: await storeFiles(o.media)}) }
@@ -1708,14 +1716,17 @@ const strArr = a => Array.isArray(a) ? a.map(String).slice(0, 5000) : [];
 const normRounds = r => { const o = {}; if (r && typeof r === 'object') Object.entries(r).forEach(([k, x]) => { if (!x || typeof x !== 'object') return;
   o[k] = {sel: Array.isArray(x.sel) ? strArr(x.sel) : null, types: Array.isArray(x.types) ? strArr(x.types).filter(t => TYPES.includes(t)) : null,
     queue:strArr(x.queue), doneIds:strArr(x.doneIds), seen:strArr(x.seen), again:+x.again || 0, pts:+x.pts || 0, maxPts:+x.maxPts || 0, at:+x.at || 0};
-  if (Array.isArray(x.only)) o[k].only = strArr(x.only) }); return o };
+  if (Array.isArray(x.only)) o[k].only = strArr(x.only);
+  if (x.fin) o[k].fin = 1 }); return o };
 const roundsOf = sid => { const m = state.learnPos.map[sid]; return m && m.rounds ? m.rounds : {} };
 let lpSaving = Promise.resolve();
 function saveLearnPos(){ const snap = JSON.parse(JSON.stringify(state.learnPos)); lpSaving = lpSaving.then(() => put('meta', snap, true)).catch(() => {}) }
 function setRound(sid, key, round){
   const m = state.learnPos.map[sid] || (state.learnPos.map[sid] = {at:0, rounds:{}});
   if (round) m.rounds[key] = round; else delete m.rounds[key];
-  const keys = Object.keys(m.rounds).sort((a, b) => m.rounds[b].at - m.rounds[a].at);
+  const td = dayKey();
+  Object.keys(m.rounds).forEach(k => { if (k.startsWith('plan|') && k.split('|')[1] !== td) delete m.rounds[k] });
+  const keys = Object.keys(m.rounds).filter(k => !k.startsWith('plan|')).sort((a, b) => m.rounds[b].at - m.rounds[a].at);
   keys.slice(8).forEach(k => delete m.rounds[k]);
   m.at = Math.max(Date.now(), (m.at || 0) + 1); m.d = 1;
   saveLearnPos(); scheduleSync();
@@ -1727,6 +1738,9 @@ function storeRound(){
   setRound(s.sid, key, {sel: s.sel ? [...s.sel] : null, types: s.types ? [...s.types] : null, ...(s.only ? {only:[...s.only]} : {}), queue:[...s.queue], doneIds:[...s.doneIds],
     seen:[...s.seen], again:s.again, pts:s.pts, maxPts:s.maxPts, at:Date.now()});
 }
+/* v30: Stapel-Runden des Prüfungsplans (Schlüssel plan|<Tag>|<Stapel>) bleiben nach dem Abschluss als «fertig» gespeichert. */
+const isStackKey = k => /^plan\|[^|]+\|[^|]+$/.test(String(k || ''));
+function finishStack(s){ setRound(s.sid, s.key, {sel:null, types:null, only:[...s.only], queue:[], doneIds:[], seen:[], again:0, pts:0, maxPts:0, at:Date.now(), fin:1}) }
 function roundInfo(sid, r){
   const sel = r.sel ? new Set(r.sel) : null, types = r.types ? new Set(r.types) : null;
   const match = c => (!sel || sel.has(lecKey(c))) && (!types || types.has(c.type));
@@ -1744,14 +1758,14 @@ function roundLabel(sid, r){
   const b = tps.length === avail.length ? '' : tps.map(t => t === 'basic' ? 'Karteikarten' : TYPE_NAMES[t]).join(', ');
   return [a, b].filter(Boolean).join(' · ') || 'Alle Karten';
 }
-function startLearn(sid, sel, types, resume, hard, only, key0){
-  only = only ? new Set(only) : null;
+function startLearn(sid, sel, types, resume, hard, only, key0, label){
+  const onlyArr = only ? [...only] : null; only = onlyArr ? new Set(onlyArr) : null;
   const match = c => (!sel || sel.has(lecKey(c))) && (!types || types.has(c.type)) && (!hard || c.hard) && (!only || only.has(c.id));
-  let ids = cardsOf(sid).filter(match).map(c => c.id);
+  let ids = onlyArr ? onlyArr.filter(id => { const c = cardById(id); return c && c.subjectId === sid && match(c) }) : cardsOf(sid).filter(match).map(c => c.id); // bei «only» bleibt die übergebene Reihenfolge
   if (!ids.length) return;
   if (hard) { resume = false; ids = shuffle(ids) }
   const key = key0 || roundKey(sel, types), r = resume ? roundsOf(sid)[key] : null;
-  state.session = {sid, sel: sel ? new Set(sel) : null, types: types ? new Set(types) : null, queue:ids, total:ids.length, done:0, known:0, again:0, pts:0, maxPts:0, seen:new Set(), doneIds:new Set(), cur:null, hard:!!hard, left:0, only, key};
+  state.session = {sid, sel: sel ? new Set(sel) : null, types: types ? new Set(types) : null, queue:ids, total:ids.length, done:0, known:0, again:0, pts:0, maxPts:0, seen:new Set(), doneIds:new Set(), cur:null, hard:!!hard, left:0, only, key, label:label || ''};
   if (r) {
     const s = state.session, ok = id => { const c = cardById(id); return c && match(c) };
     s.doneIds = new Set(r.doneIds.filter(ok));
@@ -1768,7 +1782,7 @@ function startLearn(sid, sel, types, resume, hard, only, key0){
 function nextCard(){
   const s = state.session;
   while (s.queue.length && !cardById(s.queue[0])) s.queue.shift();
-  if (!s.queue.length) { if (!s.hard) setRound(s.sid, s.key || roundKey(s.sel, s.types), null); return go({name:'done'}) }
+  if (!s.queue.length) { if (!s.hard) { if (isStackKey(s.key) && s.only) finishStack(s); else setRound(s.sid, s.key || roundKey(s.sel, s.types), null) } return go({name:'done'}) }
   s.cur = {id:s.queue[0], flipped:false, ever:false, checked:false, sel:[], judge:[null, null, null, null], result:null};
   go({name:'learn'});
 }
@@ -1800,7 +1814,7 @@ function viewLearn(){
   const showRate = c.type === 'basic' ? cur.ever : cur.checked;
   const sug = cur.checked ? (cur.result.ok ? 'known' : 'again') : '';
   mainEl.innerHTML = `<div style="--c:${color}">
-    ${s.hard ? '<div class="learn-hardlbl">Schwierig · gewusst-Serie: ' + (c.hardOk || 0) + ' von 2</div>' : s.key && s.key.startsWith('plan|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Heute laut Prüfungsplan</div>' : ''}
+    ${s.hard ? '<div class="learn-hardlbl">Schwierig · gewusst-Serie: ' + (c.hardOk || 0) + ' von 2</div>' : isStackKey(s.key) ? `<div class="learn-hardlbl" style="color:var(--accent)">${esc(s.label || 'Heute laut Prüfungsplan')}</div>` : s.key && s.key.startsWith('plan|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Heute laut Prüfungsplan</div>' : ''}
     <div class="learn-top"><div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <span class="count">${s.done} / ${s.total}</span></div>
     ${body}
@@ -1872,18 +1886,22 @@ async function rate(known){
   c.last = known ? 'known' : 'again'; c.lastAt = Date.now();
   record(c.subjectId, [known]);
   if (known) { if (!c.stats.known && !c.firstKnown) c.firstKnown = Date.now(); s.known++; s.done++; c.stats.known++; s.doneIds.add(id);
+    if (isStackKey(s.key) && s.key.split('|')[2] !== 'n' && c.revAt !== dayKey()) { c.revOk = (c.revOk || 0) + 1; c.revAt = dayKey() } // v30: Wiederholung an einem Tag gewusst (einmal pro Tag)
     if (s.hard && c.hard) { c.hardOk = (c.hardOk || 0) + 1; if (c.hardOk >= 2) { delete c.hard; delete c.hardOk; s.left++ } } }
-  else { s.again++; c.stats.again++; markHard(c); s.queue.splice(Math.min(3, s.queue.length), 0, id) }
+  else { s.again++; c.stats.again++; markHard(c); c.revOk = 0; c.revAt = dayKey(); s.queue.splice(Math.min(3, s.queue.length), 0, id) }
   put('cards', c).catch(() => {});
   if (s.queue.some(x => cardById(x))) storeRound();
   nextCard();
 }
 function viewDone(){
-  const s = state.session, sb = subj(s.sid), isPlanDay = !!(s.key && s.key.startsWith('plan|'));
+  const s = state.session, sb = subj(s.sid), isStack = isStackKey(s.key), isPlanDay = !!(s.key && s.key.startsWith('plan|')) && !isStack;
+  const stx = isStack ? planCalc(subj(s.sid)) : null, nextSt = stx ? planStacks(s.sid, stx).list.find(t => !t.fin) : null;
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="open-subject" data-id="${esc(s.sid)}">${I.back}Fach</button><div class="bar-title"></div></div>`;
   const pts = Math.round(s.pts * 10) / 10;
   mainEl.innerHTML = `<div class="done" style="--c:${safeColor(sb && sb.color)}"><div class="deck-art"><i></i><i></i><i></i></div>
-    <h1>${s.hard ? 'Schwierige Karten geschafft' : isPlanDay ? 'Tagesmenge geschafft' : 'Runde geschafft'}</h1><p class="muted">${isPlanDay
+    <h1>${s.hard ? 'Schwierige Karten geschafft' : isStack ? esc(s.label || 'Stapel') + ' geschafft' : isPlanDay ? 'Tagesmenge geschafft' : 'Runde geschafft'}</h1><p class="muted">${isStack
+      ? `Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} dieses Stapels gewusst. ${nextSt ? `Als Nächstes: ${esc(nextSt.label)} (${nextSt.ids.length} ${nextSt.ids.length === 1 ? 'Karte' : 'Karten'}).` : 'Alle Stapel für heute sind erledigt.'}`
+      : isPlanDay
       ? `Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} gewusst, die der Prüfungsplan heute vorsieht. Du kannst sie nochmals üben oder schon weitere Karten lernen.`
       : s.hard
       ? `Du hast alle ${s.total} schwierigen ${s.total === 1 ? 'Karte' : 'Karten'} gewusst. ${s.left ? `${s.left} ${s.left === 1 ? 'Karte hat' : 'Karten haben'} den Stapel verlassen, weil du sie 2-mal hintereinander gewusst hast.` : 'Weisst du eine Karte hier 2-mal hintereinander, verlässt sie den Stapel.'} ${hardOf(s.sid).length ? `Noch ${hardOf(s.sid).length} im Stapel.` : 'Der Stapel ist leer.'}`
@@ -1891,7 +1909,8 @@ function viewDone(){
     <div class="stats"><div class="stat"><b>${s.total}</b><span>Karten gewusst</span></div>
       <div class="stat"><b>${s.again}</b><span>× nochmal geübt</span></div>
       ${s.maxPts ? `<div class="stat"><b>${num(pts, 'de')} / ${s.maxPts}</b><span>Punkte bei Choice-Fragen (erster Versuch)</span></div>` : ''}</div>
-    <div class="done-actions">${!s.hard || cardsOf(s.sid).some(c => c.hard && (!s.sel || s.sel.has(lecKey(c)))) ? `<button class="btn primary" data-action="learn">${s.hard ? 'Schwierige nochmal' : isPlanDay ? `Diese ${s.total} nochmal` : 'Nochmal von vorne'}</button>` : ''}
+    <div class="done-actions">${isStack ? (nextSt ? `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.sid)}">Nächster Stapel</button>` : `<button class="btn primary" data-action="plan-more" data-id="${esc(s.sid)}">Weitere Karten lernen</button>`) : ''}
+      ${!s.hard || cardsOf(s.sid).some(c => c.hard && (!s.sel || s.sel.has(lecKey(c)))) ? `<button class="btn ${isStack ? '' : 'primary'}" data-action="learn">${s.hard ? 'Schwierige nochmal' : isStack ? 'Diesen Stapel nochmal' : isPlanDay ? `Diese ${s.total} nochmal` : 'Nochmal von vorne'}</button>` : ''}
       ${isPlanDay ? `<button class="btn" data-action="plan-more" data-id="${esc(s.sid)}">Weitere Karten lernen</button>` : ''}
       <button class="btn" data-action="open-subject" data-id="${esc(s.sid)}">Zurück zum Fach</button></div></div>`;
 }
@@ -2400,7 +2419,7 @@ async function resetProgress(sid){
     ok:'Zurücksetzen', danger:true});
   if (!ok) return;
   const now = Date.now(), cs = state.cards.filter(c => !sid || c.subjectId === sid), lsn = state.lessons.filter(l => !sid || l.subjectId === sid), subs = state.subjects.filter(x => !sid || x.id === sid);
-  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; delete c.hard; delete c.hardOk; c.stats = {known:0, again:0} });
+  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; delete c.revOk; delete c.revAt; delete c.hard; delete c.hardOk; c.stats = {known:0, again:0} });
   lsn.forEach(l => { l.progress = null });
   subs.forEach(x => { x.exams = []; x.examsResetAt = now });
   try {
@@ -2458,7 +2477,7 @@ function normPlan(p){
   const days = Array.isArray(p.days) ? [...new Set(p.days.map(Number).filter(d => d >= 0 && d <= 6))] : [];
   return {name:String(p.name || 'Prüfung').slice(0, 60), date:String(p.date), start: isYmd(p.start) ? String(p.start) : dayKey(),
     lectures: Array.isArray(p.lectures) ? p.lectures.map(String).slice(0, 300) : null, days: days.length ? days : [0, 1, 2, 3, 4, 5, 6],
-    review: Math.max(0, Math.min(14, Math.round(+p.review || 0))), created:+p.created || Date.now()};
+    review: Math.max(0, Math.min(14, Math.round(+p.review || 0))), relief: !!p.relief, created:+p.created || Date.now()};
 }
 const planDone = c => !!(c.firstKnown || (c.stats && c.stats.known > 0));
 function planCalc(s){
@@ -2472,6 +2491,7 @@ function planCalc(s){
     if (none.length && (!want || want.has('none'))) units.push({key:'none', name:'Ohne Vorlesung', cards:none});
   } else units = [{key:'all', name:'Alle Karten', cards:all}];
   units = units.filter(u => u.cards.length);
+  units.forEach(u => { u.cards = u.cards.slice().sort((a, b) => (a.type === 'basic' ? 0 : 1) - (b.type === 'basic' ? 0 : 1)) }); // v30: innerhalb einer Vorlesung zuerst Karteikarten, dann Fragen (stabil)
   const cards = units.flatMap(u => u.cards), total = cards.length, done = cards.filter(planDone).length;
   const todayStart = today.getTime(), doneBefore = cards.filter(c => planDone(c) && (!c.firstKnown || c.firstKnown < todayStart)).length;
   const allow = new Set(p.days), days = [];
@@ -2497,7 +2517,7 @@ function planCalc(s){
   else if (done > sollT) { const ahead = learn.filter(d => d > today && sollAt(d) <= done).length; status = ahead ? `${ahead} ${ahead === 1 ? 'Tag' : 'Tage'} voraus` : 'Im Plan'; tone = 'good' }
   else if (done >= sollY) { status = 'Im Plan'; tone = 'good' }
   else { const n = sollY - done; status = `${n} ${n === 1 ? 'Karte' : 'Karten'} im Rückstand`; tone = 'bad' }
-  return {p, units, total, done, doneBefore, learn, rev, sollT, sollY, left, isLearn, isRev, goalT, focus, status, tone, today, exam};
+  return {sid:s.id, p, units, total, done, doneBefore, learn, rev, sollT, sollY, left, isLearn, isRev, goalT, focus, status, tone, today, exam};
 }
 const leftText = n => n < 0 ? 'vorbei' : n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
 function todayText(x, short){
@@ -2505,6 +2525,10 @@ function todayText(x, short){
   if (x.left === 0) return 'Heute ist der Test. Viel Erfolg!';
   if (!x.total) return 'Füge Karten zu den Vorlesungen dieses Plans hinzu.';
   if (x.isRev) return 'Heute: <b>Wiederholen</b>, alle Vorlesungen des Plans.';
+  const st = x.sid ? planStacks(x.sid, x) : null;
+  if (st && st.list.length) { const open = st.list.filter(t => !t.fin), rest = open.reduce((a, t) => a + t.ids.length - t.doneN, 0);
+    if (!open.length) return short ? 'Heute: <b>alle Stapel erledigt</b>' : 'Heute: <b>alle Stapel erledigt</b>. Du kannst trotzdem weiterlernen.';
+    return `Heute: <b>${open.length} ${open.length === 1 ? 'Stapel' : 'Stapel'}</b> · ${rest} ${rest === 1 ? 'Karte' : 'Karten'}${x.done < x.sollY && !short ? ' (der Rückstand ist auf die übrigen Lerntage verteilt)' : ''}` }
   if (x.done >= x.total) return 'Alle Karten erledigt. Jetzt wiederholen, bis alles sicher sitzt.';
   if (!x.isLearn) return 'Heute ist kein Lerntag.';
   const rest = Math.max(0, x.goalT - x.done);
@@ -2513,9 +2537,18 @@ function todayText(x, short){
   return x.done < x.sollT ? 'Heute: <b>Tagesziel erledigt</b>. Der Rest des Rückstands ist auf die übrigen Lerntage verteilt. Lernst du heute mehr, holst du ihn schneller auf.' : 'Heute: <b>erledigt</b>. Du kannst trotzdem weiterlernen.';
 }
 let planOpen = {};
+function stackRows(sid, stk){
+  if (!stk.list.length) return '';
+  const first = stk.list.find(t => !t.fin);
+  return `<ul class="stacks">${stk.list.map(t => `<li><button type="button" class="st ${t.fin ? 'ok' : t === first ? 'next' : ''}" data-action="plan-stack" data-id="${esc(sid)}" data-s="${esc(t.id)}">
+    <span class="st-ic">${t.fin ? '✓' : t === first ? '▶' : '○'}</span><span class="st-t"><b>${esc(t.label)}</b>${t.sub ? `<span class="small muted">${esc(t.sub)}</span>` : ''}</span>
+    <span class="st-n">${!t.fin && t.doneN ? `${t.doneN}/${t.ids.length}` : t.ids.length} ${t.ids.length === 1 ? 'Karte' : 'Karten'}</span></button></li>`).join('')}</ul>
+    ${stk.paused ? `<p class="small muted" style="margin:0">${stk.paused} ${stk.paused === 1 ? 'Karte pausiert (Entlastung): sie kommt' : 'Karten pausiert (Entlastung): sie kommen'} an den Wiederholungstagen wieder.</p>` : ''}`;
+}
 function planBlock(s){
   const x = planCalc(s);
   if (!x) return cardsOf(s.id).length ? `<button class="plan-add" data-action="plan-new" data-id="${esc(s.id)}">${I.plus}<span><b>Prüfungsplan erstellen</b><span class="small muted">Testdatum eintragen, die App verteilt den Stoff auf die Tage.</span></span></button>` : '';
+  const stk = planStacks(s.id, x), nextSt = stk.list.find(t => !t.fin);
   const soll = x.total ? Math.min(100, x.sollT / x.total * 100) : 0, ist = x.total ? x.done / x.total * 100 : 0;
   const rows = [];
   x.units.forEach(u => { if (!x.learn.length) return; const a = x.learn[u.from], b = x.learn[u.to];
@@ -2529,7 +2562,9 @@ function planBlock(s){
     <div class="plan-bar" role="img" aria-label="Ist ${x.done} von ${x.total}, Soll bis heute ${x.sollT}"><i style="width:${ist}%"></i><b style="left:${soll}%"></b></div>
     <div class="legend"><span><i class="sure"></i>erledigt</span><span><i class="soll"></i>Soll bis heute (${x.sollT})</span></div>
     <p class="plan-today">${todayText(x)}</p>
-    <div class="plan-actions">${x.left >= 0 && x.total ? `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.id)}">${x.isRev || x.done >= x.total ? 'Wiederholen' : 'Heute lernen'}</button>` : ''}
+    ${stackRows(s.id, stk)}
+    <div class="plan-actions">${x.left >= 0 && x.total ? (stk.list.length ? (nextSt ? `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.id)}">Nächsten Stapel lernen</button>` : `<button class="btn primary" data-action="plan-more" data-id="${esc(s.id)}">Weitere Karten lernen</button>`)
+      : `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.id)}">${x.isRev || x.done >= x.total ? 'Wiederholen' : 'Heute lernen'}</button>`) : ''}
       <button class="btn" data-action="plan-list" data-id="${esc(s.id)}">${planOpen[s.id] ? 'Plan ausblenden' : 'Ganzer Plan'}</button>
       ${x.left > 0 && x.total ? `<button class="btn" data-action="plan-sched" data-id="${esc(s.id)}">${I.cal}Lernzeiten einplanen</button>` : ''}
       ${x.left > 0 && x.total && !todosAll().some(t => t.plan && t.plan.sid === s.id) ? `<button class="btn" data-action="plan-todos" data-id="${esc(s.id)}">${I.list}Aufgaben erstellen</button>` : ''}</div>
@@ -2558,17 +2593,19 @@ function planSheet(sid){
   const lecs = lecturesOf(sid), all = cardsOf(sid), keys = [...lecs.map(L => L.id), ...(all.some(c => !lecOf(c)) ? ['none'] : [])];
   if (!planSel || planSel.sid !== sid) {
     const p = normPlan(s.plan);
-    planSel = p ? {sid, edit:true, name:p.name, date:p.date, lecs:new Set(p.lectures || keys), days:new Set(p.days), review:p.review}
-      : {sid, edit:false, name:'Prüfung', date:ymd(addD(pYmd(dayKey()), 21)), lecs:new Set(keys), days:new Set([0, 1, 2, 3, 4, 5, 6]), review:2};
+    planSel = p ? {sid, edit:true, name:p.name, date:p.date, lecs:new Set(p.lectures || keys), days:new Set(p.days), review:p.review, relief:p.relief}
+      : {sid, edit:false, name:'Prüfung', date:ymd(addD(pYmd(dayKey()), 21)), lecs:new Set(keys), days:new Set([0, 1, 2, 3, 4, 5, 6]), review:2, relief:false};
   }
   const ps = planSel, n = lecs.length ? all.filter(c => ps.lecs.has(lecKey(c))).length : all.length;
   openSheet(`<form class="form" data-form="plan" style="gap:14px" novalidate><h2>${ps.edit ? 'Prüfungsplan bearbeiten' : 'Prüfungsplan erstellen'}</h2>
-    <p>Die App verteilt die Vorlesungen bis zum Test auf deine Lerntage, grössere Vorlesungen bekommen mehr Tage. Alle Kartentypen zählen mit. Erledigt ist eine Karte, sobald du sie einmal gewusst hast; Single Choice, Multiple Choice und K-prim, sobald du sie einmal ganz richtig beantwortet hast (im Lernen oder in der Prüfung).</p>
+    <p>Die App verteilt die Vorlesungen bis zum Test auf deine Lerntage, grössere Vorlesungen bekommen mehr Tage. An jedem Lerntag wiederholst du zuerst die früheren Tagesstapel, dann kommen die neuen Karten. Alle Kartentypen zählen mit. Erledigt ist eine Karte, sobald du sie einmal gewusst hast; Single Choice, Multiple Choice und K-prim, sobald du sie einmal ganz richtig beantwortet hast (im Lernen oder in der Prüfung).</p>
     <div class="field"><label class="lbl" for="pl-name">Name des Tests</label><input type="text" id="pl-name" maxlength="60" value="${esc(ps.name)}" autocomplete="off"></div>
     <div class="field"><label class="lbl" for="pl-date">Datum des Tests</label><input type="date" id="pl-date" value="${esc(ps.date)}" min="${ymd(addD(pYmd(dayKey()), 1))}"></div>
     ${lecs.length ? lecPicker(sid, ps.lecs, 'pl-lec') : ''}
     <div class="setup-group"><span class="lbl">Lerntage</span><div class="wd">${WDL.map(d => `<button type="button" class="${ps.days.has(d) ? 'on' : ''}" data-action="pl-day" data-d="${d}" aria-pressed="${ps.days.has(d)}">${WDN[d]}</button>`).join('')}</div></div>
     <div class="setup-group"><span class="lbl">Nur wiederholen vor dem Test</span><div class="seg" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[0, 1, 2, 3, 5].map(k => `<button type="button" class="${ps.review === k ? 'on' : ''}" data-action="pl-rev" data-n="${k}">${k === 0 ? 'keine' : k + (k === 1 ? ' Tag' : ' Tage')}</button>`).join('')}</div></div>
+    <button type="button" class="check-row ${ps.relief ? 'on' : ''}" data-action="pl-relief"><span class="box"></span>Entlastung: Karten, die ich in der täglichen Wiederholung 3-mal hintereinander gewusst habe, kommen nur noch an den Wiederholungstagen dran</button>
+    <p class="small muted" style="margin:-6px 0 0">Ausgeschaltet wiederholst du jeden Tag alle früheren Stapel. Eine Karte, die du falsch hast, kommt wieder täglich dran.</p>
     ${ps.edit ? '' : `<button type="button" class="check-row ${ps.todos !== false ? 'on' : ''}" data-action="pl-todos"><span class="box"></span>Aufgaben in die To-do-Liste (eine pro Vorlesung, mit Frist)</button>`}
     <div id="pl-err" class="err" hidden></div>
     <div class="sheet-actions">${ps.edit ? `<button type="button" class="btn danger" data-action="plan-del">Löschen</button>` : `<button type="button" class="btn" data-action="sheet-no">Abbrechen</button>`}
@@ -2583,7 +2620,7 @@ async function savePlan(){
   if (lecs.length && !ps.lecs.size) return err('Wähle mindestens eine Vorlesung.');
   const old = normPlan(s.plan);
   s.plan = normPlan({name:(ps.name || '').trim() || 'Prüfung', date:ps.date, start: old ? old.start : dayKey(),
-    lectures: !lecs.length || keys.every(k => ps.lecs.has(k)) ? null : [...ps.lecs], days:[...ps.days], review:ps.review, created: old ? old.created : Date.now()});
+    lectures: !lecs.length || keys.every(k => ps.lecs.has(k)) ? null : [...ps.lecs], days:[...ps.days], review:ps.review, relief:!!ps.relief, created: old ? old.created : Date.now()});
   try { await put('subjects', s); const mk = !old && ps.todos !== false; planSel = null; closeSheet();
     const nT = mk ? writePlanTodos(s.id) : 0;
     if (old && todosAll().some(t => t.plan && t.plan.sid === s.id)) writePlanTodos(s.id);
@@ -2597,9 +2634,11 @@ async function deletePlan(sid){
   delete s.plan; planSel = null;
   try { await put('subjects', s); render(); toast('Plan gelöscht') } catch { toast('Löschen hat nicht geklappt') }
 }
-/* «Heute lernen» (v29): ein Stapel mit genau der Tagesmenge des Plans. Dazu gehören die Karten, die heute schon erledigt
-   wurden, und die nächsten noch offenen Karten in Plan-Reihenfolge, bis die Tagesmenge erreicht ist. Der Plan selbst
-   (Verteilung, Menge pro Tag) bleibt unverändert. An Wiederholungs- und freien Tagen wie bisher. */
+/* «Heute lernen» (v29/v30): Verteilung und Menge neuer Karten pro Tag bleiben unverändert (planTodayIds). Neu in v30: An jedem Lerntag
+   kommen zuerst die früheren Tagesstapel (Stapel = ein Lerntag, nach firstKnown), dann die neuen Karten, jeder Stapel als eigene Runde
+   (Schlüssel plan|<Tag>|<Stapel>: f = Falsch, d<Datum> = Tagesstapel, n = neu heute). Der Inhalt eines Stapels wird beim ersten Start in
+   der Runde gespeichert (round.only); fertige Stapel bleiben als round.fin für den Haken. Entlastung (plan.relief): Karten mit card.revOk >= 3
+   fehlen in den Tagesstapeln; ein «Falsch» setzt revOk auf 0. An Wiederholungs- und freien Tagen wie bisher. */
 function planTodayIds(x){
   const t0 = x.today.getTime(), cards = x.units.flatMap(u => u.cards);
   const doneToday = cards.filter(c => planDone(c) && c.firstKnown && c.firstKnown >= t0);
@@ -2607,12 +2646,48 @@ function planTodayIds(x){
   const open = cards.filter(c => !planDone(c)).slice(0, Math.max(0, n - doneToday.length));
   return [...doneToday, ...open].map(c => c.id);
 }
+function planStacks(sid, x){
+  const res = {list:[], paused:0};
+  if (!x || !x.isLearn || x.isRev || x.left <= 0 || !x.total) return res;
+  const t0 = x.today.getTime(), day = dayKey(), rounds = roundsOf(sid), cards = x.units.flatMap(u => u.cards), relief = !!x.p.relief;
+  const unitOf = {}; x.units.forEach(u => u.cards.forEach(c => { unitOf[c.id] = u.name }));
+  const dk = c => c.firstKnown ? dayKey(c.firstKnown) : '0000-00-00';
+  const mine = {}; Object.entries(rounds).forEach(([k, r]) => { const q = k.split('|'); if (isStackKey(k) && q[1] === day && Array.isArray(r.only)) mine[q[2]] = r });
+  const claimed = new Set(); Object.values(mine).forEach(r => r.only.forEach(id => claimed.add(id)));
+  const earlierAll = cards.filter(c => planDone(c) && !(c.firstKnown && c.firstKnown >= t0));
+  const dayNo = {}; [...new Set(earlierAll.map(dk))].sort().forEach((k, i) => { dayNo[k] = i + 1 });
+  const earlier = earlierAll.filter(c => !claimed.has(c.id));
+  const falsch = earlier.filter(c => c.last === 'again' && (c.lastAt || 0) < t0), fset = new Set(falsch.map(c => c.id));
+  const groups = new Map(); earlier.filter(c => !fset.has(c.id)).forEach(c => { const k = dk(c); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c) });
+  const ids = new Set(['f', 'n']); groups.forEach((_, k) => ids.add('d' + k)); Object.keys(mine).forEach(k => ids.add(k));
+  const rank = id => id === 'f' ? '0' : id === 'n' ? '2' : '1' + id;
+  const vlText = list => { const names = [...new Set(list.map(i => unitOf[i]).filter(Boolean))]; return names.length > 2 ? `${names[0]} – ${names[names.length - 1]}` : names.join(', ') };
+  [...ids].sort((a, b) => rank(a) < rank(b) ? -1 : 1).forEach(id => {
+    const r = mine[id], kind = id[0];
+    let list, fin = false, doneN = 0;
+    if (r) { list = r.only.filter(i => cardById(i)); fin = !!r.fin; doneN = fin ? list.length : (r.doneIds || []).filter(i => list.includes(i)).length }
+    else if (id === 'f') list = falsch.map(c => c.id);
+    else if (id === 'n') list = planTodayIds(x);
+    else { const g = groups.get(id.slice(1)) || []; const keep = relief ? g.filter(c => (c.revOk || 0) < 3) : g; res.paused += g.length - keep.length; list = keep.map(c => c.id) }
+    if (!list.length) return;
+    if (kind === 'n' && !fin && list.every(i => planDone(cardById(i)))) { fin = true; doneN = list.length }
+    const n = dayNo[id.slice(1)] || 0, dt = kind === 'd' && id !== 'd0000-00-00' ? dLabel(pYmd(id.slice(1))) : '';
+    res.list.push({id, key:`plan|${day}|${id}`, kind, ids:list, fin, doneN, n,
+      label: kind === 'f' ? 'Falsch von gestern' : kind === 'n' ? 'Neu heute' : id === 'd0000-00-00' ? 'Stapel früher' : `Stapel Tag ${n}`,
+      sub: [dt, vlText(list)].filter(Boolean).join(' · ')});
+  });
+  return res;
+}
+function startStack(sid, id){
+  const x = planCalc(subj(sid)), st = x && planStacks(sid, x).list.find(t => t.id === id); if (!st) return;
+  startLearn(sid, null, null, !st.fin, false, st.ids, st.key, st.label);
+}
 function planLearn(sid, more){
   const x = planCalc(subj(sid)); if (!x || !x.total) return;
   const lecs = lecturesOf(sid).length;
-  if (!more && x.isLearn && !x.isRev && x.done < x.total && x.left > 0) {
-    const ids = planTodayIds(x);
-    if (ids.length) return startLearn(sid, null, null, true, false, ids, 'plan|' + dayKey());
+  if (!more && x.isLearn && !x.isRev && x.left > 0) {
+    const st = planStacks(sid, x).list.find(t => !t.fin);
+    if (st) return startStack(sid, st.id);
   }
   const keys = (x.isRev || x.done >= x.total || !x.focus) ? x.units.map(u => u.key) : [x.focus.key];
   startLearn(sid, lecs ? new Set(keys) : null, new Set(TYPES), true);
@@ -3125,7 +3200,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -3171,7 +3246,8 @@ const HELP = [
     <p>Mit dem Haken markierst du ein Video als gesehen.</p>`},
   {id:'plan', t:'Prüfungsplan', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Prüfungsplan erstellen»</b>. Du gibst Name und Datum des Tests ein, welche Vorlesungen drankommen, an welchen Wochentagen du lernst und wie viele Tage du vor dem Test nur wiederholen willst.</p>
     <p>Die App verteilt die Vorlesungen auf die Tage, grosse Vorlesungen bekommen mehr Tage. Sie zeigt dir, ob du <b>im Plan, voraus oder im Rückstand</b> bist, und dein <b>Tagesziel</b>. Eine Karte zählt als erledigt, sobald du sie einmal gewusst bzw. ganz richtig beantwortet hast.</p>
-    <p>Knöpfe: «Heute lernen» startet genau die Karten, die der Plan heute vorsieht. Hast du sie alle gewusst, kannst du sie mit «Diese nochmal» wiederholen oder mit «Weitere Karten lernen» schon weitermachen. «Ganzer Plan» zeigt die Tage, «Lernzeiten einplanen» setzt Lernblöcke in deinen Kalender, «Aufgaben erstellen» legt To-dos pro Vorlesung an.</p>`},
+    <p><b>Stapel:</b> An jedem Lerntag wiederholst du zuerst die früheren Tagesstapel (Stapel Tag 1, Tag 2 …, ein Stapel ist ein Lerntag), zuletzt kommen die neuen Karten («Neu heute»). Was du am Vortag falsch hattest, steht zuoberst bei «Falsch von gestern». Jeder Stapel hat einen eigenen Knopf, du kannst ihn unterbrechen und später oder auf einem anderen Gerät weitermachen. Innerhalb einer Vorlesung kommen zuerst die Karteikarten, dann die Fragen. Im Plan kannst du die <b>Entlastung</b> einschalten: Karten, die du 3-mal hintereinander wiederholt gewusst hast, kommen dann nur noch an den Wiederholungstagen dran.</p>
+    <p>Knöpfe: «Nächsten Stapel lernen» startet den ersten offenen Stapel des Tages. Hast du alle Stapel gewusst, kannst du mit «Weitere Karten lernen» schon weitermachen. «Ganzer Plan» zeigt die Tage, «Lernzeiten einplanen» setzt Lernblöcke in deinen Kalender, «Aufgaben erstellen» legt To-dos pro Vorlesung an.</p>`},
   {id:'day', t:'Tagesplan und Woche', go:'day', g:'Tagesplan öffnen', b:`<p>Der Tagesplan sieht aus wie ein Kalender. Oben wechselst du zwischen <b>Tag</b> und <b>Woche</b>.</p>
     <ul><li><b>Neuer Block:</b> auf eine freie Stelle oder auf + tippen. Titel selbst schreiben oder einen Vorschlag antippen, dazu Art, Fach, Vorlesung und Zeit. Auf Wunsch «jede Woche wiederholen».</li>
     <li><b>Verschieben:</b> Block halten und ziehen. Mit dem Griff unten änderst du die Dauer. Kurz antippen öffnet ihn zum Bearbeiten.</li>
@@ -3748,6 +3824,7 @@ function normCard(c){
   if (c.last === 'known' || c.last === 'again') { out.last = c.last; out.lastAt = +c.lastAt || 0 }
   if (c.lectureId) out.lectureId = String(c.lectureId);
   if (+c.firstKnown) out.firstKnown = +c.firstKnown;
+  if (+c.revOk > 0) { out.revOk = Math.min(9, Math.round(+c.revOk)); out.revAt = isYmd(c.revAt) ? String(c.revAt) : '' }
   if (+c.hard) { out.hard = +c.hard; out.hardOk = Math.max(0, Math.min(2, +c.hardOk || 0)) }
   if (c.type === 'basic') { out.answer = String(c.answer || ''); out.aMedia = med(c.aMedia); return out }
   if (!Array.isArray(c.options)) return null;
@@ -3865,7 +3942,7 @@ const actions = {
   'learn-hard': el => { const sid = el.dataset.sid, l = el.dataset.l; if (!hardOf(sid, l || 'all').length) return; startLearn(sid, l && l !== 'all' ? new Set([l]) : null, null, false, true) },
   'learn-restart': async () => { const s = state.session; if (!s) return;
     if (!(await ask({title:'Von vorne beginnen?', text:'Diese Runde startet neu mit allen Karten der Auswahl. Deine Statistik und der Stapel «Schwierig» bleiben, wie sie sind.', ok:'Von vorne'}))) return;
-    startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key) },
+    startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key, s.label) },
   'hard-toggle': () => { const s = state.session, c = s && cardById(s.cur.id); if (!c) return;
     if (c.hard) { delete c.hard; delete c.hardOk; toast('Aus «Schwierig» entfernt') } else { markHard(c); toast('Zu «Schwierig» hinzugefügt') }
     put('cards', c).catch(() => {}); render() },
@@ -3901,7 +3978,7 @@ const actions = {
   'rm-media': el => { (el.dataset.scope === 'l' ? lessonMedia : draftMedia)(el.dataset.key).splice(+el.dataset.i, 1); render() },
   'save-card': (el, e) => { e.preventDefault(); saveDraft(!!el.dataset.again) },
   'del-card': el => deleteCard(el.dataset.id),
-  'learn': () => { if (state.view.name === 'done') { const s = state.session; return startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key) }
+  'learn': () => { if (state.view.name === 'done') { const s = state.session; return startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key, s.label) }
     if (state.view.name === 'lecture' || (lecSel && lecSel.fromLec)) lecSel = null;
     learnSheet(state.view.id); if (state.view.name === 'lecture' && lecSel) lecSel.fromLec = true },
   'lsel-toggle': el => { toggleLecSel(lecSel.sel, el.dataset.l, lecSel.sid); learnSheet(lecSel.sid) },
@@ -4095,10 +4172,12 @@ const actions = {
   'plan-edit': el => { planSel = null; planSheet(el.dataset.id || state.view.id) },
   'pl-lec': el => { readPlanInputs(); toggleLecSel(planSel.lecs, el.dataset.l, planSel.sid); planSheet(planSel.sid) },
   'pl-day': el => { readPlanInputs(); const d = +el.dataset.d; if (planSel.days.has(d)) { if (planSel.days.size > 1) planSel.days.delete(d) } else planSel.days.add(d); planSheet(planSel.sid) },
+  'pl-relief': () => { readPlanInputs(); planSel.relief = !planSel.relief; planSheet(planSel.sid) },
   'pl-rev': el => { readPlanInputs(); planSel.review = +el.dataset.n; planSheet(planSel.sid) },
   'plan-del': () => deletePlan(planSel.sid),
   'plan-learn': el => planLearn(el.dataset.id),
   'plan-more': el => planLearn(el.dataset.id, true),
+  'plan-stack': el => startStack(el.dataset.id, el.dataset.s),
   'plan-list': el => { const id = el.dataset.id; planOpen[id] = !planOpen[id]; render() },
   'noop': () => {}
 };
