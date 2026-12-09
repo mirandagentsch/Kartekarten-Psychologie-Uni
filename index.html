@@ -256,7 +256,8 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .banner.bad{background:var(--bad-soft);color:var(--bad)}
 .banner.mid{background:var(--warn-soft);color:color-mix(in srgb,#B86E00 85%,var(--ink))}
 .banner small{display:block;font-weight:600;font-size:14px;opacity:.9}
-.rate{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.rate{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px}
+.rate .seen{background:var(--surface);border-color:var(--line);color:#B26B00}
 .rate .btn{min-height:56px;font-size:17px;border-radius:16px}
 .rate .again{background:var(--surface);border-color:var(--line);color:var(--bad)}
 .rate .known{background:var(--good);border-color:var(--good);color:#fff}
@@ -455,14 +456,11 @@ mark.hit{background:#FFE07A;color:#1B1D22;border-radius:3px;padding:0 1px}
 .plan-bar b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
 .legend .soll{background:var(--ink);width:3px!important;border-radius:1px!important}
 .plan-today{margin:0}
-.stacks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink)}
-.st.next{border-color:var(--accent);background:var(--accent-soft)}
-.st.ok{color:var(--muted)}
-.st-ic{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--line);color:var(--muted)}
-.st.ok .st-ic{background:var(--good);color:#fff}.st.next .st-ic{background:var(--accent);color:#fff}
-.st-t{display:grid;gap:2px;min-width:0}.st-t b{overflow-wrap:anywhere}.st-n{font-weight:700;white-space:nowrap}
 .plan-actions{display:flex;flex-wrap:wrap;gap:8px}
+.plan-types{display:flex;flex-direction:column;gap:6px}
+.plan-types .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan-types .seg button{font-size:13.5px;min-height:46px;line-height:1.2;padding:4px 6px;color:var(--muted)}
+.plan-types .seg button small{display:block;font-weight:500;font-size:12px;opacity:.8}
 .plan-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
 .plan-list li{display:grid;grid-template-columns:minmax(0,auto) 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .plan-list .pd{color:var(--muted);white-space:nowrap}.plan-list .pn{font-weight:600;min-width:0}.plan-list .pc{color:var(--muted)}
@@ -708,97 +706,6 @@ table.subj tr:last-child td{border-bottom:0}
   .kp-main .pill{flex:1}
   .rate .btn{font-size:16px}
 }
-
-/* v31 Prüfungssimulation */
-main.wide{max-width:1240px}
-.sim-timer{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1.5px solid var(--line);white-space:nowrap;flex:none}
-.sim-timer svg{width:16px;height:16px}
-.sim-timer.low{background:var(--bad);color:#fff;border-color:var(--bad)}
-.sim-wrap.panel-on{display:block}
-@media (min-width:980px){.sim-wrap.panel-on{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}}
-.sim-nav{display:flex;align-items:center;gap:8px;margin:0 0 12px}
-.sim-arrow{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);flex:none}
-.sim-arrow svg{width:22px;height:22px}
-.sim-arrow:disabled{opacity:.4;cursor:default}
-.sim-arrow:active:not(:disabled){transform:scale(.96)}
-.sim-pos{flex:1;text-align:center;font-family:var(--round);font-weight:700;font-size:17px}
-.sim-pos small{display:block;font-family:var(--font);font-weight:500;font-size:13px;color:var(--muted)}
-.sim-tools{display:flex;gap:8px;margin:0 0 14px}
-.sim-tools .btn{min-height:40px;font-size:15px;padding:0 14px;flex:1}
-.sim-tools .btn svg{width:18px;height:18px}
-.sim-tools .btn.on{border-color:var(--accent);color:var(--accent)}
-.sim-tools .btn.flag-on{color:color-mix(in srgb,#B86E00 85%,var(--ink));border-color:#F0A23A;background:var(--warn-soft)}
-.sim-panel{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px 12px 12px;display:grid;gap:10px;position:sticky;top:76px;max-height:calc(100dvh - 96px);grid-template-rows:auto auto minmax(0,1fr) auto}
-.sim-backdrop{position:fixed;inset:0;z-index:40;background:rgba(10,10,15,.42)}
-@media (max-width:979px){.sim-panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:41;border-radius:24px 24px 0 0;max-height:78dvh;box-shadow:var(--shadow-lg);padding-bottom:calc(var(--sb) + 12px)}}
-.sim-panel-h{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
-.sim-panel-h h2{font-size:18px}
-.sim-chips{display:flex;gap:6px;padding:0 4px;flex-wrap:wrap}
-.sim-chip{font-size:13px;font-weight:650;padding:5px 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted)}
-.sim-chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.sim-qlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;overflow:auto;-webkit-overflow-scrolling:touch;align-content:start}
-.sim-qrow{display:grid;grid-template-columns:32px 54px minmax(0,1fr) 16px;align-items:center;gap:8px;padding:8px;border-radius:12px;font-size:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink)}
-.sim-qrow .n{font-weight:700;font-variant-numeric:tabular-nums;text-align:center;border-radius:8px;padding:3px 0;color:var(--muted);border:1.5px solid var(--line)}
-.sim-qrow.ans .n{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.sim-qrow.cur{background:var(--accent-soft)}
-.sim-qrow.cur .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.sim-qrow .ty{font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:99px;text-align:center}
-.sim-qrow .ty.sc{background:color-mix(in srgb,#2A9D9F 15%,var(--surface));color:color-mix(in srgb,#2A9D9F 75%,var(--ink))}
-.sim-qrow .ty.kp{background:color-mix(in srgb,#F0A23A 20%,var(--surface));color:color-mix(in srgb,#B86E00 85%,var(--ink))}
-.sim-qrow .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sim-qrow:not(.ans) .tx{color:var(--muted)}
-.sim-qrow .fl{color:#E08A00;font-size:13px}
-.sim-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:10px 8px 0;border-top:1px solid var(--line)}
-.sim-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line)}
-.sim-legend i.a{background:var(--accent-soft);border-color:transparent}
-.sim-info{display:grid;gap:8px}
-.sim-irow{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-weight:600;font-size:15px}
-.sim-irow svg{width:20px;height:20px;color:var(--accent);flex:none}
-.sim-irow small{display:block;font-weight:500;color:var(--muted);font-size:13px}
-.sim-src,.sim-warn{border-radius:14px;background:var(--accent-soft);padding:12px 14px;font-size:14.5px;display:grid;gap:4px}
-.sim-warn{background:var(--warn-soft)}
-.sim-src b,.sim-warn b{font-weight:700}
-.sim-hist{display:grid;gap:8px;background:var(--surface2);border-radius:16px;padding:14px}
-.sim-hist-top{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;align-items:baseline;font-size:14px}
-.sim-hist-top b{font-weight:650}
-.sim-chart{position:relative;height:96px;display:flex;align-items:flex-end;gap:10px;padding:0 4px 0 40px;border-bottom:1px solid var(--line)}
-.sim-col{flex:1;position:relative;display:grid;justify-items:center}
-.sim-col i{display:block;width:100%;max-width:38px;border-radius:7px 7px 3px 3px;background:var(--good)}
-.sim-col.f i{background:var(--bad)}
-.sim-col span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11.5px;font-weight:700;color:#fff}
-.sim-line{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.55;z-index:1}
-.sim-line em{position:absolute;left:0;top:-17px;font-size:11px;font-style:normal;font-weight:700}
-.sim-dates{display:flex;gap:10px;padding:0 4px 0 40px;font-size:11px;color:var(--muted)}
-.sim-dates span{flex:1;text-align:center}
-.sim-pass{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px;padding:6px 14px;border-radius:99px;margin-top:8px;color:var(--good)!important;background:var(--good-soft)}
-.sim-pass.no{color:var(--bad)!important;background:var(--bad-soft)}
-.sim-meter{position:relative;height:14px;border-radius:99px;background:var(--line);margin:14px 0 4px}
-.sim-meter i{display:block;height:100%;border-radius:99px}
-.sim-meter b{position:absolute;left:60%;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
-.sim-meter-l{display:grid;grid-template-columns:1fr auto 1fr;font-size:12.5px;color:var(--muted)}
-.sim-meter-l span:nth-child(2){position:relative;left:10%}
-.sim-meter-l span:last-child{text-align:right}
-.sim-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.sim-mini div{background:var(--surface2);border-radius:14px;padding:10px 8px;text-align:center;display:grid}
-.sim-mini b{font-family:var(--round);font-size:24px;line-height:1.1}
-.sim-mini span{font-size:12.5px;color:var(--muted)}
-.sim-mini .g b{color:var(--good)}.sim-mini .m b{color:color-mix(in srgb,#B86E00 85%,var(--ink))}.sim-mini .r b{color:var(--bad)}
-.sim-auto{background:var(--warn-soft);border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:600;margin-bottom:8px;text-align:center}
-.sim-again{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;display:grid;gap:12px;margin-bottom:26px}
-.sim-again-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:15px}
-.sim-again-row .bar2{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.sim-again-row .bar2 i{display:block;height:100%;background:var(--bad);border-radius:99px}
-.sim-again-row b{font-weight:650}
-.sim-again-row span{color:var(--muted);font-size:14px;white-space:nowrap}
-.opt.should{border-color:var(--good);background:var(--good-soft)}
-.opt.should .box{border-color:var(--good);background:var(--good)}
-.opt.should .verdict{color:var(--good)}
-.opt.right .box::after,.opt.should .box::after,.opt.wrong .box::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
-.kp-row .pill.mine-bad{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:none}
-.kp-row .pill.should{background:var(--good);border-color:var(--good);color:#fff;box-shadow:none}
-.kp-row .pill.mine-ok{background:var(--surface);color:var(--good);border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}
-.sim-kpcap{font-size:13.5px;font-weight:650}
-.sim-kpcap .r{color:var(--bad)}.sim-kpcap .g{color:var(--good)}
 </style>
 </head>
 <body>
@@ -831,7 +738,7 @@ const ls = { get(k){ try { return localStorage.getItem(k) } catch { return null 
 
 /* Texte auf der Karte in der Sprache der Karte */
 const L = {
-  de:{question:'Frage', answer:'Antwort', tap:'Zum Umdrehen tippen oder klicken', tapBack:'Nochmal tippen, um zur Frage zurückzukehren', known:'Gewusst', again:'Nochmal üben',
+  de:{question:'Frage', answer:'Antwort', tap:'Zum Umdrehen tippen oder klicken', tapBack:'Nochmal tippen, um zur Frage zurückzukehren', known:'Gewusst', again:'Nochmal üben', seen:'Angeschaut',
     check:'Antwort prüfen', chooseOne:'Wähle eine Antwort', chooseMany:'Wähle alle richtigen Antworten', judgeAll:'Beurteile jede Aussage',
     t:'richtig', f:'falsch', right:'Richtig', wrong:'Falsch', allRight:'Richtig!', notRight:'Leider falsch', partly:'Nicht ganz',
     whyWrong:'Warum deine Wahl falsch ist', whyRight:'Warum das richtig ist', missed:'Diese richtige Antwort hast du nicht gewählt',
@@ -839,7 +746,7 @@ const L = {
     of:'von', correctJudged:'richtig beurteilt', point:'Punkt', points:'Punkte', yourPick:'deine Wahl', correctLbl:'richtig', wrongLbl:'falsch',
     basic:'Karteikarte', single:'Single Choice', multi:'Multiple Choice', kprim:'K-prim', dec:',',
     reveal:'Antwort aufdecken', next:'Weiter', finish:'Lektion abschliessen', lessonDone:'Lektion abgeschlossen',  selfQ:'Hast du es gewusst?', selfYes:'Gewusst', selfNo:'Nicht gewusst', selfTag:'Selbstbewertung', unanswered:'Nicht beantwortet'},
-  en:{question:'Question', answer:'Answer', tap:'Tap or click to flip', tapBack:'Tap again to return to the question', known:'Got it', again:'Practise again',
+  en:{question:'Question', answer:'Answer', tap:'Tap or click to flip', tapBack:'Tap again to return to the question', known:'Got it', again:'Practise again', seen:'Still learning',
     check:'Check answer', chooseOne:'Choose one answer', chooseMany:'Choose all correct answers', judgeAll:'Judge each statement',
     t:'true', f:'false', right:'Correct', wrong:'Incorrect', allRight:'Correct!', notRight:'Not correct', partly:'Not quite',
     whyWrong:'Why your choice is wrong', whyRight:'Why this is correct', missed:'You did not select this correct answer',
@@ -1227,7 +1134,6 @@ function go(view){
 /* ---------- Ansichten ---------- */
 function render(){
   const v = state.view.name;
-  mainEl.classList.remove('wide');
   ({home:viewHome, subject:viewSubject, edit:viewEdit, learn:viewLearn, done:viewDone, exam:viewExam, 'exam-result':viewExamResult,
     lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos, help:viewHelp, settings:viewSettings, search:viewSearch, lecture:viewSubject})[v]();
   hydrate(mainEl);
@@ -1308,7 +1214,7 @@ document.addEventListener('input', e => {
   clearTimeout(noteTimer); noteTimer = setTimeout(saveLecNote, 700);
 });
 function lecProgress(cs, ls){
-  const total = cs.length, sure = cs.filter(c => c.last === 'known').length, prac = cs.filter(c => c.last === 'again').length, neu = total - sure - prac;
+  const total = cs.length, sure = cs.filter(c => c.last === 'known').length, prac = cs.filter(c => c.last === 'again' || c.last === 'seen').length, neu = total - sure - prac;
   const done = ls.filter(l => l.progress && l.progress.done).length;
   if (!total && !ls.length) return '';
   return `<div class="prog"><div class="prog-top"><b>Fortschritt</b><span>${total ? pct(sure, total) : 0} % sicher</span></div>
@@ -1380,7 +1286,6 @@ function viewSubject(){
       <div class="hero-actions">
         <button class="btn primary" data-action="learn" ${cs.length ? '' : 'disabled'}>Lernen starten</button>
         <button class="btn" data-action="exam-setup" ${cs.length ? '' : 'disabled'}>Prüfung starten</button>
-        <button class="btn" data-action="sim-open" data-id="${esc(s.id)}" ${cs.some(c => c.type === 'single' || c.type === 'kprim') ? '' : 'disabled'}>Prüfungssimulation</button>
         <button class="btn" data-action="new-card">${I.plus}Neue Karte</button>
         ${hardBtn(s.id, 'all')}
       </div>${progressBlock(s)}</section>
@@ -1780,7 +1685,6 @@ async function saveDraft(again){
     if (d.lectureId && lecturesOf(d.subjectId).some(L => L.id === d.lectureId)) c.lectureId = d.lectureId;
     if (orig && orig.last) { c.last = orig.last; c.lastAt = orig.lastAt }
     if (orig && orig.firstKnown) c.firstKnown = orig.firstKnown;
-    if (orig && orig.revOk) { c.revOk = orig.revOk; c.revAt = orig.revAt }
     if (orig && orig.hard) { c.hard = orig.hard; c.hardOk = orig.hardOk || 0 }
     if (d.type === 'basic') { c.answer = d.answer.trim(); c.aMedia = await storeFiles(d.aMedia) }
     else { c.options = []; for (const o of d.options) c.options.push({text:o.text.trim(), correct:o.correct === true, explanation:o.explanation.trim(), media: await storeFiles(o.media)}) }
@@ -1808,18 +1712,15 @@ const roundKey = (sel, types) => (sel ? [...sel].sort().join(',') : '*') + '|' +
 const strArr = a => Array.isArray(a) ? a.map(String).slice(0, 5000) : [];
 const normRounds = r => { const o = {}; if (r && typeof r === 'object') Object.entries(r).forEach(([k, x]) => { if (!x || typeof x !== 'object') return;
   o[k] = {sel: Array.isArray(x.sel) ? strArr(x.sel) : null, types: Array.isArray(x.types) ? strArr(x.types).filter(t => TYPES.includes(t)) : null,
-    queue:strArr(x.queue), doneIds:strArr(x.doneIds), seen:strArr(x.seen), again:+x.again || 0, pts:+x.pts || 0, maxPts:+x.maxPts || 0, at:+x.at || 0};
-  if (Array.isArray(x.only)) o[k].only = strArr(x.only);
-  if (x.fin) o[k].fin = 1 }); return o };
+    queue:strArr(x.queue), doneIds:strArr(x.doneIds), seen:strArr(x.seen), later:strArr(x.later), fin:!!x.fin, finN:+x.finN || 0, again:+x.again || 0, mid:+x.mid || 0, pts:+x.pts || 0, maxPts:+x.maxPts || 0, at:+x.at || 0};
+  if (Array.isArray(x.only)) o[k].only = strArr(x.only) }); return o };
 const roundsOf = sid => { const m = state.learnPos.map[sid]; return m && m.rounds ? m.rounds : {} };
 let lpSaving = Promise.resolve();
 function saveLearnPos(){ const snap = JSON.parse(JSON.stringify(state.learnPos)); lpSaving = lpSaving.then(() => put('meta', snap, true)).catch(() => {}) }
 function setRound(sid, key, round){
   const m = state.learnPos.map[sid] || (state.learnPos.map[sid] = {at:0, rounds:{}});
   if (round) m.rounds[key] = round; else delete m.rounds[key];
-  const td = dayKey();
-  Object.keys(m.rounds).forEach(k => { if (k.startsWith('plan|') && k.split('|')[1] !== td) delete m.rounds[k] });
-  const keys = Object.keys(m.rounds).filter(k => !k.startsWith('plan|')).sort((a, b) => m.rounds[b].at - m.rounds[a].at);
+  const keys = Object.keys(m.rounds).sort((a, b) => m.rounds[b].at - m.rounds[a].at);
   keys.slice(8).forEach(k => delete m.rounds[k]);
   m.at = Math.max(Date.now(), (m.at || 0) + 1); m.d = 1;
   saveLearnPos(); scheduleSync();
@@ -1829,11 +1730,8 @@ function storeRound(){
   const key = s.key || roundKey(s.sel, s.types);
   if (!s.queue.some(id => cardById(id))) return setRound(s.sid, key, null);
   setRound(s.sid, key, {sel: s.sel ? [...s.sel] : null, types: s.types ? [...s.types] : null, ...(s.only ? {only:[...s.only]} : {}), queue:[...s.queue], doneIds:[...s.doneIds],
-    seen:[...s.seen], again:s.again, pts:s.pts, maxPts:s.maxPts, at:Date.now()});
+    seen:[...s.seen], later:[...(s.later || [])], fin:!!s.fin, finN:s.finN || 0, again:s.again, mid:s.mid || 0, pts:s.pts, maxPts:s.maxPts, at:Date.now()});
 }
-/* v30: Stapel-Runden des Prüfungsplans (Schlüssel plan|<Tag>|<Stapel>) bleiben nach dem Abschluss als «fertig» gespeichert. */
-const isStackKey = k => /^plan\|[^|]+\|[^|]+$/.test(String(k || ''));
-function finishStack(s){ setRound(s.sid, s.key, {sel:null, types:null, only:[...s.only], queue:[], doneIds:[], seen:[], again:0, pts:0, maxPts:0, at:Date.now(), fin:1}) }
 function roundInfo(sid, r){
   const sel = r.sel ? new Set(r.sel) : null, types = r.types ? new Set(r.types) : null;
   const match = c => (!sel || sel.has(lecKey(c))) && (!types || types.has(c.type));
@@ -1851,22 +1749,27 @@ function roundLabel(sid, r){
   const b = tps.length === avail.length ? '' : tps.map(t => t === 'basic' ? 'Karteikarten' : TYPE_NAMES[t]).join(', ');
   return [a, b].filter(Boolean).join(' · ') || 'Alle Karten';
 }
-function startLearn(sid, sel, types, resume, hard, only, key0, label){
-  const onlyArr = only ? [...only] : null; only = onlyArr ? new Set(onlyArr) : null;
+function startLearn(sid, sel, types, resume, hard, only, key0){
+  only = only ? new Set(only) : null;
   const match = c => (!sel || sel.has(lecKey(c))) && (!types || types.has(c.type)) && (!hard || c.hard) && (!only || only.has(c.id));
-  let ids = onlyArr ? onlyArr.filter(id => { const c = cardById(id); return c && c.subjectId === sid && match(c) }) : cardsOf(sid).filter(match).map(c => c.id); // bei «only» bleibt die übergebene Reihenfolge
+  let ids = cardsOf(sid).filter(match).map(c => c.id);
   if (!ids.length) return;
   if (hard) { resume = false; ids = shuffle(ids) }
+  else { const r = mixRank(sid), pl = key0 && key0.startsWith('plan|'), t0 = pYmd(dayKey()).getTime();
+    const rk = id => { const c = cardById(id); return (r.get(id) ?? 1e9) - (pl && isCarry(c, t0) ? 1e10 : 0) };
+    ids.sort((a, b) => rk(a) - rk(b)) }
   const key = key0 || roundKey(sel, types), r = resume ? roundsOf(sid)[key] : null;
-  state.session = {sid, sel: sel ? new Set(sel) : null, types: types ? new Set(types) : null, queue:ids, total:ids.length, done:0, known:0, again:0, pts:0, maxPts:0, seen:new Set(), doneIds:new Set(), cur:null, hard:!!hard, left:0, only, key, label:label || ''};
+  state.session = {sid, sel: sel ? new Set(sel) : null, types: types ? new Set(types) : null, queue:ids, total:ids.length, done:0, known:0, again:0, pts:0, maxPts:0, seen:new Set(), doneIds:new Set(), later:new Set(), cur:null, hard:!!hard, left:0, only, key};
   if (r) {
     const s = state.session, ok = id => { const c = cardById(id); return c && match(c) };
-    s.doneIds = new Set(r.doneIds.filter(ok));
-    const q = r.queue.filter(id => ok(id) && !s.doneIds.has(id)), inQ = new Set(q);
-    ids.forEach(id => { if (!inQ.has(id) && !s.doneIds.has(id)) { q.push(id); inQ.add(id) } });
+    s.doneIds = new Set(r.doneIds.filter(ok)); s.later = new Set((r.later || []).filter(ok)); s.fin = !!r.fin;
+    const q = r.queue.filter(id => ok(id) && (!s.doneIds.has(id) || s.fin) && !s.later.has(id)), inQ = new Set(q);
+    // Eine schon begonnene Tagesrunde des Plans (auch aus v29) bleibt genau so, wie sie war: keine neuen Karten anhängen.
+    if (!s.fin && !(key.startsWith('plan|') && (r.doneIds.length || r.queue.length))) ids.forEach(id => { if (!inQ.has(id) && !s.doneIds.has(id) && !s.later.has(id)) { q.push(id); inQ.add(id) } });
+    if (q.length && key.startsWith('plan|') && !s.fin) { const rr = mixRank(sid); q.sort((a, b) => (rr.get(a) ?? 1e9) - (rr.get(b) ?? 1e9)) }
     if (q.length) {
-      s.queue = q; s.done = s.known = s.doneIds.size; s.total = s.doneIds.size + inQ.size;
-      s.again = r.again; s.pts = r.pts; s.maxPts = r.maxPts; s.seen = new Set(r.seen.filter(ok));
+      s.queue = q; s.known = s.doneIds.size; s.done = s.doneIds.size + s.later.size; s.total = s.doneIds.size + s.later.size + inQ.size + (r.finN || 0); s.finN = r.finN || 0;
+      s.again = r.again; s.mid = r.mid || 0; s.pts = r.pts; s.maxPts = r.maxPts; s.seen = new Set(r.seen.filter(ok));
     } else s.doneIds = new Set();
   }
   storeRound();
@@ -1875,7 +1778,13 @@ function startLearn(sid, sel, types, resume, hard, only, key0, label){
 function nextCard(){
   const s = state.session;
   while (s.queue.length && !cardById(s.queue[0])) s.queue.shift();
-  if (!s.queue.length) { if (!s.hard) { if (isStackKey(s.key) && s.only) finishStack(s); else setRound(s.sid, s.key || roundKey(s.sel, s.types), null) } return go({name:'done'}) }
+  if (!s.queue.length && !s.fin && s.key && s.key.startsWith('plan|')) {
+    // Schlussrunde: bis zu 10 K-prim- und Choice-Fragen aus dieser Runde nochmals, gemischt
+    const pool = shuffle([...s.doneIds].filter(id => { const c = cardById(id); return c && c.type !== 'basic' && (!s.types || s.types.has(c.type)) })).slice(0, 10);
+    s.fin = true;
+    if (pool.length) { s.finN = pool.length; s.total += pool.length; s.queue = pool; storeRound() }
+  }
+  if (!s.queue.length) { if (!s.hard) setRound(s.sid, s.key || roundKey(s.sel, s.types), null); return go({name:'done'}) }
   s.cur = {id:s.queue[0], flipped:false, ever:false, checked:false, sel:[], judge:[null, null, null, null], result:null};
   go({name:'learn'});
 }
@@ -1907,12 +1816,13 @@ function viewLearn(){
   const showRate = c.type === 'basic' ? cur.ever : cur.checked;
   const sug = cur.checked ? (cur.result.ok ? 'known' : 'again') : '';
   mainEl.innerHTML = `<div style="--c:${color}">
-    ${s.hard ? '<div class="learn-hardlbl">Schwierig · gewusst-Serie: ' + (c.hardOk || 0) + ' von 2</div>' : isStackKey(s.key) ? `<div class="learn-hardlbl" style="color:var(--accent)">${esc(s.label || 'Heute laut Prüfungsplan')}</div>` : s.key && s.key.startsWith('plan|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Heute laut Prüfungsplan</div>' : s.key && s.key.startsWith('sim|') ? `<div class="learn-hardlbl" style="color:var(--accent)">${esc(s.label || 'Fehler aus der Simulation')}</div>` : ''}
+    ${s.hard ? '<div class="learn-hardlbl">Schwierig · gewusst-Serie: ' + (c.hardOk || 0) + ' von 2</div>' : s.key && s.key.startsWith('plan|') ? `<div class="learn-hardlbl" style="color:var(--accent)">${s.fin ? 'Schlussrunde · K-prim &amp; Single Choice von heute' : isCarry(c, pYmd(dayKey()).getTime()) ? 'Vom Vortag: Still learning' : 'Heute laut Prüfungsplan'}</div>` : s.key && s.key.startsWith('vt|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Stapel der Vortage</div>' : ''}
     <div class="learn-top"><div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <span class="count">${s.done} / ${s.total}</span></div>
     ${body}
     <div class="rate ${showRate ? '' : 'hide'}" lang="${lang}">
       <button type="button" class="btn again ${sug === 'again' ? 'suggest' : ''}" data-action="rate" data-k="0">${T.again}</button>
+      <button type="button" class="btn seen" data-action="rate" data-k="2">${T.seen}</button>
       <button type="button" class="btn known ${sug === 'known' ? 'suggest' : ''}" data-action="rate" data-k="1">${T.known}</button></div>
     <div class="hard-row"><button type="button" class="hard-tg ${c.hard ? 'on' : ''}" data-action="hard-toggle">${c.hard ? '★ In «Schwierig» · entfernen' : '☆ Zu «Schwierig» hinzufügen'}</button></div></div>`;
 }
@@ -1973,37 +1883,39 @@ function checkAnswer(){
   if (cur.result.ok && !c.firstKnown) { c.firstKnown = Date.now(); put('cards', c).catch(() => {}) }
   cur.checked = true; render();
 }
-async function rate(known){
+/* v30: drei Stufen. 0 = Nochmal üben (kommt nach 3 Karten wieder, in «Schwierig»), 2 = Angeschaut / Still learning
+   (kein Fehler: kommt am Ende der Runde nochmal, nicht in «Schwierig», zählt im Plan noch nicht als erledigt), 1 = Gewusst. */
+async function rate(k){
+  const known = k === 1, seenR = k === 2;
   const s = state.session, id = s.queue.shift(), c = cardById(id);
+  { const dk = dayKey(), ds = Array.isArray(c.days) ? c.days : c.last && +c.lastAt ? [dayKey(+c.lastAt)] : []; if (!ds.includes(dk)) c.days = [...ds, dk].slice(-30) }
   c.stats = c.stats || {known:0, again:0};
-  c.last = known ? 'known' : 'again'; c.lastAt = Date.now();
+  c.last = known ? 'known' : seenR ? 'seen' : 'again'; c.lastAt = Date.now();
+  if (seenR) { s.mid = (s.mid || 0) + 1; c.stats.seen = (c.stats.seen || 0) + 1; if (s.hard && c.hard) c.hardOk = 0; s.later.add(id); s.done++;
+    put('cards', c).catch(() => {}); storeRound(); return nextCard() }
   record(c.subjectId, [known]);
-  if (known) { if (!c.stats.known && !c.firstKnown) c.firstKnown = Date.now(); s.known++; s.done++; c.stats.known++; s.doneIds.add(id);
-    if (isStackKey(s.key) && s.key.split('|')[2] !== 'n' && c.revAt !== dayKey()) { c.revOk = (c.revOk || 0) + 1; c.revAt = dayKey() } // v30: Wiederholung an einem Tag gewusst (einmal pro Tag)
+  if (known) { c.knownAt = Date.now(); if (!c.stats.known && !c.firstKnown) c.firstKnown = Date.now(); s.known++; s.done++; c.stats.known++; s.doneIds.add(id);
     if (s.hard && c.hard) { c.hardOk = (c.hardOk || 0) + 1; if (c.hardOk >= 2) { delete c.hard; delete c.hardOk; s.left++ } } }
-  else { s.again++; c.stats.again++; markHard(c); c.revOk = 0; c.revAt = dayKey(); s.queue.splice(Math.min(3, s.queue.length), 0, id) }
+  else { s.again++; c.stats.again++; markHard(c); s.queue.splice(Math.min(3, s.queue.length), 0, id) }
   put('cards', c).catch(() => {});
   if (s.queue.some(x => cardById(x))) storeRound();
   nextCard();
 }
 function viewDone(){
-  const s = state.session, sb = subj(s.sid), isStack = isStackKey(s.key), isPlanDay = !!(s.key && s.key.startsWith('plan|')) && !isStack;
-  const stx = isStack ? planCalc(subj(s.sid)) : null, nextSt = stx ? planStacks(s.sid, stx).list.find(t => !t.fin) : null;
+  const s = state.session, sb = subj(s.sid), isPlanDay = !!(s.key && s.key.startsWith('plan|'));
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="open-subject" data-id="${esc(s.sid)}">${I.back}Fach</button><div class="bar-title"></div></div>`;
   const pts = Math.round(s.pts * 10) / 10;
   mainEl.innerHTML = `<div class="done" style="--c:${safeColor(sb && sb.color)}"><div class="deck-art"><i></i><i></i><i></i></div>
-    <h1>${s.hard ? 'Schwierige Karten geschafft' : isStack ? esc(s.label || 'Stapel') + ' geschafft' : isPlanDay ? 'Tagesmenge geschafft' : 'Runde geschafft'}</h1><p class="muted">${isStack
-      ? `Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} dieses Stapels gewusst. ${nextSt ? `Als Nächstes: ${esc(nextSt.label)} (${nextSt.ids.length} ${nextSt.ids.length === 1 ? 'Karte' : 'Karten'}).` : 'Alle Stapel für heute sind erledigt.'}`
-      : isPlanDay
-      ? `Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} gewusst, die der Prüfungsplan heute vorsieht. Du kannst sie nochmals üben oder schon weitere Karten lernen.`
+    <h1>${s.hard ? 'Schwierige Karten geschafft' : isPlanDay ? 'Tagesmenge geschafft' : 'Runde geschafft'}</h1><p class="muted">${isPlanDay
+      ? `Du hast die Karten durchgearbeitet, die der Prüfungsplan heute vorsieht${s.finN ? `, mit Schlussrunde (${s.finN} Fragen)` : ''}.${s.later && s.later.size ? ` ${s.later.size} ${s.later.size === 1 ? 'Karte hast' : 'Karten hast'} du mit «Still learning» markiert: Sie kommen morgen bei «Heute lernen» ganz am Anfang.` : ''} Alles, was du heute gelernt hast, liegt ab morgen im «Stapel der Vortage».`
       : s.hard
       ? `Du hast alle ${s.total} schwierigen ${s.total === 1 ? 'Karte' : 'Karten'} gewusst. ${s.left ? `${s.left} ${s.left === 1 ? 'Karte hat' : 'Karten haben'} den Stapel verlassen, weil du sie 2-mal hintereinander gewusst hast.` : 'Weisst du eine Karte hier 2-mal hintereinander, verlässt sie den Stapel.'} ${hardOf(s.sid).length ? `Noch ${hardOf(s.sid).length} im Stapel.` : 'Der Stapel ist leer.'}`
       : `Du hast alle ${s.total} ${s.total === 1 ? 'Karte' : 'Karten'} in «${esc(sb ? sb.name : '')}» durchgearbeitet.`}</p>
-    <div class="stats"><div class="stat"><b>${s.total}</b><span>Karten gewusst</span></div>
+    <div class="stats"><div class="stat"><b>${s.doneIds.size}</b><span>Karten gewusst</span></div>
       <div class="stat"><b>${s.again}</b><span>× nochmal geübt</span></div>
+      ${s.later && s.later.size ? `<div class="stat"><b>${s.later.size}</b><span>Still learning · morgen zuerst</span></div>` : ''}
       ${s.maxPts ? `<div class="stat"><b>${num(pts, 'de')} / ${s.maxPts}</b><span>Punkte bei Choice-Fragen (erster Versuch)</span></div>` : ''}</div>
-    <div class="done-actions">${isStack ? (nextSt ? `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.sid)}">Nächster Stapel</button>` : `<button class="btn primary" data-action="plan-more" data-id="${esc(s.sid)}">Weitere Karten lernen</button>`) : ''}
-      ${!s.hard || cardsOf(s.sid).some(c => c.hard && (!s.sel || s.sel.has(lecKey(c)))) ? `<button class="btn ${isStack ? '' : 'primary'}" data-action="learn">${s.hard ? 'Schwierige nochmal' : isStack ? 'Diesen Stapel nochmal' : isPlanDay ? `Diese ${s.total} nochmal` : 'Nochmal von vorne'}</button>` : ''}
+    <div class="done-actions">${!s.hard || cardsOf(s.sid).some(c => c.hard && (!s.sel || s.sel.has(lecKey(c)))) ? `<button class="btn primary" data-action="learn">${s.hard ? 'Schwierige nochmal' : isPlanDay ? `Diese ${s.total - (s.finN || 0)} nochmal` : 'Nochmal von vorne'}</button>` : ''}
       ${isPlanDay ? `<button class="btn" data-action="plan-more" data-id="${esc(s.sid)}">Weitere Karten lernen</button>` : ''}
       <button class="btn" data-action="open-subject" data-id="${esc(s.sid)}">Zurück zum Fach</button></div></div>`;
 }
@@ -2051,7 +1963,6 @@ function activeQ(){
 function examDots(){
   if (state.view.name !== 'exam') return;
   const e = state.exam;
-  if (e.sim) return simMeta();
   mainEl.querySelectorAll('.dots button').forEach((b, i) => b.classList.toggle('ans', isAnswered(cardById(e.ids[i]), e.answers[e.ids[i]])));
   const done = e.ids.filter(id => isAnswered(cardById(id), e.answers[id])).length, bar = mainEl.querySelector('.progress i');
   if (bar) bar.style.width = pct(done, e.ids.length) + '%';
@@ -2072,7 +1983,6 @@ function basicExamBody(c, a, T, review){
   return `<div class="answer-box"><span class="lbl">${T.answer}</span><div class="atext">${fmt(c.answer)}</div>${mediaBlock(c.aMedia)}</div>${self}`;
 }
 function viewExam(){
-  if (state.exam && state.exam.sim) return viewSim();
   const e = state.exam, id = e.ids[e.idx], c = cardById(id), a = e.answers[id], sb = subj(e.sid);
   const lang = c.lang === 'en' ? 'en' : 'de', T = L[lang], last = e.idx === e.ids.length - 1;
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="exam-cancel">${I.back}Abbrechen</button><div class="bar-title center">Prüfung</div><div style="width:92px"></div></div>`;
@@ -2088,13 +1998,12 @@ function viewExam(){
   examDots();
 }
 async function submitExam(){
-  if (state.exam && state.exam.sim) return submitSim(false);
   const e = state.exam, open = e.ids.filter(id => !isAnswered(cardById(id), e.answers[id])).length;
   if (open && !(await ask({title:'Prüfung abgeben?', text:`${open} ${open === 1 ? 'Frage ist' : 'Fragen sind'} noch unbeantwortet und ${open === 1 ? 'zählt' : 'zählen'} 0 Punkte.`, ok:'Abgeben'}))) return;
   e.results = {};
   const changed = [];
   e.ids.forEach(id => { const a = e.answers[id], c = cardById(id); a.checked = true; e.results[id] = scoreOf(c, a);
-    c.last = e.results[id].score === 1 ? 'known' : 'again'; c.lastAt = Date.now(); if (e.results[id].score === 1 && !c.firstKnown) c.firstKnown = Date.now();
+    c.last = e.results[id].score === 1 ? 'known' : 'again'; c.lastAt = Date.now(); if (e.results[id].score === 1) { c.knownAt = Date.now(); if (!c.firstKnown) c.firstKnown = Date.now() }
     if (e.results[id].score < 1) markHard(c); changed.push(c) });
   putMany('cards', changed).catch(() => {});
   record(e.sid, e.ids.map(id => e.results[id].score === 1));
@@ -2105,7 +2014,6 @@ async function submitExam(){
   go({name:'exam-result'});
 }
 function viewExamResult(){
-  if (state.exam && state.exam.sim) return viewSimResult();
   const e = state.exam, sb = subj(e.sid), ids = e.ids;
   const total = ids.reduce((n, id) => n + e.results[id].score, 0), max = ids.length, full = ids.filter(id => e.results[id].score === 1).length;
   const wrong = ids.filter(id => e.results[id].score < 1);
@@ -2123,261 +2031,12 @@ function viewExamResult(){
     <div class="review">${shown.map(id => reviewCard(id, ids.indexOf(id))).join('')}</div></div>`;
 }
 function reviewCard(id, i){
-  if (state.exam && state.exam.sim) return simReviewCard(id, i);
   const e = state.exam, c = cardById(id), a = e.answers[id], r = e.results[id], lang = c.lang === 'en' ? 'en' : 'de', T = L[lang];
   const cls = r.score === 1 ? 'good' : r.score === 0.5 ? 'mid' : 'bad';
   const unans = !isAnswered(c, a) && c.type !== 'basic' ? `<p class="small muted">${T.unanswered}</p>` : '';
   return `<article class="qcard" id="q-${esc(id)}" lang="${lang}"><div class="qnum"><b>Frage ${i + 1}</b><span class="ptag ${cls}">${num(r.score, 'de')} ${r.score === 1 ? 'Punkt' : 'Punkte'}</span></div>
     ${questionHead(c, T)}${unans}
     ${c.type === 'basic' ? basicExamBody(c, a, T, true) : choiceInner(c, a, true, r, T)}</article>`;
-}
-
-/* ---------- Prüfungssimulation (v31) ----------
-   Wie die echte Prüfung (Reglement HS26 History of Psychology): 30 Fragen = 20 Single Choice (Typ A, 1 Punkt)
-   + 10 K-prim (4 richtig beurteilt = 1 Punkt, 3 = 0,5, weniger = 0), höchstens 30 Punkte, 90 Minuten, bestanden ab 60 %.
-   Läuft im Prüfungsmodus (state.exam mit sim:true). Laufende Simulation steht in localStorage «sim-run»,
-   damit sie nach dem Schliessen der App weiterläuft; der Timer rechnet ab der Startzeit. */
-const SIM = {sc:20, kp:10, minPerQ:3, pass:0.6};
-const SI = {
-  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
-  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
-  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
-  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
-  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
-  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>'
-};
-const normSims = x => Array.isArray(x) ? x.filter(y => y && +y.max > 0).map(y => ({at:+y.at || 0, pts:+y.pts || 0, max:+y.max})) : [];
-const simPassed = (pts, max) => max > 0 && pts / max >= SIM.pass - 1e-9;
-const simPct = (pts, max) => { const p = pct(pts, max); return simPassed(pts, max) ? p : Math.min(p, Math.round(SIM.pass * 100) - 1) };
-const simWide = () => window.matchMedia('(min-width:980px)').matches;
-function simClock(ms){
-  const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0');
-  return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`;
-}
-const simDurText = ms => { const m = Math.round(ms / 60000), h = Math.floor(m / 60), r = m % 60; return h ? `${h} ${h === 1 ? 'Stunde' : 'Stunden'}${r ? ` ${r} Minuten` : ''}` : `${m} Minuten` };
-/* Lernphase des Prüfungsplans: nur Fragen aus bereits gelernten Stapeln (firstKnown); an Wiederholungstagen, nach dem Test oder ohne Plan alle. */
-function simPool(sid){
-  const s = subj(sid), x = s ? planCalc(s) : null;
-  const learning = !!(x && x.left >= 0 && x.total && x.done < x.total && !(x.rev.length && +x.today >= +x.rev[0]));
-  let cs = cardsOf(sid).filter(c => c.type === 'single' || c.type === 'kprim');
-  if (learning) cs = cs.filter(c => c.firstKnown);
-  const sc = cs.filter(c => c.type === 'single'), kp = cs.filter(c => c.type === 'kprim');
-  return {learning, sc, kp, fresh:cs.filter(c => !c.simAt).length, total:cs.length};
-}
-/* Zuerst Fragen, die noch in keiner Simulation waren, dann die am längsten nicht gestellten; Gleichstand zufällig. */
-const simPick = (list, n) => shuffle(list).sort((a, b) => (a.simAt || 0) - (b.simAt || 0)).slice(0, n);
-function simLecRange(sid, cs){
-  const lecs = lecturesOf(sid); if (!lecs.length) return '';
-  const idx = [...new Set(cs.map(c => lecs.findIndex(L => L.id === c.lectureId)).filter(i => i >= 0))].sort((a, b) => a - b);
-  if (!idx.length) return '';
-  const nm = i => esc(lecs[i].name);
-  return idx.length === 1 ? nm(idx[0]) : idx.length === lecs.length ? 'alle Vorlesungen' : idx.map(nm).join(', ');
-}
-function simSheet(sid){
-  const s = subj(sid); if (!s) return;
-  const run = simLoad();
-  if (run && run.sid === sid) { simResume(run); return }
-  const p = simPool(sid), nSc = Math.min(SIM.sc, p.sc.length), nKp = Math.min(SIM.kp, p.kp.length), n = nSc + nKp, full = n === SIM.sc + SIM.kp;
-  const dur = n * SIM.minPerQ * 60000;
-  const hist = normSims(s.sims).filter(x => x.at > (+s.examsResetAt || 0)).slice(-6);
-  const last3 = hist.slice(-3), avg = last3.length ? Math.round(last3.reduce((a, x) => a + x.pts / x.max, 0) / last3.length * 100) : 0;
-  const passN = hist.filter(x => simPassed(x.pts, x.max)).length;
-  const lr = simLecRange(sid, [...p.sc, ...p.kp]);
-  openSheet(`<h2>Prüfungssimulation</h2>
-    <p>Wie an der Prüfung: alle Fragen beantworten, vor und zurück springen, erst nach der Abgabe siehst du die Lösungen.</p>
-    <div class="sim-info">
-      <div class="sim-irow">${SI.list}<div>${n} ${n === 1 ? 'Frage' : 'Fragen'}<small>${nSc} Single Choice · ${nKp} K-prim, gemischt</small></div></div>
-      <div class="sim-irow">${SI.clock}<div>${simDurText(dur)}<small>Bei 0:00 wird automatisch abgegeben</small></div></div>
-      <div class="sim-irow">${SI.target}<div>Bestanden ab 60 %<small>Single Choice 1 Punkt · K-prim 1 / 0,5 / 0 Punkte</small></div></div>
-    </div>
-    ${!full && n ? `<div class="sim-warn"><b>Nur ${n} von 30 Fragen verfügbar</b><span>Es fehlen ${SIM.sc - nSc ? `${SIM.sc - nSc} Single Choice` : ''}${SIM.sc - nSc && SIM.kp - nKp ? ' und ' : ''}${SIM.kp - nKp ? `${SIM.kp - nKp} K-prim` : ''}${p.learning ? ', die du schon gelernt hast' : ''}. Die Simulation läuft trotzdem, mit ${SIM.minPerQ} Minuten pro Frage wie an der Prüfung. Das Ergebnis ist weniger aussagekräftig als mit 30 Fragen.</span></div>` : ''}
-    <div class="sim-src"><b>Fragen aus: ${p.learning ? 'bereits gelernten Stapeln' : 'allen Fragen des Fachs'}${lr ? ` (${lr})` : ''}</b>
-      <span>${p.learning ? 'Dein Prüfungsplan ist noch in den Lerntagen, deshalb nur Fragen, die du schon gelernt hast. ' : ''}Verfügbar: ${p.sc.length} Single Choice · ${p.kp.length} K-prim.</span>
-      ${n ? `<span>Zuerst kommen Fragen, die du noch in keiner Simulation hattest${p.fresh ? ` (${p.fresh} übrig)` : ''}, danach die, die am längsten nicht mehr dran waren.</span>` : ''}</div>
-    ${hist.length ? `<div class="sim-hist"><div class="sim-hist-top"><b>Deine Simulationen</b><span class="muted">Ø letzte ${last3.length}: ${avg} % · ${passN} von ${hist.length} bestanden</span></div>
-      <div class="sim-chart"><div class="sim-line" style="bottom:${SIM.pass * 80}px"><em>60 %</em></div>${hist.map(x => { const v = pct(x.pts, x.max);
-        return `<div class="sim-col ${simPassed(x.pts, x.max) ? '' : 'f'}"><i style="height:${Math.max(18, v * 0.8)}px"></i><span>${simPct(x.pts, x.max)} %</span></div>` }).join('')}</div>
-      <div class="sim-dates">${hist.map(x => `<span>${fmtDate(x.at)}</span>`).join('')}</div></div>` : ''}
-    ${n ? '' : `<p>${p.learning ? 'Du hast noch keine Single-Choice- oder K-prim-Fragen gelernt. Lerne zuerst einen Stapel aus deinem Prüfungsplan.' : 'In diesem Fach gibt es noch keine Single-Choice- oder K-prim-Fragen.'}</p>`}
-    <div class="sheet-actions"><button class="btn" data-action="sheet-no">Abbrechen</button>
-      <button class="btn primary" data-action="sim-start" data-id="${esc(sid)}" ${n ? '' : 'disabled'}>Simulation starten</button></div>`);
-}
-function simStart(sid){
-  const p = simPool(sid), sc = simPick(p.sc, SIM.sc), kp = simPick(p.kp, SIM.kp), ids = shuffle([...sc, ...kp].map(c => c.id));
-  if (!ids.length) return;
-  closeSheet();
-  const answers = {};
-  ids.forEach(id => answers[id] = {id, sel:[], judge:[null, null, null, null], flipped:false, self:null, checked:false});
-  state.exam = {sid, ids, idx:0, answers, results:null, onlyWrong:false, retry:false, sim:true, start:Date.now(), dur:ids.length * SIM.minPerQ * 60000,
-    flags:new Set(), panel:simWide(), filter:'all', learning:p.learning, warned:false};
-  simSave(); go({name:'exam'});
-}
-function simSave(){
-  const e = state.exam; if (!e || !e.sim || e.results) return;
-  ls.set('sim-run', JSON.stringify({sid:e.sid, ids:e.ids, idx:e.idx, start:e.start, dur:e.dur, flags:[...e.flags], learning:e.learning, warned:e.warned,
-    answers:e.ids.map(id => ({id, sel:e.answers[id].sel, judge:e.answers[id].judge}))}));
-}
-function simLoad(){
-  try { const r = JSON.parse(ls.get('sim-run') || 'null'); return r && Array.isArray(r.ids) && r.ids.length && +r.start ? r : null } catch { return null }
-}
-/* Fortsetzen nach dem Schliessen der App; ist die Zeit inzwischen abgelaufen, wird automatisch abgegeben. */
-function simResume(r){
-  if (!subj(r.sid)) { ls.rm('sim-run'); return false }
-  const ids = r.ids.filter(id => cardById(id)); if (!ids.length) { ls.rm('sim-run'); return false }
-  const answers = {};
-  ids.forEach(id => { const a = (r.answers || []).find(x => x.id === id) || {};
-    answers[id] = {id, sel:Array.isArray(a.sel) ? a.sel : [], judge:Array.isArray(a.judge) && a.judge.length === 4 ? a.judge : [null, null, null, null], flipped:false, self:null, checked:false} });
-  state.exam = {sid:r.sid, ids, idx:Math.min(ids.length - 1, +r.idx || 0), answers, results:null, onlyWrong:false, retry:false, sim:true, start:+r.start, dur:+r.dur || ids.length * SIM.minPerQ * 60000,
-    flags:new Set((r.flags || []).filter(id => ids.includes(id))), panel:simWide(), filter:'all', learning:!!r.learning, warned:!!r.warned};
-  closeSheet();
-  if (state.exam.start + state.exam.dur <= Date.now()) { submitSim(true); return true }
-  go({name:'exam'}); toast('Simulation fortgesetzt. Die Zeit ist weitergelaufen.');
-  return true;
-}
-let simTimer = null;
-function simTick(){
-  const e = state.exam;
-  if (!e || !e.sim || e.results || state.view.name !== 'exam') { clearInterval(simTimer); simTimer = null; return }
-  const left = e.start + e.dur - Date.now(), el = document.getElementById('sim-timer');
-  if (el) { el.lastChild.textContent = simClock(left); el.classList.toggle('low', left <= 5 * 60000) }
-  if (left <= 5 * 60000 && left > 0 && !e.warned && e.dur > 10 * 60000) { e.warned = true; simSave(); toast('Noch 5 Minuten') }
-  if (left <= 0) { clearInterval(simTimer); simTimer = null; submitSim(true) }
-}
-function simTimerOn(){ if (!simTimer) simTimer = setInterval(simTick, 1000); simTick() }
-const simAns = (e, id) => isAnswered(cardById(id), e.answers[id]);
-function simListRows(){
-  const e = state.exam;
-  return e.ids.map((id, i) => {
-    const c = cardById(id), ans = simAns(e, id), fl = e.flags.has(id);
-    if (e.filter === 'open' && ans) return '';
-    if (e.filter === 'flag' && !fl) return '';
-    return `<li><button type="button" class="sim-qrow ${ans ? 'ans' : ''} ${i === e.idx ? 'cur' : ''}" data-action="sim-goto" data-i="${i}">
-      <span class="n">${i + 1}</span><span class="ty ${c.type === 'kprim' ? 'kp' : 'sc'}">${c.type === 'kprim' ? 'K-prim' : 'SC'}</span>
-      <span class="tx">${esc(plain(c.question).replace(/\s+/g, " ").slice(0, 140))}</span><span class="fl">${fl ? '⚑' : ''}</span></button></li>`;
-  }).join('') || '<li class="muted small" style="padding:10px">Keine Fragen in dieser Auswahl.</li>';
-}
-function simPanel(){
-  const e = state.exam, open = e.ids.filter(id => !simAns(e, id)).length, fl = e.flags.size;
-  return `<aside class="sim-panel" aria-label="Alle Fragen"><div class="sim-panel-h"><h2>Alle Fragen</h2><button class="icon-btn" data-action="sim-panel" aria-label="Liste schliessen">${I.close}</button></div>
-    <div class="sim-chips"><button type="button" class="sim-chip ${e.filter === 'all' ? 'on' : ''}" data-action="sim-filter" data-f="all">Alle ${e.ids.length}</button>
-      <button type="button" class="sim-chip ${e.filter === 'open' ? 'on' : ''}" data-action="sim-filter" data-f="open">Offen ${open}</button>
-      <button type="button" class="sim-chip ${e.filter === 'flag' ? 'on' : ''}" data-action="sim-filter" data-f="flag">Markiert ${fl}</button></div>
-    <ul class="sim-qlist">${simListRows()}</ul>
-    <div class="sim-legend"><span><i class="a"></i>beantwortet</span><span><i></i>offen</span><span>⚑ markiert</span></div></aside>`;
-}
-function viewSim(){
-  const e = state.exam, id = e.ids[e.idx], c = cardById(id), a = e.answers[id], sb = subj(e.sid);
-  const lang = c.lang === 'en' ? 'en' : 'de', T = L[lang], wide = simWide();
-  const done = e.ids.filter(x => simAns(e, x)).length, fl = e.flags.has(id);
-  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="exam-cancel">${I.back}Abbrechen</button><div class="bar-title center">${wide ? 'Prüfungssimulation' : 'Simulation'}</div>
-    <span class="sim-timer" id="sim-timer" role="timer" aria-label="Verbleibende Zeit">${SI.clock}<span>${simClock(e.start + e.dur - Date.now())}</span></span></div>`;
-  if (wide) { mainEl.classList.add('wide'); barEl.firstElementChild.style.maxWidth = '1240px' }
-  const q = `<div class="sim-nav"><button class="sim-arrow" data-action="exam-move" data-d="-1" ${e.idx ? '' : 'disabled'} aria-label="Vorherige Frage">${SI.l}</button>
-      <div class="sim-pos">Frage ${e.idx + 1} von ${e.ids.length}<small class="exam-count">${done} von ${e.ids.length} beantwortet</small></div>
-      <button class="sim-arrow" data-action="exam-move" data-d="1" ${e.idx < e.ids.length - 1 ? '' : 'disabled'} aria-label="Nächste Frage">${SI.r}</button></div>
-    <div class="progress" style="margin-bottom:14px"><i style="width:${pct(done, e.ids.length)}%"></i></div>
-    <div class="sim-tools"><button class="btn ${e.panel ? 'on' : ''}" data-action="sim-panel">${SI.list}${e.panel && wide ? 'Alle Fragen ausblenden' : 'Alle Fragen'}</button>
-      <button class="btn ${fl ? 'flag-on' : ''}" data-action="sim-flag">${SI.flag}${fl ? 'Markiert' : 'Markieren'}</button></div>
-    <div class="qcard" lang="${lang}">${questionHead(c, T)}${choiceInner(c, a, false, null, T)}</div>
-    <button class="btn primary wide" data-action="exam-submit" style="margin-top:18px">Prüfung abgeben</button>`;
-  mainEl.innerHTML = `<div style="--c:${safeColor(sb && sb.color)}" class="sim-wrap ${e.panel ? 'panel-on' : ''}"><div class="sim-main">${q}</div>
-    ${e.panel ? (wide ? '' : '<div class="sim-backdrop" data-action="sim-panel"></div>') + simPanel() : ''}</div>`;
-  simTimerOn();
-}
-/* Nach jeder Antwort: Zähler, Balken und Liste nachführen und speichern (aufgerufen aus examDots). */
-function simMeta(){
-  const e = state.exam, done = e.ids.filter(x => simAns(e, x)).length;
-  const bar = mainEl.querySelector('.progress i'); if (bar) bar.style.width = pct(done, e.ids.length) + '%';
-  const cnt = mainEl.querySelector('.exam-count'); if (cnt) cnt.textContent = `${done} von ${e.ids.length} beantwortet`;
-  const pn = mainEl.querySelector('.sim-panel'); if (pn) { const sc = pn.querySelector('.sim-qlist').scrollTop; pn.outerHTML = simPanel(); const nl = mainEl.querySelector('.sim-qlist'); if (nl) nl.scrollTop = sc }
-  simSave();
-}
-async function submitSim(auto){
-  const e = state.exam; if (!e || !e.sim || e.results) return;
-  const open = e.ids.filter(id => !simAns(e, id)).length;
-  if (!auto && !(await ask({title:'Prüfung abgeben?', text:open ? `${open} ${open === 1 ? 'Frage ist' : 'Fragen sind'} noch unbeantwortet und ${open === 1 ? 'zählt' : 'zählen'} 0 Punkte. Danach siehst du deine Punkte und die Lösungen.` : 'Danach siehst du deine Punkte und die Lösungen.', ok:'Abgeben'}))) return;
-  if (e.results) return;
-  clearInterval(simTimer); simTimer = null;
-  const now = Date.now();
-  e.end = now; e.used = Math.min(e.dur, now - e.start); e.auto = !!auto && now >= e.start + e.dur - 1000;
-  e.results = {};
-  const changed = [];
-  e.ids.forEach(id => { const a = e.answers[id], c = cardById(id); if (!c) return; a.checked = true; e.results[id] = scoreOf(c, a);
-    c.last = e.results[id].score === 1 ? 'known' : 'again'; c.lastAt = now; if (e.results[id].score === 1 && !c.firstKnown) c.firstKnown = now;
-    if (e.results[id].score < 1) markHard(c); c.simAt = now; changed.push(c) });
-  e.ids = e.ids.filter(id => e.results[id]);
-  putMany('cards', changed).catch(() => {});
-  record(e.sid, e.ids.map(id => e.results[id].score === 1));
-  e.pts = e.ids.reduce((n, id) => n + e.results[id].score, 0);
-  const sb = subj(e.sid);
-  if (sb) { sb.sims = mergeExams(normSims(sb.sims), [{at:now, pts:e.pts, max:e.ids.length}]); put('subjects', sb).catch(() => {}) }
-  ls.rm('sim-run');
-  closeSheet();
-  go({name:'exam-result'});
-}
-function viewSimResult(){
-  const e = state.exam, sb = subj(e.sid), ids = e.ids, max = ids.length, total = e.pts;
-  const full = ids.filter(id => e.results[id].score === 1).length, half = ids.filter(id => e.results[id].score === 0.5).length;
-  const zero = ids.filter(id => e.results[id].score === 0).length, wrong = ids.filter(id => e.results[id].score < 1);
-  const ok = simPassed(total, max), p = simPct(total, max), lim = Math.ceil(SIM.pass * max * 2) / 2;
-  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="open-subject" data-id="${esc(e.sid)}">${I.back}Fach</button><div class="bar-title center">Ergebnis</div><div style="width:70px"></div></div>`;
-  const lecs = lecturesOf(e.sid), groups = {};
-  ids.forEach(id => { const c = cardById(id), k = lecKey(c); (groups[k] = groups[k] || {n:0, w:0}).n++; if (e.results[id].score < 1) groups[k].w++ });
-  const gl = Object.entries(groups).filter(([, g]) => g.w).map(([k, g]) => ({name:k === 'none' ? (lecs.length ? 'Ohne Vorlesung' : 'Alle Fragen') : (lecs.find(L => L.id === k) || {}).name || 'Vorlesung', ...g}))
-    .sort((a, b) => b.w / b.n - a.w / a.n || b.w - a.w);
-  const shown = e.onlyWrong ? wrong : ids;
-  mainEl.innerHTML = `<div style="--c:${safeColor(sb && sb.color)}">
-    <section class="hero" style="padding-top:22px">
-      ${e.auto ? '<div class="sim-auto">Zeit abgelaufen: automatisch abgegeben. Gezählt wird, was du bis dahin beantwortet hast.</div>' : ''}
-      <div class="score"><b>${p} %</b><span>${num(Math.round(total * 10) / 10, 'de')} von ${max} Punkten</span>
-        <span class="sim-pass ${ok ? 'ok' : 'no'}">${ok ? '✓ Bestanden' : '✗ Nicht bestanden'}</span></div>
-      <div class="sim-meter"><i style="width:${pct(total, max)}%;background:var(${ok ? '--good' : '--bad'})"></i><b></b></div>
-      <div class="sim-meter-l"><span>0 %</span><span>Grenze 60 % (${num(lim, 'de')} Punkte)</span><span>100 %</span></div>
-      <div class="sim-mini"><div class="g"><b>${full}</b><span>richtig</span></div><div class="m"><b>${half}</b><span>K-prim halb</span></div><div class="r"><b>${zero}</b><span>falsch</span></div></div>
-      <p class="small muted" style="text-align:center;margin-top:12px">${e.auto ? `Abgegeben nach ${simClock(e.dur)} (ganze Zeit)` : `Abgegeben nach ${simClock(e.used)} von ${simClock(e.dur)}`}</p>
-      ${max < SIM.sc + SIM.kp ? `<p class="small muted" style="text-align:center">Nur ${max} von 30 Fragen, das Ergebnis ist deshalb weniger aussagekräftig.</p>` : ''}
-      <div class="hero-actions">${wrong.length ? `<button class="btn primary" data-action="sim-relearn">Fehler nachlernen (${wrong.length})</button>` : ''}
-        <button class="btn" data-action="sim-new" data-id="${esc(e.sid)}">Neue Simulation</button></div></section>
-    ${gl.length ? `<div class="section-h"><h2>Nochmal anschauen</h2><span>${wrong.length} ${wrong.length === 1 ? 'Frage' : 'Fragen'}</span></div>
-    <div class="sim-again">${gl.map(g => `<div class="sim-again-row"><b>${esc(g.name)}</b><span>${g.w} von ${g.n} falsch</span><div class="bar2"><i style="width:${pct(g.w, g.n)}%"></i></div></div>`).join('')}
-      <p class="small muted" style="margin:0">«Falsch» heisst hier: nicht der volle Punkt (bei K-prim auch 0,5 Punkte).</p></div>` : ''}
-    <div class="section-h"><h2>Auswertung</h2><span>Tippe auf eine Nummer</span></div>
-    ${wrong.length && wrong.length < ids.length ? `<div class="seg two" style="margin-bottom:6px"><button type="button" class="${e.onlyWrong ? '' : 'on'}" data-action="exam-filter" data-w="0">Alle Fragen</button><button type="button" class="${e.onlyWrong ? 'on' : ''}" data-action="exam-filter" data-w="1">Nur Fehler (${wrong.length})</button></div>` : ''}
-    <div class="dots">${ids.map((id, i) => { const r = e.results[id].score; return `<button type="button" class="${r === 1 ? 'r-good' : r === 0.5 ? 'r-mid' : 'r-bad'}" data-action="exam-jump" data-id="${esc(id)}" aria-label="Frage ${i + 1}">${i + 1}</button>` }).join('')}</div>
-    <div class="review">${shown.map(id => reviewCard(id, ids.indexOf(id))).join('')}</div></div>`;
-}
-/* Auflösung K-prim in der Simulation: eigene falsche Wahl rot, richtige Beurteilung grün, Erklärung darunter. */
-function simKprimRows(c, a, T){
-  return `<div class="opts">${c.options.map((o, i) => {
-    const j = a.judge[i], ok = j === o.correct;
-    if (ok) return `<div class="kp-row right"><div class="kp-main"><div class="kp-text">${fmt(o.text)}</div><div class="pill-group">
-      <button type="button" class="pill t ${j === true ? 'on mine-ok' : ''}" disabled>${T.t}</button><button type="button" class="pill f ${j === false ? 'on mine-ok' : ''}" disabled>${T.f}</button></div></div></div>`;
-    const cls = v => j === v ? 'mine-bad' : o.correct === v ? 'should' : '';
-    return `<div class="kp-row wrong"><div class="kp-main"><div class="kp-text">${fmt(o.text)}</div><div class="pill-group">
-      <button type="button" class="pill t ${cls(true)}" disabled>${T.t}</button><button type="button" class="pill f ${cls(false)}" disabled>${T.f}</button></div></div>
-      <div class="sim-kpcap"><span class="r">${j === null ? 'Nicht beantwortet' : `Deine Antwort: ${j ? T.t : T.f} ✗`}</span> · <span class="g">richtig wäre: ${o.correct ? T.t : T.f} ✓</span></div>
-      ${explBlock(o.correct ? 'good' : 'bad', o.correct ? T.stmtTrue : T.stmtFalse, o, T)}</div>`;
-  }).join('')}</div>`;
-}
-/* Auflösung Single Choice in der Simulation: eigene falsche Wahl rot, richtige Antwort grün, Erklärungen zu beiden. */
-function simSingleRows(c, a, r, T){
-  return `<div class="opts">${c.options.map((o, i) => {
-    const sel = a.sel.includes(i);
-    let cls = '', verdict = '', ex = '';
-    if (o.correct && sel) { cls = 'right'; verdict = 'deine Wahl · richtig' }
-    else if (o.correct) { cls = 'should'; verdict = 'richtig' }
-    else if (sel) { cls = 'wrong'; verdict = 'deine Wahl · falsch' }
-    if (!r.ok) { if (sel && !o.correct) ex = explBlock('bad', T.whyWrong, o, T); else if (o.correct) ex = explBlock('good', T.whyRight, o, T) }
-    return `<button type="button" class="opt radio ${cls}" disabled><span class="box"></span><span class="otext">${fmt(o.text)}</span>${verdict ? `<span class="verdict">${verdict}</span>` : ''}</button>${ex}`;
-  }).join('')}</div>`;
-}
-function simReviewCard(id, i){
-  const e = state.exam, c = cardById(id), a = e.answers[id], r = e.results[id], lang = c.lang === 'en' ? 'en' : 'de', T = L[lang];
-  const cls = r.score === 1 ? 'good' : r.score === 0.5 ? 'mid' : 'bad';
-  const unans = !isAnswered(c, a) ? `<p class="small muted">Nicht beantwortet</p>` : '';
-  const lbl = `${num(r.score, 'de')} ${r.score === 1 ? 'Punkt' : 'Punkte'}${c.type === 'kprim' ? ` · ${r.n} von 4 richtig` : ''}`;
-  return `<article class="qcard" id="q-${esc(id)}" lang="${lang}"><div class="qnum"><b>Frage ${i + 1}</b><span class="ptag ${cls}">${lbl}</span></div>
-    ${questionHead(c, T)}${unans}${c.type === 'kprim' ? simKprimRows(c, a, T) : simSingleRows(c, a, r, T)}</article>`;
 }
 
 /* ---------- Synchronisierung (Supabase) ---------- */
@@ -2546,13 +2205,12 @@ async function applyRemote(row){
     const rAt = Math.max(+local.examsResetAt || 0, +d.examsResetAt || 0);
     const rem = Array.isArray(d.exams) ? d.exams.filter(x => x && +x.max > 0 && +x.at > rAt).map(x => ({at:+x.at, pts:+x.pts || 0, max:+x.max})) : [];
     const ex = mergeExams((local.exams || []).filter(x => x.at > rAt), rem);
-    const sm = mergeExams(normSims(local.sims).filter(x => x.at > rAt), normSims(d.sims).filter(x => x.at > rAt));
     const delV = [...new Set([...(local.videosDeleted || []), ...(Array.isArray(d.videosDeleted) ? d.videosDeleted.map(String) : [])])].slice(-500);
     const vids = mergeById(local.videos, d.videos, delV);
-    const same = JSON.stringify(lec) === JSON.stringify(normLectures(local.lectures)) && ex.length === (local.exams || []).length && sm.length === normSims(local.sims).length && delL.length === (local.lecturesDeleted || []).length
+    const same = JSON.stringify(lec) === JSON.stringify(normLectures(local.lectures)) && ex.length === (local.exams || []).length && delL.length === (local.lecturesDeleted || []).length
       && JSON.stringify(vids) === JSON.stringify(mergeById([], local.videos, [])) && delV.length === (local.videosDeleted || []).length;
     if (same) return false;
-    local.lectures = lec; local.lecturesDeleted = delL; local.exams = ex; local.sims = sm; local.examsResetAt = rAt; local.videos = vids; local.videosDeleted = delV; local._d = 1;
+    local.lectures = lec; local.lecturesDeleted = delL; local.exams = ex; local.examsResetAt = rAt; local.videos = vids; local.videosDeleted = delV; local._d = 1;
     await put(n, local, true); return true;
   }
   const tomb = state.tombs.find(t => t.kind === row.kind && t.id === row.id);
@@ -2572,7 +2230,6 @@ async function applyRemote(row){
     const delL = [...new Set([...(Array.isArray(d.lecturesDeleted) ? d.lecturesDeleted.map(String) : []), ...((local && local.lecturesDeleted) || [])])].slice(-200);
     v = {id:String(row.id), name:String(d.name || 'Fach'), color:safeColor(d.color), created:+d.created || Date.now(), examsResetAt:rAt,
       exams:mergeExams((local && local.exams || []).filter(x => x.at > rAt), rem.filter(x => x.at > rAt)),
-      sims:mergeExams(normSims(local && local.sims).filter(x => x.at > rAt), normSims(d.sims).filter(x => x.at > rAt)),
       lectures:mergeLectureLists(local && local.lectures, d.lectures, delL), lecturesDeleted:delL};
     const delV = [...new Set([...(Array.isArray(d.videosDeleted) ? d.videosDeleted.map(String) : []), ...((local && local.videosDeleted) || [])])].slice(-500);
     v.videos = mergeById(local && local.videos, d.videos, delV); v.videosDeleted = delV;
@@ -2581,7 +2238,6 @@ async function applyRemote(row){
   if (!v) return false;
   v._u = ru; v._d = 0;
   if (row.kind === 'subject' && local && (v.exams.length > (Array.isArray(d.exams) ? d.exams.filter(x => x && x.at > v.examsResetAt).length : 0)
-      || v.sims.length > normSims(d.sims).filter(x => x.at > v.examsResetAt).length
       || v.lectures.length > normLectures(d.lectures).filter(L => !v.lecturesDeleted.includes(L.id)).length || v.lecturesDeleted.length > (Array.isArray(d.lecturesDeleted) ? d.lecturesDeleted.length : 0)
       || JSON.stringify(v.videos) !== JSON.stringify(mergeById([], d.videos, v.videosDeleted)) || v.videosDeleted.length > (Array.isArray(d.videosDeleted) ? d.videosDeleted.length : 0))) { v._d = 1; v._u = Math.max(ru, local._u || 0) + 1 }
   await put(n, v, true);
@@ -2599,7 +2255,6 @@ async function mergeSameName(){
     lsn.forEach(l => { l.subjectId = t.id; if (l.lectureId && lm[l.lectureId]) l.lectureId = lm[l.lectureId] });
     await putMany('cards', cs); await putMany('lessons', lsn);
     t.exams = mergeExams(t.exams, s.exams);
-    t.sims = mergeExams(normSims(t.sims), normSims(s.sims));
     t.videos = mergeById(t.videos, normVideos(s.videos).map(v => ({...v, lectureId: v.lectureId && lm[v.lectureId] ? lm[v.lectureId] : v.lectureId})), t.videosDeleted || []);
     await put('subjects', t);
     await del('subjects', s.id, true); moved = true;
@@ -2769,9 +2424,9 @@ async function resetProgress(sid){
     ok:'Zurücksetzen', danger:true});
   if (!ok) return;
   const now = Date.now(), cs = state.cards.filter(c => !sid || c.subjectId === sid), lsn = state.lessons.filter(l => !sid || l.subjectId === sid), subs = state.subjects.filter(x => !sid || x.id === sid);
-  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; delete c.revOk; delete c.revAt; delete c.hard; delete c.hardOk; delete c.simAt; c.stats = {known:0, again:0} });
+  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; delete c.hard; delete c.hardOk; c.stats = {known:0, again:0} });
   lsn.forEach(l => { l.progress = null });
-  subs.forEach(x => { x.exams = []; x.sims = []; x.examsResetAt = now });
+  subs.forEach(x => { x.exams = []; x.examsResetAt = now });
   try {
     await putMany('cards', cs); await putMany('lessons', lsn); await putMany('subjects', subs);
     if (sid) state.resets.s[sid] = now; else state.resets.all = now;
@@ -2780,7 +2435,7 @@ async function resetProgress(sid){
   } catch { toast('Zurücksetzen hat nicht geklappt') }
 }
 function progressOf(sid){
-  const cs = cardsOf(sid), sure = cs.filter(c => c.last === 'known').length, prac = cs.filter(c => c.last === 'again').length;
+  const cs = cardsOf(sid), sure = cs.filter(c => c.last === 'known').length, prac = cs.filter(c => c.last === 'again' || c.last === 'seen').length;
   return {total:cs.length, sure, prac, neu:cs.length - sure - prac};
 }
 function quoteOf(sid){
@@ -2796,7 +2451,7 @@ function streak(){
   return n;
 }
 function overall(){
-  const cards = state.cards.length, sure = state.cards.filter(c => c.last === 'known').length, prac = state.cards.filter(c => c.last === 'again').length;
+  const cards = state.cards.length, sure = state.cards.filter(c => c.last === 'known').length, prac = state.cards.filter(c => c.last === 'again' || c.last === 'seen').length;
   const q = quoteOf();
   return {cards, sure, prac, neu:cards - sure - prac, right:q.r, total:q.t, streak:streak()};
 }
@@ -2827,9 +2482,58 @@ function normPlan(p){
   const days = Array.isArray(p.days) ? [...new Set(p.days.map(Number).filter(d => d >= 0 && d <= 6))] : [];
   return {name:String(p.name || 'Prüfung').slice(0, 60), date:String(p.date), start: isYmd(p.start) ? String(p.start) : dayKey(),
     lectures: Array.isArray(p.lectures) ? p.lectures.map(String).slice(0, 300) : null, days: days.length ? days : [0, 1, 2, 3, 4, 5, 6],
-    review: Math.max(0, Math.min(14, Math.round(+p.review || 0))), relief: !!p.relief, created:+p.created || Date.now()};
+    review: Math.max(0, Math.min(14, Math.round(+p.review || 0))), created:+p.created || Date.now()};
 }
 const planDone = c => !!(c.firstKnown || (c.stats && c.stats.known > 0));
+/* v30: Reihenfolge innerhalb einer Vorlesung mischen: ein Block Karteikarten zum selben Thema (1 bis 8), danach die K-prim- und
+   Choice-Fragen, die am besten zu diesen Karteikarten passen. Fragen ohne passende Karteikarte kommen ans Ende der Vorlesung. */
+const MIX_STOP = new Set('that this these those with from have were which what when where does into about their there they them than then also only more most such each other same some many much very will would could should because while between after before being been under over both your yours them must like used uses using true false correct wrong indicate following statements statement which answer example examples according said says said here make made became become becomes first second third three four five lecture session slide slides note notes own'.split(' '));
+function mixTokens(s){
+  s = String(s || '').replace(/\[\/?[a-z]+\]/gi, ' ').replace(/[*#=_>`|]/g, ' ').replace(/\([^)]*\)/g, m => /[äöüÄÖÜ]/.test(m) ? ' ' : m).toLowerCase();
+  const out = new Set();
+  (s.match(/[a-zäöüé][a-zäöüé'-]{3,}/g) || []).forEach(w => { w = w.replace(/'s$/, '').replace(/^'+|'+$/g, ''); if (w.length > 3 && !MIX_STOP.has(w)) out.add(w.length > 5 ? w.replace(/(ies|es|s)$/, '') : w) });
+  return out;
+}
+function mixOrder(cards){
+  const fl = cards.filter(c => c.type === 'basic'), qs = cards.filter(c => c.type !== 'basic');
+  if (!fl.length || !qs.length) return cards.slice();
+  const ft = fl.map(c => { const q = mixTokens(c.question), a = mixTokens(c.answer); return {q, a} });
+  const df = new Map(); ft.forEach(t => new Set([...t.q, ...t.a]).forEach(w => df.set(w, (df.get(w) || 0) + 1)));
+  const idf = w => Math.log(1 + fl.length / (df.get(w) || fl.length));
+  const slot = new Map(); const tail = [];
+  qs.forEach(c => {
+    const qq = mixTokens(c.question), qo = mixTokens((c.options || []).map(o => o.text).join(' '));
+    let best = -1, bs = 0;
+    ft.forEach((t, i) => { let sc = 0;
+      const add = (w, k) => { if (t.q.has(w)) sc += 2 * k * idf(w); else if (t.a.has(w)) sc += k * idf(w) };
+      qq.forEach(w => add(w, 2)); qo.forEach(w => { if (!qq.has(w)) add(w, 1) });
+      if (sc > bs) { bs = sc; best = i } });
+    if (best >= 0 && bs >= 5) (slot.get(best) || slot.set(best, []).get(best)).push(c); else tail.push(c);
+  });
+  // Blöcke nach Thema: 3 bis 6 Karteikarten; ein Block endet früher, wenn die nächste Karteikarte ein neues Thema beginnt.
+  const sim = (i, j) => { let sc = 0; const A = new Set([...ft[i].q, ...ft[i].a]); ft[j].q.forEach(w => { if (A.has(w)) sc += idf(w) }); return sc };
+  const MINB = 1, MAXB = 8, THR = 4;
+  const blockOf = new Array(fl.length); let b = 0, len = 0;
+  for (let i = 0; i < fl.length; i++) {
+    if (len >= MAXB || (len >= MINB && Math.max(sim(i - 1, i), i > 1 && blockOf[i - 2] === b ? sim(i - 2, i) : 0) < THR)) { b++; len = 0 }
+    blockOf[i] = b; len++;
+  }
+  const qb = new Map(); [...slot.keys()].sort((x, y) => x - y).forEach(i => slot.get(i).forEach(c => { const k = blockOf[i]; (qb.get(k) || qb.set(k, []).get(k)).push(c) }));
+  const out = [];
+  for (let k = 0; k <= b; k++) { out.push(...fl.filter((c, i) => blockOf[i] === k)); out.push(...(qb.get(k) || [])) }
+  return out.concat(tail);
+}
+const mixCache = new Map();
+function mixSig(cs){ let h = cs.length; cs.forEach(c => { h = (h * 31 + c.question.length + (c.type === 'basic' ? 7 : 3)) % 1000000007 }); return h }
+function mixRank(sid){
+  const cs = cardsOf(sid), sig = mixSig(cs), hit = mixCache.get(sid);
+  if (hit && hit.sig === sig) return hit.rank;
+  const rank = new Map(); let i = 0;
+  const groups = [...lecturesOf(sid).map(L => cs.filter(c => c.lectureId === L.id)), cs.filter(c => !lecOf(c))];
+  groups.forEach(g => mixOrder(g).forEach(c => rank.set(c.id, i++)));
+  mixCache.set(sid, {sig, rank}); return rank;
+}
+const mixSort = (sid, cards) => { const r = mixRank(sid); return cards.slice().sort((a, b) => (r.get(a.id) ?? 1e9) - (r.get(b.id) ?? 1e9)) };
 function planCalc(s){
   const p = s && normPlan(s.plan); if (!p) return null;
   const lecs = lecturesOf(s.id), all = cardsOf(s.id), today = pYmd(dayKey()), exam = pYmd(p.date), start = pYmd(p.start);
@@ -2841,7 +2545,7 @@ function planCalc(s){
     if (none.length && (!want || want.has('none'))) units.push({key:'none', name:'Ohne Vorlesung', cards:none});
   } else units = [{key:'all', name:'Alle Karten', cards:all}];
   units = units.filter(u => u.cards.length);
-  units.forEach(u => { u.cards = u.cards.slice().sort((a, b) => (a.type === 'basic' ? 0 : 1) - (b.type === 'basic' ? 0 : 1)) }); // v30: innerhalb einer Vorlesung zuerst Karteikarten, dann Fragen (stabil)
+  units.forEach(u => { u.cards = mixSort(s.id, u.cards) });
   const cards = units.flatMap(u => u.cards), total = cards.length, done = cards.filter(planDone).length;
   const todayStart = today.getTime(), doneBefore = cards.filter(c => planDone(c) && (!c.firstKnown || c.firstKnown < todayStart)).length;
   const allow = new Set(p.days), days = [];
@@ -2867,7 +2571,7 @@ function planCalc(s){
   else if (done > sollT) { const ahead = learn.filter(d => d > today && sollAt(d) <= done).length; status = ahead ? `${ahead} ${ahead === 1 ? 'Tag' : 'Tage'} voraus` : 'Im Plan'; tone = 'good' }
   else if (done >= sollY) { status = 'Im Plan'; tone = 'good' }
   else { const n = sollY - done; status = `${n} ${n === 1 ? 'Karte' : 'Karten'} im Rückstand`; tone = 'bad' }
-  return {sid:s.id, p, units, total, done, doneBefore, learn, rev, sollT, sollY, left, isLearn, isRev, goalT, focus, status, tone, today, exam};
+  return {p, units, total, done, doneBefore, learn, rev, sollT, sollY, left, isLearn, isRev, goalT, focus, status, tone, today, exam};
 }
 const leftText = n => n < 0 ? 'vorbei' : n === 0 ? 'heute' : n === 1 ? 'morgen' : `in ${n} Tagen`;
 function todayText(x, short){
@@ -2875,10 +2579,6 @@ function todayText(x, short){
   if (x.left === 0) return 'Heute ist der Test. Viel Erfolg!';
   if (!x.total) return 'Füge Karten zu den Vorlesungen dieses Plans hinzu.';
   if (x.isRev) return 'Heute: <b>Wiederholen</b>, alle Vorlesungen des Plans.';
-  const st = x.sid ? planStacks(x.sid, x) : null;
-  if (st && st.list.length) { const open = st.list.filter(t => !t.fin), rest = open.reduce((a, t) => a + t.ids.length - t.doneN, 0);
-    if (!open.length) return short ? 'Heute: <b>alle Stapel erledigt</b>' : 'Heute: <b>alle Stapel erledigt</b>. Du kannst trotzdem weiterlernen.';
-    return `Heute: <b>${open.length} ${open.length === 1 ? 'Stapel' : 'Stapel'}</b> · ${rest} ${rest === 1 ? 'Karte' : 'Karten'}${x.done < x.sollY && !short ? ' (der Rückstand ist auf die übrigen Lerntage verteilt)' : ''}` }
   if (x.done >= x.total) return 'Alle Karten erledigt. Jetzt wiederholen, bis alles sicher sitzt.';
   if (!x.isLearn) return 'Heute ist kein Lerntag.';
   const rest = Math.max(0, x.goalT - x.done);
@@ -2887,18 +2587,9 @@ function todayText(x, short){
   return x.done < x.sollT ? 'Heute: <b>Tagesziel erledigt</b>. Der Rest des Rückstands ist auf die übrigen Lerntage verteilt. Lernst du heute mehr, holst du ihn schneller auf.' : 'Heute: <b>erledigt</b>. Du kannst trotzdem weiterlernen.';
 }
 let planOpen = {};
-function stackRows(sid, stk){
-  if (!stk.list.length) return '';
-  const first = stk.list.find(t => !t.fin);
-  return `<ul class="stacks">${stk.list.map(t => `<li><button type="button" class="st ${t.fin ? 'ok' : t === first ? 'next' : ''}" data-action="plan-stack" data-id="${esc(sid)}" data-s="${esc(t.id)}">
-    <span class="st-ic">${t.fin ? '✓' : t === first ? '▶' : '○'}</span><span class="st-t"><b>${esc(t.label)}</b>${t.sub ? `<span class="small muted">${esc(t.sub)}</span>` : ''}</span>
-    <span class="st-n">${!t.fin && t.doneN ? `${t.doneN}/${t.ids.length}` : t.ids.length} ${t.ids.length === 1 ? 'Karte' : 'Karten'}</span></button></li>`).join('')}</ul>
-    ${stk.paused ? `<p class="small muted" style="margin:0">${stk.paused} ${stk.paused === 1 ? 'Karte pausiert (Entlastung): sie kommt' : 'Karten pausiert (Entlastung): sie kommen'} an den Wiederholungstagen wieder.</p>` : ''}`;
-}
 function planBlock(s){
   const x = planCalc(s);
   if (!x) return cardsOf(s.id).length ? `<button class="plan-add" data-action="plan-new" data-id="${esc(s.id)}">${I.plus}<span><b>Prüfungsplan erstellen</b><span class="small muted">Testdatum eintragen, die App verteilt den Stoff auf die Tage.</span></span></button>` : '';
-  const stk = planStacks(s.id, x), nextSt = stk.list.find(t => !t.fin);
   const soll = x.total ? Math.min(100, x.sollT / x.total * 100) : 0, ist = x.total ? x.done / x.total * 100 : 0;
   const rows = [];
   x.units.forEach(u => { if (!x.learn.length) return; const a = x.learn[u.from], b = x.learn[u.to];
@@ -2912,9 +2603,9 @@ function planBlock(s){
     <div class="plan-bar" role="img" aria-label="Ist ${x.done} von ${x.total}, Soll bis heute ${x.sollT}"><i style="width:${ist}%"></i><b style="left:${soll}%"></b></div>
     <div class="legend"><span><i class="sure"></i>erledigt</span><span><i class="soll"></i>Soll bis heute (${x.sollT})</span></div>
     <p class="plan-today">${todayText(x)}</p>
-    ${stackRows(s.id, stk)}
-    <div class="plan-actions">${x.left >= 0 && x.total ? (stk.list.length ? (nextSt ? `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.id)}">Nächsten Stapel lernen</button>` : `<button class="btn primary" data-action="plan-more" data-id="${esc(s.id)}">Weitere Karten lernen</button>`)
-      : `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.id)}">${x.isRev || x.done >= x.total ? 'Wiederholen' : 'Heute lernen'}</button>`) : ''}
+    ${x.left >= 0 && x.total ? planTypeSeg(s, x) : ''}
+    <div class="plan-actions">${x.left >= 0 && x.total ? `<button class="btn primary" data-action="plan-learn" data-id="${esc(s.id)}">${x.isRev || x.done >= x.total ? 'Wiederholen' : 'Heute lernen'}</button>` : ''}
+      ${x.total ? `<button class="btn" data-action="plan-vt" data-id="${esc(s.id)}">Stapel der Vortage</button>` : ''}
       <button class="btn" data-action="plan-list" data-id="${esc(s.id)}">${planOpen[s.id] ? 'Plan ausblenden' : 'Ganzer Plan'}</button>
       ${x.left > 0 && x.total ? `<button class="btn" data-action="plan-sched" data-id="${esc(s.id)}">${I.cal}Lernzeiten einplanen</button>` : ''}
       ${x.left > 0 && x.total && !todosAll().some(t => t.plan && t.plan.sid === s.id) ? `<button class="btn" data-action="plan-todos" data-id="${esc(s.id)}">${I.list}Aufgaben erstellen</button>` : ''}</div>
@@ -2943,19 +2634,17 @@ function planSheet(sid){
   const lecs = lecturesOf(sid), all = cardsOf(sid), keys = [...lecs.map(L => L.id), ...(all.some(c => !lecOf(c)) ? ['none'] : [])];
   if (!planSel || planSel.sid !== sid) {
     const p = normPlan(s.plan);
-    planSel = p ? {sid, edit:true, name:p.name, date:p.date, lecs:new Set(p.lectures || keys), days:new Set(p.days), review:p.review, relief:p.relief}
-      : {sid, edit:false, name:'Prüfung', date:ymd(addD(pYmd(dayKey()), 21)), lecs:new Set(keys), days:new Set([0, 1, 2, 3, 4, 5, 6]), review:2, relief:false};
+    planSel = p ? {sid, edit:true, name:p.name, date:p.date, lecs:new Set(p.lectures || keys), days:new Set(p.days), review:p.review}
+      : {sid, edit:false, name:'Prüfung', date:ymd(addD(pYmd(dayKey()), 21)), lecs:new Set(keys), days:new Set([0, 1, 2, 3, 4, 5, 6]), review:2};
   }
   const ps = planSel, n = lecs.length ? all.filter(c => ps.lecs.has(lecKey(c))).length : all.length;
   openSheet(`<form class="form" data-form="plan" style="gap:14px" novalidate><h2>${ps.edit ? 'Prüfungsplan bearbeiten' : 'Prüfungsplan erstellen'}</h2>
-    <p>Die App verteilt die Vorlesungen bis zum Test auf deine Lerntage, grössere Vorlesungen bekommen mehr Tage. An jedem Lerntag wiederholst du zuerst die früheren Tagesstapel, dann kommen die neuen Karten. Alle Kartentypen zählen mit. Erledigt ist eine Karte, sobald du sie einmal gewusst hast; Single Choice, Multiple Choice und K-prim, sobald du sie einmal ganz richtig beantwortet hast (im Lernen oder in der Prüfung).</p>
+    <p>Die App verteilt die Vorlesungen bis zum Test auf deine Lerntage, grössere Vorlesungen bekommen mehr Tage. Alle Kartentypen zählen mit. Erledigt ist eine Karte, sobald du sie einmal gewusst hast; Single Choice, Multiple Choice und K-prim, sobald du sie einmal ganz richtig beantwortet hast (im Lernen oder in der Prüfung).</p>
     <div class="field"><label class="lbl" for="pl-name">Name des Tests</label><input type="text" id="pl-name" maxlength="60" value="${esc(ps.name)}" autocomplete="off"></div>
     <div class="field"><label class="lbl" for="pl-date">Datum des Tests</label><input type="date" id="pl-date" value="${esc(ps.date)}" min="${ymd(addD(pYmd(dayKey()), 1))}"></div>
     ${lecs.length ? lecPicker(sid, ps.lecs, 'pl-lec') : ''}
     <div class="setup-group"><span class="lbl">Lerntage</span><div class="wd">${WDL.map(d => `<button type="button" class="${ps.days.has(d) ? 'on' : ''}" data-action="pl-day" data-d="${d}" aria-pressed="${ps.days.has(d)}">${WDN[d]}</button>`).join('')}</div></div>
     <div class="setup-group"><span class="lbl">Nur wiederholen vor dem Test</span><div class="seg" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[0, 1, 2, 3, 5].map(k => `<button type="button" class="${ps.review === k ? 'on' : ''}" data-action="pl-rev" data-n="${k}">${k === 0 ? 'keine' : k + (k === 1 ? ' Tag' : ' Tage')}</button>`).join('')}</div></div>
-    <button type="button" class="check-row ${ps.relief ? 'on' : ''}" data-action="pl-relief"><span class="box"></span>Entlastung: Karten, die ich in der täglichen Wiederholung 3-mal hintereinander gewusst habe, kommen nur noch an den Wiederholungstagen dran</button>
-    <p class="small muted" style="margin:-6px 0 0">Ausgeschaltet wiederholst du jeden Tag alle früheren Stapel. Eine Karte, die du falsch hast, kommt wieder täglich dran.</p>
     ${ps.edit ? '' : `<button type="button" class="check-row ${ps.todos !== false ? 'on' : ''}" data-action="pl-todos"><span class="box"></span>Aufgaben in die To-do-Liste (eine pro Vorlesung, mit Frist)</button>`}
     <div id="pl-err" class="err" hidden></div>
     <div class="sheet-actions">${ps.edit ? `<button type="button" class="btn danger" data-action="plan-del">Löschen</button>` : `<button type="button" class="btn" data-action="sheet-no">Abbrechen</button>`}
@@ -2970,7 +2659,7 @@ async function savePlan(){
   if (lecs.length && !ps.lecs.size) return err('Wähle mindestens eine Vorlesung.');
   const old = normPlan(s.plan);
   s.plan = normPlan({name:(ps.name || '').trim() || 'Prüfung', date:ps.date, start: old ? old.start : dayKey(),
-    lectures: !lecs.length || keys.every(k => ps.lecs.has(k)) ? null : [...ps.lecs], days:[...ps.days], review:ps.review, relief:!!ps.relief, created: old ? old.created : Date.now()});
+    lectures: !lecs.length || keys.every(k => ps.lecs.has(k)) ? null : [...ps.lecs], days:[...ps.days], review:ps.review, created: old ? old.created : Date.now()});
   try { await put('subjects', s); const mk = !old && ps.todos !== false; planSel = null; closeSheet();
     const nT = mk ? writePlanTodos(s.id) : 0;
     if (old && todosAll().some(t => t.plan && t.plan.sid === s.id)) writePlanTodos(s.id);
@@ -2984,63 +2673,71 @@ async function deletePlan(sid){
   delete s.plan; planSel = null;
   try { await put('subjects', s); render(); toast('Plan gelöscht') } catch { toast('Löschen hat nicht geklappt') }
 }
-/* «Heute lernen» (v29/v30): Verteilung und Menge neuer Karten pro Tag bleiben unverändert (planTodayIds). Neu in v30: An jedem Lerntag
-   kommen zuerst die früheren Tagesstapel (Stapel = ein Lerntag, nach firstKnown), dann die neuen Karten, jeder Stapel als eigene Runde
-   (Schlüssel plan|<Tag>|<Stapel>: f = Falsch, d<Datum> = Tagesstapel, n = neu heute). Der Inhalt eines Stapels wird beim ersten Start in
-   der Runde gespeichert (round.only); fertige Stapel bleiben als round.fin für den Haken. Entlastung (plan.relief): Karten mit card.revOk >= 3
-   fehlen in den Tagesstapeln; ein «Falsch» setzt revOk auf 0. An Wiederholungs- und freien Tagen wie bisher. */
+/* «Heute lernen» (v29): ein Stapel mit genau der Tagesmenge des Plans. Dazu gehören die Karten, die heute schon erledigt
+   wurden, und die nächsten noch offenen Karten in Plan-Reihenfolge, bis die Tagesmenge erreicht ist. Der Plan selbst
+   (Verteilung, Menge pro Tag) bleibt unverändert. An Wiederholungs- und freien Tagen wie bisher. */
+/* v30: Auswahl im Prüfungsplan, was gelernt wird: alle Karten, nur Karteikarten oder nur K-prim und Choice-Fragen.
+   Gilt für «Heute lernen», «Wiederholen», «Weitere Karten lernen» und «Diese nochmal». Der Plan selbst bleibt gleich. */
+const PTYPES = {all:null, basic:['basic'], choice:['single','multi','kprim']};
+function planType(sid){ let m = {}; try { m = JSON.parse(ls.get('plan-types') || '{}') || {} } catch {} return PTYPES[m[sid]] !== undefined ? m[sid] : 'all' }
+function setPlanType(sid, v){ let m = {}; try { m = JSON.parse(ls.get('plan-types') || '{}') || {} } catch {} m[sid] = v; ls.set('plan-types', JSON.stringify(m)) }
+const ptMatch = (pt, c) => !PTYPES[pt] || PTYPES[pt].includes(c.type);
+function planTypeSeg(s, x){
+  const pt = planType(s.id), today = !(x.isRev || x.done >= x.total) && x.isLearn && x.left > 0;
+  const pool = today ? planTodayIds(x).map(cardById).filter(Boolean) : x.units.flatMap(u => u.cards);
+  const n = k => pool.filter(c => ptMatch(k, c)).length;
+  const lbl = {all:'Alle', basic:'Karteikarten', choice:'K-prim & Single Choice'};
+  return `<div class="plan-types"><span class="lbl">${today ? 'Heute lernen' : 'Wiederholen'}: was?</span><div class="seg">${['all','basic','choice'].map(k =>
+    `<button type="button" class="${pt === k ? 'on' : ''}" data-action="plan-type" data-id="${esc(s.id)}" data-k="${k}" aria-pressed="${pt === k}">${lbl[k]}<small>${n(k)} ${n(k) === 1 ? 'Karte' : 'Karten'}</small></button>`).join('')}</div></div>`;
+}
+/* v30: Übertrag. Karten, die zuletzt (vor heute) mit «Still learning» bewertet wurden, kommen bei «Heute lernen» ganz am Anfang,
+   zusätzlich zur Tagesmenge, bis sie anders bewertet werden. */
+const isCarry = (c, t0) => !!c && c.last === 'seen' && (+c.lastAt || 0) < t0;
+const knownDay = c => { const t = +c.knownAt || +c.firstKnown || 0; return t ? dayKey(t) : '' };
 function planTodayIds(x){
   const t0 = x.today.getTime(), cards = x.units.flatMap(u => u.cards);
   const doneToday = cards.filter(c => planDone(c) && c.firstKnown && c.firstKnown >= t0);
   const n = Math.max(0, x.goalT - x.doneBefore);
-  const open = cards.filter(c => !planDone(c)).slice(0, Math.max(0, n - doneToday.length));
-  return [...doneToday, ...open].map(c => c.id);
+  const carry = cards.filter(c => isCarry(c, t0)), cs = new Set(carry);
+  const open = cards.filter(c => !planDone(c) && !cs.has(c));
+  const nOpenCarry = carry.filter(c => !planDone(c)).length;
+  return [...carry, ...doneToday.filter(c => !cs.has(c)), ...open.slice(0, Math.max(0, n - doneToday.length - nOpenCarry))].map(c => c.id);
 }
-function planStacks(sid, x){
-  const res = {list:[], paused:0};
-  if (!x || !x.isLearn || x.isRev || x.left <= 0 || !x.total) return res;
-  const t0 = x.today.getTime(), day = dayKey(), rounds = roundsOf(sid), cards = x.units.flatMap(u => u.cards), relief = !!x.p.relief;
-  const unitOf = {}; x.units.forEach(u => u.cards.forEach(c => { unitOf[c.id] = u.name }));
-  const dk = c => c.firstKnown ? dayKey(c.firstKnown) : '0000-00-00';
-  const mine = {}; Object.entries(rounds).forEach(([k, r]) => { const q = k.split('|'); if (isStackKey(k) && q[1] === day && Array.isArray(r.only)) mine[q[2]] = r });
-  const claimed = new Set(); Object.values(mine).forEach(r => r.only.forEach(id => claimed.add(id)));
-  const earlierAll = cards.filter(c => planDone(c) && !(c.firstKnown && c.firstKnown >= t0));
-  const dayNo = {}; [...new Set(earlierAll.map(dk))].sort().forEach((k, i) => { dayNo[k] = i + 1 });
-  const earlier = earlierAll.filter(c => !claimed.has(c.id));
-  const falsch = earlier.filter(c => c.last === 'again' && (c.lastAt || 0) < t0), fset = new Set(falsch.map(c => c.id));
-  const groups = new Map(); earlier.filter(c => !fset.has(c.id)).forEach(c => { const k = dk(c); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c) });
-  const ids = new Set(['f', 'n']); groups.forEach((_, k) => ids.add('d' + k)); Object.keys(mine).forEach(k => ids.add(k));
-  const rank = id => id === 'f' ? '0' : id === 'n' ? '2' : '1' + id;
-  const vlText = list => { const names = [...new Set(list.map(i => unitOf[i]).filter(Boolean))]; return names.length > 2 ? `${names[0]} – ${names[names.length - 1]}` : names.join(', ') };
-  [...ids].sort((a, b) => rank(a) < rank(b) ? -1 : 1).forEach(id => {
-    const r = mine[id], kind = id[0];
-    let list, fin = false, doneN = 0;
-    if (r) { list = r.only.filter(i => cardById(i)); fin = !!r.fin; doneN = fin ? list.length : (r.doneIds || []).filter(i => list.includes(i)).length }
-    else if (id === 'f') list = falsch.map(c => c.id);
-    else if (id === 'n') list = planTodayIds(x);
-    else { const g = groups.get(id.slice(1)) || []; const keep = relief ? g.filter(c => (c.revOk || 0) < 3) : g; res.paused += g.length - keep.length; list = keep.map(c => c.id) }
-    if (!list.length) return;
-    if (kind === 'n' && !fin && list.every(i => planDone(cardById(i)))) { fin = true; doneN = list.length }
-    const n = dayNo[id.slice(1)] || 0, dt = kind === 'd' && id !== 'd0000-00-00' ? dLabel(pYmd(id.slice(1))) : '';
-    res.list.push({id, key:`plan|${day}|${id}`, kind, ids:list, fin, doneN, n,
-      label: kind === 'f' ? 'Falsch von gestern' : kind === 'n' ? 'Neu heute' : id === 'd0000-00-00' ? 'Stapel früher' : `Stapel Tag ${n}`,
-      sub: [dt, vlText(list)].filter(Boolean).join(' · ')});
-  });
-  return res;
+/* v30: Stapel der Vortage. Eine Karte liegt in jedem Tagesstapel, an dem du sie gelernt hast (Got it, Still learning oder Practise again). */
+let vtType = {};
+function vtDays(sid, pt = vtType[sid] || 'all'){
+  const x = planCalc(subj(sid)); if (!x) return [];
+  const today = dayKey(), m = new Map();
+  x.units.flatMap(u => u.cards).forEach(c => { if (!ptMatch(pt, c)) return;
+    const ds = Array.isArray(c.days) && c.days.length ? c.days : c.last && +c.lastAt ? [dayKey(+c.lastAt)] : [];
+    ds.forEach(k => { if (k < today) (m.get(k) || m.set(k, []).get(k)).push(c.id) }) });
+  return [...m.entries()].sort((a, b) => a[0] < b[0] ? 1 : -1);
 }
-function startStack(sid, id){
-  const x = planCalc(subj(sid)), st = x && planStacks(sid, x).list.find(t => t.id === id); if (!st) return;
-  startLearn(sid, null, null, !st.fin, false, st.ids, st.key, st.label);
+function vtSheet(sid){
+  const uniq = a => [...new Set(a)], pt = vtType[sid] || 'all', days = vtDays(sid), all = uniq(days.flatMap(d => d[1])), nOf = k => uniq(vtDays(sid, k).flatMap(d => d[1])).length, yest = dayKey(addD(pYmd(dayKey()), -1).getTime());
+  const lbl = {all:'Alle', basic:'Karteikarten', choice:'K-prim & SC'};
+  const row = (k, t, n) => `<button type="button" class="check-row" data-action="vt-go" data-id="${esc(sid)}" data-k="${k}" ${n ? '' : 'disabled'}><span class="rr-t"><b>${t}</b></span><span class="n">${n} ${n === 1 ? 'Karte' : 'Karten'}</span></button>`;
+  openSheet(`<h2>Stapel der Vortage</h2><p>Hier liegen alle Karten, die du an früheren Tagen gelernt hast, nach Tag sortiert: Karteikarten, K-prim und Single Choice, egal ob «Got it», «Still learning» oder «Practise again». Wähle, was du lernen willst:</p>
+    <div class="plan-types"><div class="seg">${['all','basic','choice'].map(k => `<button type="button" class="${pt === k ? 'on' : ''}" data-action="vt-type" data-id="${esc(sid)}" data-k="${k}">${lbl[k]}<small>${nOf(k)}</small></button>`).join('')}</div></div>
+    <div class="setup-group">${row('*', 'Alle Vortage', all.length)}${days.map(([d, ids]) => row(d, (d === yest ? 'Gestern · ' : '') + dLabel(pYmd(d)), ids.length)).join('')}
+    ${days.length ? '' : '<p class="small muted">Noch keine Karten. Was du heute mit «Got it» beantwortest, liegt morgen hier.</p>'}</div>
+    <div class="sheet-actions"><button class="btn" data-action="sheet-no">Schliessen</button></div>`);
 }
 function planLearn(sid, more){
   const x = planCalc(subj(sid)); if (!x || !x.total) return;
-  const lecs = lecturesOf(sid).length;
-  if (!more && x.isLearn && !x.isRev && x.left > 0) {
-    const st = planStacks(sid, x).list.find(t => !t.fin);
-    if (st) return startStack(sid, st.id);
+  const lecs = lecturesOf(sid).length, pt = planType(sid), types = new Set(PTYPES[pt] ? TYPES.filter(t => PTYPES[pt].includes(t)) : TYPES);
+  if (!more && x.isLearn && !x.isRev && x.done < x.total && x.left > 0) {
+    const key = 'plan|' + dayKey() + (pt === 'all' ? '' : '|' + pt), old = roundsOf(sid)[key];
+    // Schon begonnene Tagesrunde (auch aus v29): genau diese Karten weiterlernen, damit der Fortschritt von heute bleibt.
+    let ids = old && (old.doneIds.length || old.queue.length) ? [...new Set([...old.doneIds, ...old.queue, ...(old.later || [])])].filter(id => cardById(id))
+      : planTodayIds(x).filter(id => { const c = cardById(id); return c && ptMatch(pt, c) });
+    if (ids.length) return startLearn(sid, null, null, true, false, ids, key);
   }
-  const keys = (x.isRev || x.done >= x.total || !x.focus) ? x.units.map(u => u.key) : [x.focus.key];
-  startLearn(sid, lecs ? new Set(keys) : null, new Set(TYPES), true);
+  let keys = (x.isRev || x.done >= x.total || !x.focus) ? x.units.map(u => u.key) : [x.focus.key];
+  if (more && x.focus && !x.isRev && x.done < x.total) { const u = x.units.find(u => u.cards.some(c => !planDone(c) && ptMatch(pt, c))); if (u) keys = [u.key] }
+  const ok = x.units.filter(u => keys.includes(u.key)).some(u => u.cards.some(c => ptMatch(pt, c)));
+  if (!ok) return toast(pt === 'basic' ? 'Hier gibt es keine Karteikarten.' : 'Hier gibt es keine K-prim- oder Choice-Fragen.');
+  startLearn(sid, lecs ? new Set(keys) : null, types, true);
 }
 /* ---------- Tagesplan und To-dos ---------- */
 /* state.planner.items: {id: Block oder Aufgabe}. Block: {k:'cal', date, start(Min.), end(Min.), title, type, sid, lec, note, repeat(0|1), done, doneDates[], skip[], todoId, u}
@@ -3550,7 +3247,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v30';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -3586,23 +3283,17 @@ const HELP = [
     <p><b>Was gefunden wird:</b> Frage, Antwort, Antwortoptionen und Erklärungen, auch die kleinen Übersetzungen. Bei mehreren Wörtern kommen Karten, die alle Wörter enthalten. Gross- und Kleinschreibung und Umlaute spielen keine Rolle, und Wortteile reichen: «reinforc» findet auch «reinforcement».</p>
     <p>Treffer sind <b>gelb</b> markiert. Tippst du auf ein Ergebnis, siehst du die ganze Karte; mit «Bearbeiten» änderst du sie und kommst danach zu deinen Suchergebnissen zurück.</p>`},
   {id:'learn', t:'Lernen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Lernen starten»</b>. Du wählst, welche Vorlesungen und welche Fragetypen du üben willst, zum Beispiel nur K-prim.</p>
-    <p>Bei Karteikarten tippst du auf die Karte, um sie umzudrehen, dann auf <b>«Gewusst»</b> oder <b>«Nochmal üben»</b>. Bei Choice-Fragen wählst du deine Antworten und tippst auf «Prüfen». Karten, die du nochmal üben willst, kommen ein paar Karten später wieder.</p>
+    <p>Bei Karteikarten tippst du auf die Karte, um sie umzudrehen, dann auf <b>«Nochmal üben»</b>, <b>«Angeschaut»</b> oder <b>«Gewusst»</b> (bei englischen Karten «Practise again», «Still learning», «Got it»). Bei Choice-Fragen wählst du deine Antworten und tippst auf «Prüfen». «Nochmal üben» heisst: nicht gewusst. Die Karte kommt ein paar Karten später wieder und landet im Stapel «Schwierig». «Angeschaut» heisst: gesehen, aber noch nicht sicher, zum Beispiel beim ersten Mal. Die Karte verlässt die Runde, zählt nicht als Fehler und kommt nicht in «Schwierig». Am nächsten Tag kommt sie bei «Heute lernen» ganz am Anfang. Alle Karten, die du an einem Tag gelernt hast, liegen ab dem nächsten Tag im «Stapel der Vortage» (Prüfungsplan).</p>
     <p><b>Stapel «Schwierig»:</b> Jede Karte, die du falsch hast, landet zusätzlich im Stapel «Schwierig», egal ob beim Lernen, beim Prüfungsplan oder im Prüfungsmodus. Mit dem Knopf «Schwierig» auf der Fach- oder Vorlesungsseite übst du nur diese Karten. Weisst du eine Karte dort 2-mal hintereinander, verlässt sie den Stapel; hast du sie später wieder falsch, kommt sie zurück. Beim Lernen kannst du eine Karte auch selbst hinzufügen oder entfernen.</p>
     <p><b>Weiterlernen:</b> Hörst du mittendrin auf, merkt sich die App die Stelle. Beim nächsten «Lernen starten» steht oben «Weiterlernen, wo du aufgehört hast». Mit <b>«Von vorne»</b> oben rechts beginnst du eine Runde jederzeit neu; deine Statistik bleibt dabei erhalten.</p>`},
   {id:'exam', t:'Prüfungsmodus', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Mit «Prüfung starten» übst du wie in einem echten Test: Du beantwortest alle Fragen, erst am Ende gibt es die Auswertung mit Punkten und Erklärungen. Mit «Fehler nochmal prüfen» übst du nur die falschen Fragen.</p>
     <p>Karteikarten bewertest du in der Prüfung selbst.</p>`},
-  {id:'sim', t:'Prüfungssimulation', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Die Prüfungssimulation ist aufgebaut wie die echte Prüfung: <b>30 Fragen</b>, davon 20 Single Choice und 10 K-prim, <b>1 Stunde 30 Minuten</b> Zeit, <b>bestanden ab 60 %</b>. Du startest sie auf der Fachseite mit «Prüfungssimulation».</p>
-    <p><b>Punkte:</b> Single Choice gibt 1 Punkt, wenn die richtige Antwort gewählt ist, sonst 0. K-prim: 4 richtig beurteilte Aussagen geben 1 Punkt, 3 geben 0,5 Punkte, weniger als 3 geben 0 Punkte. Insgesamt sind 30 Punkte möglich. Offene Fragen zählen 0 Punkte.</p>
-    <p><b>Während der Prüfung:</b> Mit den Pfeilen oben gehst du eine Frage zurück oder vor. «Alle Fragen» zeigt die Liste aller Fragen; tippe auf eine Zeile, um direkt dorthin zu springen. Mit «Markieren» setzt du ein Fähnchen für Fragen, die du später nochmals anschauen willst. Oben rechts läuft die Zeit; ab 5 Minuten wird sie rot. Bei 0:00 gibt die App automatisch ab und korrigiert, was du bis dahin beantwortet hast. Schliesst du die App, läuft die Zeit weiter, und beim nächsten Öffnen geht es dort weiter.</p>
-    <p><b>Welche Fragen:</b> Jede Simulation nimmt zuerst Fragen, die du noch in keiner Simulation hattest, danach die, die am längsten nicht mehr dran waren. Solange dein Prüfungsplan in den Lerntagen ist, kommen nur Fragen, die du schon gelernt hast. Gibt es noch nicht genug Fragen, läuft die Simulation mit weniger Fragen (3 Minuten pro Frage).</p>
-    <p><b>Nach der Abgabe</b> siehst du Prozente, Punkte, ob du bestanden hast und welche Vorlesungen du nochmals anschauen solltest. Tippe auf eine Nummer, um die Auflösung zu sehen: Deine falsche Wahl ist rot, die richtige grün, darunter steht die Erklärung. Mit «Fehler nachlernen» übst du alle Fragen ohne vollen Punkt. Falsche Fragen kommen ausserdem in den Stapel «Schwierig».</p>`},
   {id:'lessons', t:'Lektionen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Eine Lektion ist wie ein Kapitel in einer Theorie-App: Text zum Lesen, dazwischen Fragen. Du kannst Lektionen selbst schreiben oder als Datei importieren. Mit dem Stift ordnest du eine Lektion einer Vorlesung zu.</p>`},
   {id:'videos', t:'Videos', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Jedes Fach hat einen Bereich <b>Videos</b>. Du kannst einen <b>Link</b> einfügen (YouTube wird direkt in der App abgespielt, andere Links öffnen sich) oder eine <b>Videodatei</b> von deinem Gerät hinzufügen. Dateien bis 50 MB werden mit deinen anderen Geräten geteilt, grössere bleiben nur auf diesem Gerät.</p>
     <p>Mit dem Haken markierst du ein Video als gesehen.</p>`},
   {id:'plan', t:'Prüfungsplan', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Auf der Fachseite tippst du auf <b>«Prüfungsplan erstellen»</b>. Du gibst Name und Datum des Tests ein, welche Vorlesungen drankommen, an welchen Wochentagen du lernst und wie viele Tage du vor dem Test nur wiederholen willst.</p>
     <p>Die App verteilt die Vorlesungen auf die Tage, grosse Vorlesungen bekommen mehr Tage. Sie zeigt dir, ob du <b>im Plan, voraus oder im Rückstand</b> bist, und dein <b>Tagesziel</b>. Eine Karte zählt als erledigt, sobald du sie einmal gewusst bzw. ganz richtig beantwortet hast.</p>
-    <p><b>Stapel:</b> An jedem Lerntag wiederholst du zuerst die früheren Tagesstapel (Stapel Tag 1, Tag 2 …, ein Stapel ist ein Lerntag), zuletzt kommen die neuen Karten («Neu heute»). Was du am Vortag falsch hattest, steht zuoberst bei «Falsch von gestern». Jeder Stapel hat einen eigenen Knopf, du kannst ihn unterbrechen und später oder auf einem anderen Gerät weitermachen. Innerhalb einer Vorlesung kommen zuerst die Karteikarten, dann die Fragen. Im Plan kannst du die <b>Entlastung</b> einschalten: Karten, die du 3-mal hintereinander wiederholt gewusst hast, kommen dann nur noch an den Wiederholungstagen dran.</p>
-    <p>Knöpfe: «Nächsten Stapel lernen» startet den ersten offenen Stapel des Tages. Hast du alle Stapel gewusst, kannst du mit «Weitere Karten lernen» schon weitermachen. «Ganzer Plan» zeigt die Tage, «Lernzeiten einplanen» setzt Lernblöcke in deinen Kalender, «Aufgaben erstellen» legt To-dos pro Vorlesung an.</p>`},
+    <p>Knöpfe: «Heute lernen» startet genau die Karten, die der Plan heute vorsieht. Hast du sie alle gewusst, kannst du sie mit «Diese nochmal» wiederholen oder mit «Weitere Karten lernen» schon weitermachen. Darüber wählst du, was du lernst: <b>Alle</b>, nur <b>Karteikarten</b> oder nur <b>K-prim &amp; Single Choice</b>. Das gilt auch fürs Wiederholen. «Heute lernen» bringt zuerst die Karten, die du am Vortag mit «Still learning» markiert hast, dann die Tagesmenge im Wechsel: ein paar Karteikarten zum selben Thema, danach die passenden K-prim- und Single-Choice-Fragen. Am Ende kommt eine Schlussrunde mit bis zu 10 Fragen von heute. «Stapel der Vortage» enthält alle Karten, die du an früheren Tagen gelernt hast, nach Tag, egal wie du sie bewertet hast. Dort wählst du Alle, nur Karteikarten oder nur K-prim &amp; SC. «Ganzer Plan» zeigt die Tage, «Lernzeiten einplanen» setzt Lernblöcke in deinen Kalender, «Aufgaben erstellen» legt To-dos pro Vorlesung an.</p>`},
   {id:'day', t:'Tagesplan und Woche', go:'day', g:'Tagesplan öffnen', b:`<p>Der Tagesplan sieht aus wie ein Kalender. Oben wechselst du zwischen <b>Tag</b> und <b>Woche</b>.</p>
     <ul><li><b>Neuer Block:</b> auf eine freie Stelle oder auf + tippen. Titel selbst schreiben oder einen Vorschlag antippen, dazu Art, Fach, Vorlesung und Zeit. Auf Wunsch «jede Woche wiederholen».</li>
     <li><b>Verschieben:</b> Block halten und ziehen. Mit dem Griff unten änderst du die Dauer. Kurz antippen öffnet ihn zum Bearbeiten.</li>
@@ -3848,7 +3539,7 @@ function viewStats(){
     <section class="card-box"><h2>Gesamtfortschritt</h2>
       <div class="pbar"><i class="sure" style="width:${ov.cards ? ov.sure / ov.cards * 100 : 0}%"></i><i class="prac" style="width:${ov.cards ? ov.prac / ov.cards * 100 : 0}%"></i></div>
       <div class="legend"><span><i class="sure"></i>${ov.sure} sicher</span><span><i class="prac"></i>${ov.prac} am Üben</span><span><i class="neu"></i>${ov.neu} neu</span></div>
-      <p class="note">«Sicher» heisst: Bei der letzten Abfrage gewusst bzw. voll richtig. «Am Üben»: zuletzt falsch oder «Nochmal üben».</p></section>
+      <p class="note">«Sicher» heisst: Bei der letzten Abfrage gewusst bzw. voll richtig. «Am Üben»: zuletzt falsch, «Nochmal üben» oder «Angeschaut».</p></section>
     <section class="card-box"><h2>Letzte 7 Tage</h2>
       <p class="muted small">${wk.t} ${wk.t === 1 ? 'Antwort' : 'Antworten'}${wk.t ? ` · Erfolgsquote ${pct(wk.r, wk.t)} %` : ''}</p>
       <div class="week">${days.map(d => `<div class="col"><div class="bar" style="height:${Math.max(4, d.t / maxT * 100)}%" title="${d.r} von ${d.t} richtig"><i style="height:${d.t ? d.r / d.t * 100 : 0}%"></i></div>
@@ -4175,13 +3866,13 @@ function normCard(c){
   if (!c || !c.id || !TYPES.includes(c.type)) return null;
   const med = normMedia;
   const out = {id:String(c.id), subjectId:String(c.subjectId), type:c.type, lang:c.lang === 'en' ? 'en' : 'de', question:String(c.question || ''), qMedia:med(c.qMedia),
-    created:+c.created || Date.now(), stats:{known:+(c.stats && c.stats.known) || 0, again:+(c.stats && c.stats.again) || 0}};
-  if (c.last === 'known' || c.last === 'again') { out.last = c.last; out.lastAt = +c.lastAt || 0 }
+    created:+c.created || Date.now(), stats:{known:+(c.stats && c.stats.known) || 0, again:+(c.stats && c.stats.again) || 0, ...(c.stats && +c.stats.seen ? {seen:+c.stats.seen} : {})}};
+  if (c.last === 'known' || c.last === 'again' || c.last === 'seen') { out.last = c.last; out.lastAt = +c.lastAt || 0 }
   if (c.lectureId) out.lectureId = String(c.lectureId);
   if (+c.firstKnown) out.firstKnown = +c.firstKnown;
-  if (+c.revOk > 0) { out.revOk = Math.min(9, Math.round(+c.revOk)); out.revAt = isYmd(c.revAt) ? String(c.revAt) : '' }
+  if (+c.knownAt) out.knownAt = +c.knownAt;
+  if (Array.isArray(c.days)) { const ds = strArr(c.days).filter(isYmd).slice(-30); if (ds.length) out.days = ds }
   if (+c.hard) { out.hard = +c.hard; out.hardOk = Math.max(0, Math.min(2, +c.hardOk || 0)) }
-  if (+c.simAt) out.simAt = +c.simAt;
   if (c.type === 'basic') { out.answer = String(c.answer || ''); out.aMedia = med(c.aMedia); return out }
   if (!Array.isArray(c.options)) return null;
   out.options = c.options.map(o => ({text:String(o && o.text || ''), correct:!!(o && o.correct === true), explanation:String(o && o.explanation || ''), media:med(o && o.media)}));
@@ -4254,7 +3945,6 @@ async function importBackup(file){
       const merged = old ? [...(old.exams || []), ...ex.filter(x => !(old.exams || []).some(y => y.at === x.at))].sort((a, b) => a.at - b.at).slice(-10) : ex;
       const rAt = Math.max(+(old && old.examsResetAt) || 0, +s.examsResetAt || 0);
       return {id:String(s.id), name:String(s.name || 'Fach'), color:safeColor(s.color), created:+s.created || Date.now(), examsResetAt:rAt, exams:merged.filter(x => x.at > rAt),
-        sims:mergeExams(normSims(old && old.sims), normSims(s.sims)).filter(x => x.at > rAt),
         lectures:normLectures(s.lectures), lecturesDeleted:Array.isArray(old && old.lecturesDeleted) ? old.lecturesDeleted : [],
         videos:normVideos(s.videos), videosDeleted:Array.isArray(old && old.videosDeleted) ? old.videosDeleted : [],
         ...(old && old.plan ? {plan:old.plan} : normPlan(s.plan) ? {plan:normPlan(s.plan)} : {})};
@@ -4296,10 +3986,15 @@ const actions = {
   'open-subject': el => go({name:'subject', id:el.dataset.id, top:!!el.dataset.top}),
   'lec-open': el => go({name:'lecture', id:state.view.id, lec:el.dataset.l}),
   'lec-back': () => go({name:'subject', id:state.view.id, top:true}),
-  'learn-hard': el => { const sid = el.dataset.sid, l = el.dataset.l; if (!hardOf(sid, l || 'all').length) return; startLearn(sid, l && l !== 'all' ? new Set([l]) : null, null, false, true) },
+  'learn-hard': el => { const sid = el.dataset.sid, l = el.dataset.l || 'all', hs = hardOf(sid, l); if (!hs.length) return;
+    const nb = hs.filter(c => c.type === 'basic').length, nc = hs.length - nb;
+    if (!nb || !nc) return startLearn(sid, l !== 'all' ? new Set([l]) : null, null, false, true);
+    const row = (k, t, n) => `<button type="button" class="check-row" data-action="hard-type" data-sid="${esc(sid)}" data-l="${esc(l)}" data-k="${k}"><span class="rr-t"><b>${t}</b></span><span class="n">${n} ${n === 1 ? 'Karte' : 'Karten'}</span></button>`;
+    openSheet(`<h2>Schwierige Karten üben</h2><p>Was möchtest du aus dem Stapel «Schwierig» üben?</p><div class="setup-group">${row('all', 'Alle', hs.length)}${row('basic', 'Nur Karteikarten', nb)}${row('choice', 'Nur K-prim & Single Choice', nc)}</div>
+      <div class="sheet-actions"><button class="btn" data-action="sheet-no">Abbrechen</button></div>`) },
   'learn-restart': async () => { const s = state.session; if (!s) return;
     if (!(await ask({title:'Von vorne beginnen?', text:'Diese Runde startet neu mit allen Karten der Auswahl. Deine Statistik und der Stapel «Schwierig» bleiben, wie sie sind.', ok:'Von vorne'}))) return;
-    startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key, s.label) },
+    startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key) },
   'hard-toggle': () => { const s = state.session, c = s && cardById(s.cur.id); if (!c) return;
     if (c.hard) { delete c.hard; delete c.hardOk; toast('Aus «Schwierig» entfernt') } else { markHard(c); toast('Zu «Schwierig» hinzugefügt') }
     put('cards', c).catch(() => {}); render() },
@@ -4335,7 +4030,7 @@ const actions = {
   'rm-media': el => { (el.dataset.scope === 'l' ? lessonMedia : draftMedia)(el.dataset.key).splice(+el.dataset.i, 1); render() },
   'save-card': (el, e) => { e.preventDefault(); saveDraft(!!el.dataset.again) },
   'del-card': el => deleteCard(el.dataset.id),
-  'learn': () => { if (state.view.name === 'done') { const s = state.session; return startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key, s.label) }
+  'learn': () => { if (state.view.name === 'done') { const s = state.session; return startLearn(s.sid, s.sel, s.types, false, s.hard, s.only, s.key) }
     if (state.view.name === 'lecture' || (lecSel && lecSel.fromLec)) lecSel = null;
     learnSheet(state.view.id); if (state.view.name === 'lecture' && lecSel) lecSel.fromLec = true },
   'lsel-toggle': el => { toggleLecSel(lecSel.sel, el.dataset.l, lecSel.sid); learnSheet(lecSel.sid) },
@@ -4458,27 +4153,18 @@ const actions = {
     closeSheet(); startExam(setup.sid, setup.count ? ids.slice(0, setup.count) : ids);
   },
   'exam-go': el => { state.exam.idx = +el.dataset.i; render(); window.scrollTo(0, 0) },
-  'exam-move': el => { const e = state.exam; e.idx = Math.max(0, Math.min(e.ids.length - 1, e.idx + +el.dataset.d)); if (e.sim) simSave(); render(); window.scrollTo(0, 0) },
+  'exam-move': el => { const e = state.exam; e.idx = Math.max(0, Math.min(e.ids.length - 1, e.idx + +el.dataset.d)); render(); window.scrollTo(0, 0) },
   'exam-reveal': () => { activeAnswer().flipped = true; render() },
   'exam-self': el => { activeAnswer().self = el.dataset.v === '1'; render() },
   'exam-submit': () => submitExam(),
-  'sim-open': el => simSheet(el.dataset.id),
-  'sim-new': el => simSheet(el.dataset.id),
-  'sim-start': el => simStart(el.dataset.id),
-  'sim-goto': el => { const e = state.exam; e.idx = +el.dataset.i; if (!simWide()) e.panel = false; simSave(); render(); window.scrollTo(0, 0) },
-  'sim-panel': () => { const e = state.exam; e.panel = !e.panel; render() },
-  'sim-filter': el => { state.exam.filter = el.dataset.f; simMeta() },
-  'sim-flag': () => { const e = state.exam, id = e.ids[e.idx]; if (e.flags.has(id)) e.flags.delete(id); else e.flags.add(id); simSave(); render() },
-  'sim-relearn': () => { const e = state.exam, ids = e.ids.filter(id => e.results[id].score < 1); if (ids.length) startLearn(e.sid, null, null, false, false, ids, 'sim|' + (e.end || Date.now()), 'Fehler aus der Simulation') },
-  'exam-cancel': async () => {
-    if (state.exam && state.exam.sim) { if (await ask({title:'Simulation abbrechen?', text:'Deine Antworten gehen verloren und die Simulation zählt nicht.', ok:'Abbrechen', danger:true})) { clearInterval(simTimer); simTimer = null; ls.rm('sim-run'); go({name:'subject', id:state.exam.sid}) } return } if (await ask({title:'Prüfung abbrechen?', text:'Deine Antworten in dieser Prüfung gehen verloren.', ok:'Abbrechen', danger:true})) go({name:'subject', id:state.exam.sid}) },
+  'exam-cancel': async () => { if (await ask({title:'Prüfung abbrechen?', text:'Deine Antworten in dieser Prüfung gehen verloren.', ok:'Abbrechen', danger:true})) go({name:'subject', id:state.exam.sid}) },
   'exam-retry': () => { const e = state.exam; startExam(e.sid, shuffle(e.ids.filter(id => e.results[id].score < 1)), true) },
   'exam-filter': el => { state.exam.onlyWrong = el.dataset.w === '1'; render() },
   'exam-jump': el => {
     const e = state.exam; if (e.onlyWrong && e.results[el.dataset.id].score === 1) { e.onlyWrong = false; render() }
     const t = document.getElementById('q-' + el.dataset.id); if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
   },
-  'rate': el => rate(el.dataset.k === '1'),
+  'rate': el => rate(+el.dataset.k),
   'view-img': el => { layer.innerHTML = `<div class="lightbox" data-action="close-layer"><img alt=""><button class="icon-btn" aria-label="Schliessen">${I.close}</button></div>`; const im = layer.querySelector('img'); im.src = el.src; im.alt = el.alt },
   'view-file': el => viewFile(el.dataset.id),
   'share-file': el => shareFile(el.dataset.id),
@@ -4538,12 +4224,16 @@ const actions = {
   'plan-edit': el => { planSel = null; planSheet(el.dataset.id || state.view.id) },
   'pl-lec': el => { readPlanInputs(); toggleLecSel(planSel.lecs, el.dataset.l, planSel.sid); planSheet(planSel.sid) },
   'pl-day': el => { readPlanInputs(); const d = +el.dataset.d; if (planSel.days.has(d)) { if (planSel.days.size > 1) planSel.days.delete(d) } else planSel.days.add(d); planSheet(planSel.sid) },
-  'pl-relief': () => { readPlanInputs(); planSel.relief = !planSel.relief; planSheet(planSel.sid) },
   'pl-rev': el => { readPlanInputs(); planSel.review = +el.dataset.n; planSheet(planSel.sid) },
   'plan-del': () => deletePlan(planSel.sid),
   'plan-learn': el => planLearn(el.dataset.id),
   'plan-more': el => planLearn(el.dataset.id, true),
-  'plan-stack': el => startStack(el.dataset.id, el.dataset.s),
+  'plan-type': el => { setPlanType(el.dataset.id, el.dataset.k); render() },
+  'plan-vt': el => vtSheet(el.dataset.id),
+  'vt-type': el => { vtType[el.dataset.id] = el.dataset.k; vtSheet(el.dataset.id) },
+  'vt-go': el => { const sid = el.dataset.id, k = el.dataset.k, days = vtDays(sid), ids = k === '*' ? [...new Set(days.flatMap(d => d[1]))] : ((days.find(d => d[0] === k) || [])[1] || []);
+    if (!ids.length) return; closeSheet(false); startLearn(sid, null, null, true, false, ids, 'vt|' + dayKey() + '|' + k + '|' + (vtType[sid] || 'all')) },
+  'hard-type': el => { const sid = el.dataset.sid, l = el.dataset.l, k = el.dataset.k; closeSheet(false); startLearn(sid, l && l !== 'all' ? new Set([l]) : null, PTYPES[k] ? new Set(TYPES.filter(t => PTYPES[k].includes(t))) : null, false, true) },
   'plan-list': el => { const id = el.dataset.id; planOpen[id] = !planOpen[id]; render() },
   'noop': () => {}
 };
@@ -4666,12 +4356,11 @@ async function load(){
     }
   }
   render();
-  { const run = simLoad(); if (run) simResume(run) }
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist() } catch {}
   if (syncReady()) sync(); else setSync(syncConfigured() ? 'signedout' : 'off');
   window.addEventListener('online', () => scheduleSync(500));
   window.addEventListener('offline', () => setSync('offline'));
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { scheduleSync(300); if (state.exam && state.exam.sim && !state.exam.results && state.view.name === 'exam') simTick() } else if (syncReady()) sync() });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') scheduleSync(300); else if (syncReady()) sync() });
   setInterval(() => { if (document.visibilityState === 'visible') scheduleSync(0) }, 120000);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
