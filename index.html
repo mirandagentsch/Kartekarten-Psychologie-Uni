@@ -706,6 +706,97 @@ table.subj tr:last-child td{border-bottom:0}
   .kp-main .pill{flex:1}
   .rate .btn{font-size:16px}
 }
+
+/* v31 Prüfungssimulation */
+main.wide{max-width:1240px}
+.sim-timer{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1.5px solid var(--line);white-space:nowrap;flex:none}
+.sim-timer svg{width:16px;height:16px}
+.sim-timer.low{background:var(--bad);color:#fff;border-color:var(--bad)}
+.sim-wrap.panel-on{display:block}
+@media (min-width:980px){.sim-wrap.panel-on{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}}
+.sim-nav{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.sim-arrow{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);flex:none}
+.sim-arrow svg{width:22px;height:22px}
+.sim-arrow:disabled{opacity:.4;cursor:default}
+.sim-arrow:active:not(:disabled){transform:scale(.96)}
+.sim-pos{flex:1;text-align:center;font-family:var(--round);font-weight:700;font-size:17px}
+.sim-pos small{display:block;font-family:var(--font);font-weight:500;font-size:13px;color:var(--muted)}
+.sim-tools{display:flex;gap:8px;margin:0 0 14px}
+.sim-tools .btn{min-height:40px;font-size:15px;padding:0 14px;flex:1}
+.sim-tools .btn svg{width:18px;height:18px}
+.sim-tools .btn.on{border-color:var(--accent);color:var(--accent)}
+.sim-tools .btn.flag-on{color:color-mix(in srgb,#B86E00 85%,var(--ink));border-color:#F0A23A;background:var(--warn-soft)}
+.sim-panel{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px 12px 12px;display:grid;gap:10px;position:sticky;top:76px;max-height:calc(100dvh - 96px);grid-template-rows:auto auto minmax(0,1fr) auto}
+.sim-backdrop{position:fixed;inset:0;z-index:40;background:rgba(10,10,15,.42)}
+@media (max-width:979px){.sim-panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:41;border-radius:24px 24px 0 0;max-height:78dvh;box-shadow:var(--shadow-lg);padding-bottom:calc(var(--sb) + 12px)}}
+.sim-panel-h{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+.sim-panel-h h2{font-size:18px}
+.sim-chips{display:flex;gap:6px;padding:0 4px;flex-wrap:wrap}
+.sim-chip{font-size:13px;font-weight:650;padding:5px 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted)}
+.sim-chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sim-qlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;overflow:auto;-webkit-overflow-scrolling:touch;align-content:start}
+.sim-qrow{display:grid;grid-template-columns:32px 54px minmax(0,1fr) 16px;align-items:center;gap:8px;padding:8px;border-radius:12px;font-size:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink)}
+.sim-qrow .n{font-weight:700;font-variant-numeric:tabular-nums;text-align:center;border-radius:8px;padding:3px 0;color:var(--muted);border:1.5px solid var(--line)}
+.sim-qrow.ans .n{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.sim-qrow.cur{background:var(--accent-soft)}
+.sim-qrow.cur .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sim-qrow .ty{font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:99px;text-align:center}
+.sim-qrow .ty.sc{background:color-mix(in srgb,#2A9D9F 15%,var(--surface));color:color-mix(in srgb,#2A9D9F 75%,var(--ink))}
+.sim-qrow .ty.kp{background:color-mix(in srgb,#F0A23A 20%,var(--surface));color:color-mix(in srgb,#B86E00 85%,var(--ink))}
+.sim-qrow .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-qrow:not(.ans) .tx{color:var(--muted)}
+.sim-qrow .fl{color:#E08A00;font-size:13px}
+.sim-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:10px 8px 0;border-top:1px solid var(--line)}
+.sim-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line)}
+.sim-legend i.a{background:var(--accent-soft);border-color:transparent}
+.sim-info{display:grid;gap:8px}
+.sim-irow{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-weight:600;font-size:15px}
+.sim-irow svg{width:20px;height:20px;color:var(--accent);flex:none}
+.sim-irow small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.sim-src,.sim-warn{border-radius:14px;background:var(--accent-soft);padding:12px 14px;font-size:14.5px;display:grid;gap:4px}
+.sim-warn{background:var(--warn-soft)}
+.sim-src b,.sim-warn b{font-weight:700}
+.sim-hist{display:grid;gap:8px;background:var(--surface2);border-radius:16px;padding:14px}
+.sim-hist-top{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;align-items:baseline;font-size:14px}
+.sim-hist-top b{font-weight:650}
+.sim-chart{position:relative;height:96px;display:flex;align-items:flex-end;gap:10px;padding:0 4px 0 40px;border-bottom:1px solid var(--line)}
+.sim-col{flex:1;position:relative;display:grid;justify-items:center}
+.sim-col i{display:block;width:100%;max-width:38px;border-radius:7px 7px 3px 3px;background:var(--good)}
+.sim-col.f i{background:var(--bad)}
+.sim-col span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11.5px;font-weight:700;color:#fff}
+.sim-line{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.55;z-index:1}
+.sim-line em{position:absolute;left:0;top:-17px;font-size:11px;font-style:normal;font-weight:700}
+.sim-dates{display:flex;gap:10px;padding:0 4px 0 40px;font-size:11px;color:var(--muted)}
+.sim-dates span{flex:1;text-align:center}
+.sim-pass{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px;padding:6px 14px;border-radius:99px;margin-top:8px;color:var(--good)!important;background:var(--good-soft)}
+.sim-pass.no{color:var(--bad)!important;background:var(--bad-soft)}
+.sim-meter{position:relative;height:14px;border-radius:99px;background:var(--line);margin:14px 0 4px}
+.sim-meter i{display:block;height:100%;border-radius:99px}
+.sim-meter b{position:absolute;left:60%;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.sim-meter-l{display:grid;grid-template-columns:1fr auto 1fr;font-size:12.5px;color:var(--muted)}
+.sim-meter-l span:nth-child(2){position:relative;left:10%}
+.sim-meter-l span:last-child{text-align:right}
+.sim-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.sim-mini div{background:var(--surface2);border-radius:14px;padding:10px 8px;text-align:center;display:grid}
+.sim-mini b{font-family:var(--round);font-size:24px;line-height:1.1}
+.sim-mini span{font-size:12.5px;color:var(--muted)}
+.sim-mini .g b{color:var(--good)}.sim-mini .m b{color:color-mix(in srgb,#B86E00 85%,var(--ink))}.sim-mini .r b{color:var(--bad)}
+.sim-auto{background:var(--warn-soft);border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:600;margin-bottom:8px;text-align:center}
+.sim-again{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;display:grid;gap:12px;margin-bottom:26px}
+.sim-again-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:15px}
+.sim-again-row .bar2{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.sim-again-row .bar2 i{display:block;height:100%;background:var(--bad);border-radius:99px}
+.sim-again-row b{font-weight:650}
+.sim-again-row span{color:var(--muted);font-size:14px;white-space:nowrap}
+.opt.should{border-color:var(--good);background:var(--good-soft)}
+.opt.should .box{border-color:var(--good);background:var(--good)}
+.opt.should .verdict{color:var(--good)}
+.opt.right .box::after,.opt.should .box::after,.opt.wrong .box::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.kp-row .pill.mine-bad{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:none}
+.kp-row .pill.should{background:var(--good);border-color:var(--good);color:#fff;box-shadow:none}
+.kp-row .pill.mine-ok{background:var(--surface);color:var(--good);border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}
+.sim-kpcap{font-size:13.5px;font-weight:650}
+.sim-kpcap .r{color:var(--bad)}.sim-kpcap .g{color:var(--good)}
 </style>
 </head>
 <body>
@@ -1134,6 +1225,7 @@ function go(view){
 /* ---------- Ansichten ---------- */
 function render(){
   const v = state.view.name;
+  mainEl.classList.remove('wide');
   ({home:viewHome, subject:viewSubject, edit:viewEdit, learn:viewLearn, done:viewDone, exam:viewExam, 'exam-result':viewExamResult,
     lesson:viewLesson, 'lesson-edit':viewLessonEdit, stats:viewStats, day:viewDay, todos:viewTodos, help:viewHelp, settings:viewSettings, search:viewSearch, lecture:viewSubject})[v]();
   hydrate(mainEl);
@@ -1286,6 +1378,7 @@ function viewSubject(){
       <div class="hero-actions">
         <button class="btn primary" data-action="learn" ${cs.length ? '' : 'disabled'}>Lernen starten</button>
         <button class="btn" data-action="exam-setup" ${cs.length ? '' : 'disabled'}>Prüfung starten</button>
+        <button class="btn" data-action="sim-open" data-id="${esc(s.id)}" ${cs.some(c => c.type === 'single' || c.type === 'kprim') ? '' : 'disabled'}>Prüfungssimulation</button>
         <button class="btn" data-action="new-card">${I.plus}Neue Karte</button>
         ${hardBtn(s.id, 'all')}
       </div>${progressBlock(s)}</section>
@@ -1816,7 +1909,7 @@ function viewLearn(){
   const showRate = c.type === 'basic' ? cur.ever : cur.checked;
   const sug = cur.checked ? (cur.result.ok ? 'known' : 'again') : '';
   mainEl.innerHTML = `<div style="--c:${color}">
-    ${s.hard ? '<div class="learn-hardlbl">Schwierig · gewusst-Serie: ' + (c.hardOk || 0) + ' von 2</div>' : s.key && s.key.startsWith('plan|') ? `<div class="learn-hardlbl" style="color:var(--accent)">${s.fin ? 'Schlussrunde · K-prim &amp; Single Choice von heute' : isCarry(c, pYmd(dayKey()).getTime()) ? 'Vom Vortag: Still learning' : 'Heute laut Prüfungsplan'}</div>` : s.key && s.key.startsWith('vt|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Stapel der Vortage</div>' : ''}
+    ${s.hard ? '<div class="learn-hardlbl">Schwierig · gewusst-Serie: ' + (c.hardOk || 0) + ' von 2</div>' : s.key && s.key.startsWith('plan|') ? `<div class="learn-hardlbl" style="color:var(--accent)">${s.fin ? 'Schlussrunde · K-prim &amp; Single Choice von heute' : isCarry(c, pYmd(dayKey()).getTime()) ? 'Vom Vortag: Still learning' : 'Heute laut Prüfungsplan'}</div>` : s.key && s.key.startsWith('vt|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Stapel der Vortage</div>' : s.key && s.key.startsWith('sim|') ? '<div class="learn-hardlbl" style="color:var(--accent)">Fehler aus der Simulation</div>' : ''}
     <div class="learn-top"><div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
       <span class="count">${s.done} / ${s.total}</span></div>
     ${body}
@@ -1963,6 +2056,7 @@ function activeQ(){
 function examDots(){
   if (state.view.name !== 'exam') return;
   const e = state.exam;
+  if (e.sim) return simMeta();
   mainEl.querySelectorAll('.dots button').forEach((b, i) => b.classList.toggle('ans', isAnswered(cardById(e.ids[i]), e.answers[e.ids[i]])));
   const done = e.ids.filter(id => isAnswered(cardById(id), e.answers[id])).length, bar = mainEl.querySelector('.progress i');
   if (bar) bar.style.width = pct(done, e.ids.length) + '%';
@@ -1983,6 +2077,7 @@ function basicExamBody(c, a, T, review){
   return `<div class="answer-box"><span class="lbl">${T.answer}</span><div class="atext">${fmt(c.answer)}</div>${mediaBlock(c.aMedia)}</div>${self}`;
 }
 function viewExam(){
+  if (state.exam && state.exam.sim) return viewSim();
   const e = state.exam, id = e.ids[e.idx], c = cardById(id), a = e.answers[id], sb = subj(e.sid);
   const lang = c.lang === 'en' ? 'en' : 'de', T = L[lang], last = e.idx === e.ids.length - 1;
   barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="exam-cancel">${I.back}Abbrechen</button><div class="bar-title center">Prüfung</div><div style="width:92px"></div></div>`;
@@ -1998,6 +2093,7 @@ function viewExam(){
   examDots();
 }
 async function submitExam(){
+  if (state.exam && state.exam.sim) return submitSim(false);
   const e = state.exam, open = e.ids.filter(id => !isAnswered(cardById(id), e.answers[id])).length;
   if (open && !(await ask({title:'Prüfung abgeben?', text:`${open} ${open === 1 ? 'Frage ist' : 'Fragen sind'} noch unbeantwortet und ${open === 1 ? 'zählt' : 'zählen'} 0 Punkte.`, ok:'Abgeben'}))) return;
   e.results = {};
@@ -2014,6 +2110,7 @@ async function submitExam(){
   go({name:'exam-result'});
 }
 function viewExamResult(){
+  if (state.exam && state.exam.sim) return viewSimResult();
   const e = state.exam, sb = subj(e.sid), ids = e.ids;
   const total = ids.reduce((n, id) => n + e.results[id].score, 0), max = ids.length, full = ids.filter(id => e.results[id].score === 1).length;
   const wrong = ids.filter(id => e.results[id].score < 1);
@@ -2031,12 +2128,261 @@ function viewExamResult(){
     <div class="review">${shown.map(id => reviewCard(id, ids.indexOf(id))).join('')}</div></div>`;
 }
 function reviewCard(id, i){
+  if (state.exam && state.exam.sim) return simReviewCard(id, i);
   const e = state.exam, c = cardById(id), a = e.answers[id], r = e.results[id], lang = c.lang === 'en' ? 'en' : 'de', T = L[lang];
   const cls = r.score === 1 ? 'good' : r.score === 0.5 ? 'mid' : 'bad';
   const unans = !isAnswered(c, a) && c.type !== 'basic' ? `<p class="small muted">${T.unanswered}</p>` : '';
   return `<article class="qcard" id="q-${esc(id)}" lang="${lang}"><div class="qnum"><b>Frage ${i + 1}</b><span class="ptag ${cls}">${num(r.score, 'de')} ${r.score === 1 ? 'Punkt' : 'Punkte'}</span></div>
     ${questionHead(c, T)}${unans}
     ${c.type === 'basic' ? basicExamBody(c, a, T, true) : choiceInner(c, a, true, r, T)}</article>`;
+}
+
+/* ---------- Prüfungssimulation (v31) ----------
+   Wie die echte Prüfung (Reglement HS26 History of Psychology): 30 Fragen = 20 Single Choice (Typ A, 1 Punkt)
+   + 10 K-prim (4 richtig beurteilt = 1 Punkt, 3 = 0,5, weniger = 0), höchstens 30 Punkte, 90 Minuten, bestanden ab 60 %.
+   Läuft im Prüfungsmodus (state.exam mit sim:true). Laufende Simulation steht in localStorage «sim-run»,
+   damit sie nach dem Schliessen der App weiterläuft; der Timer rechnet ab der Startzeit. */
+const SIM = {sc:20, kp:10, minPerQ:3, pass:0.6};
+const SI = {
+  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>'
+};
+const normSims = x => Array.isArray(x) ? x.filter(y => y && +y.max > 0).map(y => ({at:+y.at || 0, pts:+y.pts || 0, max:+y.max})) : [];
+const simPassed = (pts, max) => max > 0 && pts / max >= SIM.pass - 1e-9;
+const simPct = (pts, max) => { const p = pct(pts, max); return simPassed(pts, max) ? p : Math.min(p, Math.round(SIM.pass * 100) - 1) };
+const simWide = () => window.matchMedia('(min-width:980px)').matches;
+function simClock(ms){
+  const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`;
+}
+const simDurText = ms => { const m = Math.round(ms / 60000), h = Math.floor(m / 60), r = m % 60; return h ? `${h} ${h === 1 ? 'Stunde' : 'Stunden'}${r ? ` ${r} Minuten` : ''}` : `${m} Minuten` };
+/* Lernphase des Prüfungsplans: nur Fragen aus bereits gelernten Stapeln (firstKnown); an Wiederholungstagen, nach dem Test oder ohne Plan alle. */
+function simPool(sid){
+  const s = subj(sid), x = s ? planCalc(s) : null;
+  const learning = !!(x && x.left >= 0 && x.total && x.done < x.total && !(x.rev.length && +x.today >= +x.rev[0]));
+  let cs = cardsOf(sid).filter(c => c.type === 'single' || c.type === 'kprim');
+  if (learning) cs = cs.filter(c => c.firstKnown);
+  const sc = cs.filter(c => c.type === 'single'), kp = cs.filter(c => c.type === 'kprim');
+  return {learning, sc, kp, fresh:cs.filter(c => !c.simAt).length, total:cs.length};
+}
+/* Zuerst Fragen, die noch in keiner Simulation waren, dann die am längsten nicht gestellten; Gleichstand zufällig. */
+const simPick = (list, n) => shuffle(list).sort((a, b) => (a.simAt || 0) - (b.simAt || 0)).slice(0, n);
+function simLecRange(sid, cs){
+  const lecs = lecturesOf(sid); if (!lecs.length) return '';
+  const idx = [...new Set(cs.map(c => lecs.findIndex(L => L.id === c.lectureId)).filter(i => i >= 0))].sort((a, b) => a - b);
+  if (!idx.length) return '';
+  const nm = i => esc(lecs[i].name);
+  return idx.length === 1 ? nm(idx[0]) : idx.length === lecs.length ? 'alle Vorlesungen' : idx.map(nm).join(', ');
+}
+function simSheet(sid){
+  const s = subj(sid); if (!s) return;
+  const run = simLoad();
+  if (run && run.sid === sid) { simResume(run); return }
+  const p = simPool(sid), nSc = Math.min(SIM.sc, p.sc.length), nKp = Math.min(SIM.kp, p.kp.length), n = nSc + nKp, full = n === SIM.sc + SIM.kp;
+  const dur = n * SIM.minPerQ * 60000;
+  const hist = normSims(s.sims).filter(x => x.at > (+s.examsResetAt || 0)).slice(-6);
+  const last3 = hist.slice(-3), avg = last3.length ? Math.round(last3.reduce((a, x) => a + x.pts / x.max, 0) / last3.length * 100) : 0;
+  const passN = hist.filter(x => simPassed(x.pts, x.max)).length;
+  const lr = simLecRange(sid, [...p.sc, ...p.kp]);
+  openSheet(`<h2>Prüfungssimulation</h2>
+    <p>Wie an der Prüfung: alle Fragen beantworten, vor und zurück springen, erst nach der Abgabe siehst du die Lösungen.</p>
+    <div class="sim-info">
+      <div class="sim-irow">${SI.list}<div>${n} ${n === 1 ? 'Frage' : 'Fragen'}<small>${nSc} Single Choice · ${nKp} K-prim, gemischt</small></div></div>
+      <div class="sim-irow">${SI.clock}<div>${simDurText(dur)}<small>Bei 0:00 wird automatisch abgegeben</small></div></div>
+      <div class="sim-irow">${SI.target}<div>Bestanden ab 60 %<small>Single Choice 1 Punkt · K-prim 1 / 0,5 / 0 Punkte</small></div></div>
+    </div>
+    ${!full && n ? `<div class="sim-warn"><b>Nur ${n} von 30 Fragen verfügbar</b><span>Es fehlen ${SIM.sc - nSc ? `${SIM.sc - nSc} Single Choice` : ''}${SIM.sc - nSc && SIM.kp - nKp ? ' und ' : ''}${SIM.kp - nKp ? `${SIM.kp - nKp} K-prim` : ''}${p.learning ? ', die du schon gelernt hast' : ''}. Die Simulation läuft trotzdem, mit ${SIM.minPerQ} Minuten pro Frage wie an der Prüfung. Das Ergebnis ist weniger aussagekräftig als mit 30 Fragen.</span></div>` : ''}
+    <div class="sim-src"><b>Fragen aus: ${p.learning ? 'bereits gelernten Stapeln' : 'allen Fragen des Fachs'}${lr ? ` (${lr})` : ''}</b>
+      <span>${p.learning ? 'Dein Prüfungsplan ist noch in den Lerntagen, deshalb nur Fragen, die du schon gelernt hast. ' : ''}Verfügbar: ${p.sc.length} Single Choice · ${p.kp.length} K-prim.</span>
+      ${n ? `<span>Zuerst kommen Fragen, die du noch in keiner Simulation hattest${p.fresh ? ` (${p.fresh} übrig)` : ''}, danach die, die am längsten nicht mehr dran waren.</span>` : ''}</div>
+    ${hist.length ? `<div class="sim-hist"><div class="sim-hist-top"><b>Deine Simulationen</b><span class="muted">Ø letzte ${last3.length}: ${avg} % · ${passN} von ${hist.length} bestanden</span></div>
+      <div class="sim-chart"><div class="sim-line" style="bottom:${SIM.pass * 80}px"><em>60 %</em></div>${hist.map(x => { const v = pct(x.pts, x.max);
+        return `<div class="sim-col ${simPassed(x.pts, x.max) ? '' : 'f'}"><i style="height:${Math.max(18, v * 0.8)}px"></i><span>${simPct(x.pts, x.max)} %</span></div>` }).join('')}</div>
+      <div class="sim-dates">${hist.map(x => `<span>${fmtDate(x.at)}</span>`).join('')}</div></div>` : ''}
+    ${n ? '' : `<p>${p.learning ? 'Du hast noch keine Single-Choice- oder K-prim-Fragen gelernt. Lerne zuerst einen Stapel aus deinem Prüfungsplan.' : 'In diesem Fach gibt es noch keine Single-Choice- oder K-prim-Fragen.'}</p>`}
+    <div class="sheet-actions"><button class="btn" data-action="sheet-no">Abbrechen</button>
+      <button class="btn primary" data-action="sim-start" data-id="${esc(sid)}" ${n ? '' : 'disabled'}>Simulation starten</button></div>`);
+}
+function simStart(sid){
+  const p = simPool(sid), sc = simPick(p.sc, SIM.sc), kp = simPick(p.kp, SIM.kp), ids = shuffle([...sc, ...kp].map(c => c.id));
+  if (!ids.length) return;
+  closeSheet();
+  const answers = {};
+  ids.forEach(id => answers[id] = {id, sel:[], judge:[null, null, null, null], flipped:false, self:null, checked:false});
+  state.exam = {sid, ids, idx:0, answers, results:null, onlyWrong:false, retry:false, sim:true, start:Date.now(), dur:ids.length * SIM.minPerQ * 60000,
+    flags:new Set(), panel:simWide(), filter:'all', learning:p.learning, warned:false};
+  simSave(); go({name:'exam'});
+}
+function simSave(){
+  const e = state.exam; if (!e || !e.sim || e.results) return;
+  ls.set('sim-run', JSON.stringify({sid:e.sid, ids:e.ids, idx:e.idx, start:e.start, dur:e.dur, flags:[...e.flags], learning:e.learning, warned:e.warned,
+    answers:e.ids.map(id => ({id, sel:e.answers[id].sel, judge:e.answers[id].judge}))}));
+}
+function simLoad(){
+  try { const r = JSON.parse(ls.get('sim-run') || 'null'); return r && Array.isArray(r.ids) && r.ids.length && +r.start ? r : null } catch { return null }
+}
+/* Fortsetzen nach dem Schliessen der App; ist die Zeit inzwischen abgelaufen, wird automatisch abgegeben. */
+function simResume(r){
+  if (!subj(r.sid)) { ls.rm('sim-run'); return false }
+  const ids = r.ids.filter(id => cardById(id)); if (!ids.length) { ls.rm('sim-run'); return false }
+  const answers = {};
+  ids.forEach(id => { const a = (r.answers || []).find(x => x.id === id) || {};
+    answers[id] = {id, sel:Array.isArray(a.sel) ? a.sel : [], judge:Array.isArray(a.judge) && a.judge.length === 4 ? a.judge : [null, null, null, null], flipped:false, self:null, checked:false} });
+  state.exam = {sid:r.sid, ids, idx:Math.min(ids.length - 1, +r.idx || 0), answers, results:null, onlyWrong:false, retry:false, sim:true, start:+r.start, dur:+r.dur || ids.length * SIM.minPerQ * 60000,
+    flags:new Set((r.flags || []).filter(id => ids.includes(id))), panel:simWide(), filter:'all', learning:!!r.learning, warned:!!r.warned};
+  closeSheet();
+  if (state.exam.start + state.exam.dur <= Date.now()) { submitSim(true); return true }
+  go({name:'exam'}); toast('Simulation fortgesetzt. Die Zeit ist weitergelaufen.');
+  return true;
+}
+let simTimer = null;
+function simTick(){
+  const e = state.exam;
+  if (!e || !e.sim || e.results || state.view.name !== 'exam') { clearInterval(simTimer); simTimer = null; return }
+  const left = e.start + e.dur - Date.now(), el = document.getElementById('sim-timer');
+  if (el) { el.lastChild.textContent = simClock(left); el.classList.toggle('low', left <= 5 * 60000) }
+  if (left <= 5 * 60000 && left > 0 && !e.warned && e.dur > 10 * 60000) { e.warned = true; simSave(); toast('Noch 5 Minuten') }
+  if (left <= 0) { clearInterval(simTimer); simTimer = null; submitSim(true) }
+}
+function simTimerOn(){ if (!simTimer) simTimer = setInterval(simTick, 1000); simTick() }
+const simAns = (e, id) => isAnswered(cardById(id), e.answers[id]);
+function simListRows(){
+  const e = state.exam;
+  return e.ids.map((id, i) => {
+    const c = cardById(id), ans = simAns(e, id), fl = e.flags.has(id);
+    if (e.filter === 'open' && ans) return '';
+    if (e.filter === 'flag' && !fl) return '';
+    return `<li><button type="button" class="sim-qrow ${ans ? 'ans' : ''} ${i === e.idx ? 'cur' : ''}" data-action="sim-goto" data-i="${i}">
+      <span class="n">${i + 1}</span><span class="ty ${c.type === 'kprim' ? 'kp' : 'sc'}">${c.type === 'kprim' ? 'K-prim' : 'SC'}</span>
+      <span class="tx">${esc(plain(c.question).replace(/\s+/g, " ").slice(0, 140))}</span><span class="fl">${fl ? '⚑' : ''}</span></button></li>`;
+  }).join('') || '<li class="muted small" style="padding:10px">Keine Fragen in dieser Auswahl.</li>';
+}
+function simPanel(){
+  const e = state.exam, open = e.ids.filter(id => !simAns(e, id)).length, fl = e.flags.size;
+  return `<aside class="sim-panel" aria-label="Alle Fragen"><div class="sim-panel-h"><h2>Alle Fragen</h2><button class="icon-btn" data-action="sim-panel" aria-label="Liste schliessen">${I.close}</button></div>
+    <div class="sim-chips"><button type="button" class="sim-chip ${e.filter === 'all' ? 'on' : ''}" data-action="sim-filter" data-f="all">Alle ${e.ids.length}</button>
+      <button type="button" class="sim-chip ${e.filter === 'open' ? 'on' : ''}" data-action="sim-filter" data-f="open">Offen ${open}</button>
+      <button type="button" class="sim-chip ${e.filter === 'flag' ? 'on' : ''}" data-action="sim-filter" data-f="flag">Markiert ${fl}</button></div>
+    <ul class="sim-qlist">${simListRows()}</ul>
+    <div class="sim-legend"><span><i class="a"></i>beantwortet</span><span><i></i>offen</span><span>⚑ markiert</span></div></aside>`;
+}
+function viewSim(){
+  const e = state.exam, id = e.ids[e.idx], c = cardById(id), a = e.answers[id], sb = subj(e.sid);
+  const lang = c.lang === 'en' ? 'en' : 'de', T = L[lang], wide = simWide();
+  const done = e.ids.filter(x => simAns(e, x)).length, fl = e.flags.has(id);
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="exam-cancel">${I.back}Abbrechen</button><div class="bar-title center">${wide ? 'Prüfungssimulation' : 'Simulation'}</div>
+    <span class="sim-timer" id="sim-timer" role="timer" aria-label="Verbleibende Zeit">${SI.clock}<span>${simClock(e.start + e.dur - Date.now())}</span></span></div>`;
+  if (wide) { mainEl.classList.add('wide'); barEl.firstElementChild.style.maxWidth = '1240px' }
+  const q = `<div class="sim-nav"><button class="sim-arrow" data-action="exam-move" data-d="-1" ${e.idx ? '' : 'disabled'} aria-label="Vorherige Frage">${SI.l}</button>
+      <div class="sim-pos">Frage ${e.idx + 1} von ${e.ids.length}<small class="exam-count">${done} von ${e.ids.length} beantwortet</small></div>
+      <button class="sim-arrow" data-action="exam-move" data-d="1" ${e.idx < e.ids.length - 1 ? '' : 'disabled'} aria-label="Nächste Frage">${SI.r}</button></div>
+    <div class="progress" style="margin-bottom:14px"><i style="width:${pct(done, e.ids.length)}%"></i></div>
+    <div class="sim-tools"><button class="btn ${e.panel ? 'on' : ''}" data-action="sim-panel">${SI.list}${e.panel && wide ? 'Alle Fragen ausblenden' : 'Alle Fragen'}</button>
+      <button class="btn ${fl ? 'flag-on' : ''}" data-action="sim-flag">${SI.flag}${fl ? 'Markiert' : 'Markieren'}</button></div>
+    <div class="qcard" lang="${lang}">${questionHead(c, T)}${choiceInner(c, a, false, null, T)}</div>
+    <button class="btn primary wide" data-action="exam-submit" style="margin-top:18px">Prüfung abgeben</button>`;
+  mainEl.innerHTML = `<div style="--c:${safeColor(sb && sb.color)}" class="sim-wrap ${e.panel ? 'panel-on' : ''}"><div class="sim-main">${q}</div>
+    ${e.panel ? (wide ? '' : '<div class="sim-backdrop" data-action="sim-panel"></div>') + simPanel() : ''}</div>`;
+  simTimerOn();
+}
+/* Nach jeder Antwort: Zähler, Balken und Liste nachführen und speichern (aufgerufen aus examDots). */
+function simMeta(){
+  const e = state.exam, done = e.ids.filter(x => simAns(e, x)).length;
+  const bar = mainEl.querySelector('.progress i'); if (bar) bar.style.width = pct(done, e.ids.length) + '%';
+  const cnt = mainEl.querySelector('.exam-count'); if (cnt) cnt.textContent = `${done} von ${e.ids.length} beantwortet`;
+  const pn = mainEl.querySelector('.sim-panel'); if (pn) { const sc = pn.querySelector('.sim-qlist').scrollTop; pn.outerHTML = simPanel(); const nl = mainEl.querySelector('.sim-qlist'); if (nl) nl.scrollTop = sc }
+  simSave();
+}
+async function submitSim(auto){
+  const e = state.exam; if (!e || !e.sim || e.results) return;
+  const open = e.ids.filter(id => !simAns(e, id)).length;
+  if (!auto && !(await ask({title:'Prüfung abgeben?', text:open ? `${open} ${open === 1 ? 'Frage ist' : 'Fragen sind'} noch unbeantwortet und ${open === 1 ? 'zählt' : 'zählen'} 0 Punkte. Danach siehst du deine Punkte und die Lösungen.` : 'Danach siehst du deine Punkte und die Lösungen.', ok:'Abgeben'}))) return;
+  if (e.results) return;
+  clearInterval(simTimer); simTimer = null;
+  const now = Date.now();
+  e.end = now; e.used = Math.min(e.dur, now - e.start); e.auto = !!auto && now >= e.start + e.dur - 1000;
+  e.results = {};
+  const changed = [];
+  e.ids.forEach(id => { const a = e.answers[id], c = cardById(id); if (!c) return; a.checked = true; e.results[id] = scoreOf(c, a);
+    c.last = e.results[id].score === 1 ? 'known' : 'again'; c.lastAt = now; if (e.results[id].score === 1 && !c.firstKnown) c.firstKnown = now;
+    if (e.results[id].score < 1) markHard(c); c.simAt = now; changed.push(c) });
+  e.ids = e.ids.filter(id => e.results[id]);
+  putMany('cards', changed).catch(() => {});
+  record(e.sid, e.ids.map(id => e.results[id].score === 1));
+  e.pts = e.ids.reduce((n, id) => n + e.results[id].score, 0);
+  const sb = subj(e.sid);
+  if (sb) { sb.sims = mergeExams(normSims(sb.sims), [{at:now, pts:e.pts, max:e.ids.length}]); put('subjects', sb).catch(() => {}) }
+  ls.rm('sim-run');
+  closeSheet();
+  go({name:'exam-result'});
+}
+function viewSimResult(){
+  const e = state.exam, sb = subj(e.sid), ids = e.ids, max = ids.length, total = e.pts;
+  const full = ids.filter(id => e.results[id].score === 1).length, half = ids.filter(id => e.results[id].score === 0.5).length;
+  const zero = ids.filter(id => e.results[id].score === 0).length, wrong = ids.filter(id => e.results[id].score < 1);
+  const ok = simPassed(total, max), p = simPct(total, max), lim = Math.ceil(SIM.pass * max * 2) / 2;
+  barEl.innerHTML = `<div class="bar-in"><button class="back" data-action="open-subject" data-id="${esc(e.sid)}">${I.back}Fach</button><div class="bar-title center">Ergebnis</div><div style="width:70px"></div></div>`;
+  const lecs = lecturesOf(e.sid), groups = {};
+  ids.forEach(id => { const c = cardById(id), k = lecKey(c); (groups[k] = groups[k] || {n:0, w:0}).n++; if (e.results[id].score < 1) groups[k].w++ });
+  const gl = Object.entries(groups).filter(([, g]) => g.w).map(([k, g]) => ({name:k === 'none' ? (lecs.length ? 'Ohne Vorlesung' : 'Alle Fragen') : (lecs.find(L => L.id === k) || {}).name || 'Vorlesung', ...g}))
+    .sort((a, b) => b.w / b.n - a.w / a.n || b.w - a.w);
+  const shown = e.onlyWrong ? wrong : ids;
+  mainEl.innerHTML = `<div style="--c:${safeColor(sb && sb.color)}">
+    <section class="hero" style="padding-top:22px">
+      ${e.auto ? '<div class="sim-auto">Zeit abgelaufen: automatisch abgegeben. Gezählt wird, was du bis dahin beantwortet hast.</div>' : ''}
+      <div class="score"><b>${p} %</b><span>${num(Math.round(total * 10) / 10, 'de')} von ${max} Punkten</span>
+        <span class="sim-pass ${ok ? 'ok' : 'no'}">${ok ? '✓ Bestanden' : '✗ Nicht bestanden'}</span></div>
+      <div class="sim-meter"><i style="width:${pct(total, max)}%;background:var(${ok ? '--good' : '--bad'})"></i><b></b></div>
+      <div class="sim-meter-l"><span>0 %</span><span>Grenze 60 % (${num(lim, 'de')} Punkte)</span><span>100 %</span></div>
+      <div class="sim-mini"><div class="g"><b>${full}</b><span>richtig</span></div><div class="m"><b>${half}</b><span>K-prim halb</span></div><div class="r"><b>${zero}</b><span>falsch</span></div></div>
+      <p class="small muted" style="text-align:center;margin-top:12px">${e.auto ? `Abgegeben nach ${simClock(e.dur)} (ganze Zeit)` : `Abgegeben nach ${simClock(e.used)} von ${simClock(e.dur)}`}</p>
+      ${max < SIM.sc + SIM.kp ? `<p class="small muted" style="text-align:center">Nur ${max} von 30 Fragen, das Ergebnis ist deshalb weniger aussagekräftig.</p>` : ''}
+      <div class="hero-actions">${wrong.length ? `<button class="btn primary" data-action="sim-relearn">Fehler nachlernen (${wrong.length})</button>` : ''}
+        <button class="btn" data-action="sim-new" data-id="${esc(e.sid)}">Neue Simulation</button></div></section>
+    ${gl.length ? `<div class="section-h"><h2>Nochmal anschauen</h2><span>${wrong.length} ${wrong.length === 1 ? 'Frage' : 'Fragen'}</span></div>
+    <div class="sim-again">${gl.map(g => `<div class="sim-again-row"><b>${esc(g.name)}</b><span>${g.w} von ${g.n} falsch</span><div class="bar2"><i style="width:${pct(g.w, g.n)}%"></i></div></div>`).join('')}
+      <p class="small muted" style="margin:0">«Falsch» heisst hier: nicht der volle Punkt (bei K-prim auch 0,5 Punkte).</p></div>` : ''}
+    <div class="section-h"><h2>Auswertung</h2><span>Tippe auf eine Nummer</span></div>
+    ${wrong.length && wrong.length < ids.length ? `<div class="seg two" style="margin-bottom:6px"><button type="button" class="${e.onlyWrong ? '' : 'on'}" data-action="exam-filter" data-w="0">Alle Fragen</button><button type="button" class="${e.onlyWrong ? 'on' : ''}" data-action="exam-filter" data-w="1">Nur Fehler (${wrong.length})</button></div>` : ''}
+    <div class="dots">${ids.map((id, i) => { const r = e.results[id].score; return `<button type="button" class="${r === 1 ? 'r-good' : r === 0.5 ? 'r-mid' : 'r-bad'}" data-action="exam-jump" data-id="${esc(id)}" aria-label="Frage ${i + 1}">${i + 1}</button>` }).join('')}</div>
+    <div class="review">${shown.map(id => reviewCard(id, ids.indexOf(id))).join('')}</div></div>`;
+}
+/* Auflösung K-prim in der Simulation: eigene falsche Wahl rot, richtige Beurteilung grün, Erklärung darunter. */
+function simKprimRows(c, a, T){
+  return `<div class="opts">${c.options.map((o, i) => {
+    const j = a.judge[i], ok = j === o.correct;
+    if (ok) return `<div class="kp-row right"><div class="kp-main"><div class="kp-text">${fmt(o.text)}</div><div class="pill-group">
+      <button type="button" class="pill t ${j === true ? 'on mine-ok' : ''}" disabled>${T.t}</button><button type="button" class="pill f ${j === false ? 'on mine-ok' : ''}" disabled>${T.f}</button></div></div></div>`;
+    const cls = v => j === v ? 'mine-bad' : o.correct === v ? 'should' : '';
+    return `<div class="kp-row wrong"><div class="kp-main"><div class="kp-text">${fmt(o.text)}</div><div class="pill-group">
+      <button type="button" class="pill t ${cls(true)}" disabled>${T.t}</button><button type="button" class="pill f ${cls(false)}" disabled>${T.f}</button></div></div>
+      <div class="sim-kpcap"><span class="r">${j === null ? 'Nicht beantwortet' : `Deine Antwort: ${j ? T.t : T.f} ✗`}</span> · <span class="g">richtig wäre: ${o.correct ? T.t : T.f} ✓</span></div>
+      ${explBlock(o.correct ? 'good' : 'bad', o.correct ? T.stmtTrue : T.stmtFalse, o, T)}</div>`;
+  }).join('')}</div>`;
+}
+/* Auflösung Single Choice in der Simulation: eigene falsche Wahl rot, richtige Antwort grün, Erklärungen zu beiden. */
+function simSingleRows(c, a, r, T){
+  return `<div class="opts">${c.options.map((o, i) => {
+    const sel = a.sel.includes(i);
+    let cls = '', verdict = '', ex = '';
+    if (o.correct && sel) { cls = 'right'; verdict = 'deine Wahl · richtig' }
+    else if (o.correct) { cls = 'should'; verdict = 'richtig' }
+    else if (sel) { cls = 'wrong'; verdict = 'deine Wahl · falsch' }
+    if (!r.ok) { if (sel && !o.correct) ex = explBlock('bad', T.whyWrong, o, T); else if (o.correct) ex = explBlock('good', T.whyRight, o, T) }
+    return `<button type="button" class="opt radio ${cls}" disabled><span class="box"></span><span class="otext">${fmt(o.text)}</span>${verdict ? `<span class="verdict">${verdict}</span>` : ''}</button>${ex}`;
+  }).join('')}</div>`;
+}
+function simReviewCard(id, i){
+  const e = state.exam, c = cardById(id), a = e.answers[id], r = e.results[id], lang = c.lang === 'en' ? 'en' : 'de', T = L[lang];
+  const cls = r.score === 1 ? 'good' : r.score === 0.5 ? 'mid' : 'bad';
+  const unans = !isAnswered(c, a) ? `<p class="small muted">Nicht beantwortet</p>` : '';
+  const lbl = `${num(r.score, 'de')} ${r.score === 1 ? 'Punkt' : 'Punkte'}${c.type === 'kprim' ? ` · ${r.n} von 4 richtig` : ''}`;
+  return `<article class="qcard" id="q-${esc(id)}" lang="${lang}"><div class="qnum"><b>Frage ${i + 1}</b><span class="ptag ${cls}">${lbl}</span></div>
+    ${questionHead(c, T)}${unans}${c.type === 'kprim' ? simKprimRows(c, a, T) : simSingleRows(c, a, r, T)}</article>`;
 }
 
 /* ---------- Synchronisierung (Supabase) ---------- */
@@ -2205,12 +2551,13 @@ async function applyRemote(row){
     const rAt = Math.max(+local.examsResetAt || 0, +d.examsResetAt || 0);
     const rem = Array.isArray(d.exams) ? d.exams.filter(x => x && +x.max > 0 && +x.at > rAt).map(x => ({at:+x.at, pts:+x.pts || 0, max:+x.max})) : [];
     const ex = mergeExams((local.exams || []).filter(x => x.at > rAt), rem);
+    const sm = mergeExams(normSims(local.sims).filter(x => x.at > rAt), normSims(d.sims).filter(x => x.at > rAt));
     const delV = [...new Set([...(local.videosDeleted || []), ...(Array.isArray(d.videosDeleted) ? d.videosDeleted.map(String) : [])])].slice(-500);
     const vids = mergeById(local.videos, d.videos, delV);
-    const same = JSON.stringify(lec) === JSON.stringify(normLectures(local.lectures)) && ex.length === (local.exams || []).length && delL.length === (local.lecturesDeleted || []).length
+    const same = JSON.stringify(lec) === JSON.stringify(normLectures(local.lectures)) && ex.length === (local.exams || []).length && sm.length === normSims(local.sims).length && delL.length === (local.lecturesDeleted || []).length
       && JSON.stringify(vids) === JSON.stringify(mergeById([], local.videos, [])) && delV.length === (local.videosDeleted || []).length;
     if (same) return false;
-    local.lectures = lec; local.lecturesDeleted = delL; local.exams = ex; local.examsResetAt = rAt; local.videos = vids; local.videosDeleted = delV; local._d = 1;
+    local.lectures = lec; local.lecturesDeleted = delL; local.exams = ex; local.sims = sm; local.examsResetAt = rAt; local.videos = vids; local.videosDeleted = delV; local._d = 1;
     await put(n, local, true); return true;
   }
   const tomb = state.tombs.find(t => t.kind === row.kind && t.id === row.id);
@@ -2230,6 +2577,7 @@ async function applyRemote(row){
     const delL = [...new Set([...(Array.isArray(d.lecturesDeleted) ? d.lecturesDeleted.map(String) : []), ...((local && local.lecturesDeleted) || [])])].slice(-200);
     v = {id:String(row.id), name:String(d.name || 'Fach'), color:safeColor(d.color), created:+d.created || Date.now(), examsResetAt:rAt,
       exams:mergeExams((local && local.exams || []).filter(x => x.at > rAt), rem.filter(x => x.at > rAt)),
+      sims:mergeExams(normSims(local && local.sims).filter(x => x.at > rAt), normSims(d.sims).filter(x => x.at > rAt)),
       lectures:mergeLectureLists(local && local.lectures, d.lectures, delL), lecturesDeleted:delL};
     const delV = [...new Set([...(Array.isArray(d.videosDeleted) ? d.videosDeleted.map(String) : []), ...((local && local.videosDeleted) || [])])].slice(-500);
     v.videos = mergeById(local && local.videos, d.videos, delV); v.videosDeleted = delV;
@@ -2238,6 +2586,7 @@ async function applyRemote(row){
   if (!v) return false;
   v._u = ru; v._d = 0;
   if (row.kind === 'subject' && local && (v.exams.length > (Array.isArray(d.exams) ? d.exams.filter(x => x && x.at > v.examsResetAt).length : 0)
+      || v.sims.length > normSims(d.sims).filter(x => x.at > v.examsResetAt).length
       || v.lectures.length > normLectures(d.lectures).filter(L => !v.lecturesDeleted.includes(L.id)).length || v.lecturesDeleted.length > (Array.isArray(d.lecturesDeleted) ? d.lecturesDeleted.length : 0)
       || JSON.stringify(v.videos) !== JSON.stringify(mergeById([], d.videos, v.videosDeleted)) || v.videosDeleted.length > (Array.isArray(d.videosDeleted) ? d.videosDeleted.length : 0))) { v._d = 1; v._u = Math.max(ru, local._u || 0) + 1 }
   await put(n, v, true);
@@ -2255,6 +2604,7 @@ async function mergeSameName(){
     lsn.forEach(l => { l.subjectId = t.id; if (l.lectureId && lm[l.lectureId]) l.lectureId = lm[l.lectureId] });
     await putMany('cards', cs); await putMany('lessons', lsn);
     t.exams = mergeExams(t.exams, s.exams);
+    t.sims = mergeExams(normSims(t.sims), normSims(s.sims));
     t.videos = mergeById(t.videos, normVideos(s.videos).map(v => ({...v, lectureId: v.lectureId && lm[v.lectureId] ? lm[v.lectureId] : v.lectureId})), t.videosDeleted || []);
     await put('subjects', t);
     await del('subjects', s.id, true); moved = true;
@@ -2424,9 +2774,9 @@ async function resetProgress(sid){
     ok:'Zurücksetzen', danger:true});
   if (!ok) return;
   const now = Date.now(), cs = state.cards.filter(c => !sid || c.subjectId === sid), lsn = state.lessons.filter(l => !sid || l.subjectId === sid), subs = state.subjects.filter(x => !sid || x.id === sid);
-  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; delete c.hard; delete c.hardOk; c.stats = {known:0, again:0} });
+  cs.forEach(c => { delete c.last; delete c.lastAt; delete c.firstKnown; delete c.hard; delete c.hardOk; delete c.simAt; c.stats = {known:0, again:0} });
   lsn.forEach(l => { l.progress = null });
-  subs.forEach(x => { x.exams = []; x.examsResetAt = now });
+  subs.forEach(x => { x.exams = []; x.sims = []; x.examsResetAt = now });
   try {
     await putMany('cards', cs); await putMany('lessons', lsn); await putMany('subjects', subs);
     if (sid) state.resets.s[sid] = now; else state.resets.all = now;
@@ -3247,7 +3597,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v30';
+const APP_VERSION = 'v31';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
@@ -3288,6 +3638,11 @@ const HELP = [
     <p><b>Weiterlernen:</b> Hörst du mittendrin auf, merkt sich die App die Stelle. Beim nächsten «Lernen starten» steht oben «Weiterlernen, wo du aufgehört hast». Mit <b>«Von vorne»</b> oben rechts beginnst du eine Runde jederzeit neu; deine Statistik bleibt dabei erhalten.</p>`},
   {id:'exam', t:'Prüfungsmodus', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Mit «Prüfung starten» übst du wie in einem echten Test: Du beantwortest alle Fragen, erst am Ende gibt es die Auswertung mit Punkten und Erklärungen. Mit «Fehler nochmal prüfen» übst du nur die falschen Fragen.</p>
     <p>Karteikarten bewertest du in der Prüfung selbst.</p>`},
+  {id:'sim', t:'Prüfungssimulation', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Die Prüfungssimulation ist aufgebaut wie die echte Prüfung: <b>30 Fragen</b>, davon 20 Single Choice und 10 K-prim, <b>1 Stunde 30 Minuten</b> Zeit, <b>bestanden ab 60 %</b>. Du startest sie auf der Fachseite mit «Prüfungssimulation».</p>
+    <p><b>Punkte:</b> Single Choice gibt 1 Punkt, wenn die richtige Antwort gewählt ist, sonst 0. K-prim: 4 richtig beurteilte Aussagen geben 1 Punkt, 3 geben 0,5 Punkte, weniger als 3 geben 0 Punkte. Insgesamt sind 30 Punkte möglich. Offene Fragen zählen 0 Punkte.</p>
+    <p><b>Während der Prüfung:</b> Mit den Pfeilen oben gehst du eine Frage zurück oder vor. «Alle Fragen» zeigt die Liste aller Fragen; tippe auf eine Zeile, um direkt dorthin zu springen. Mit «Markieren» setzt du ein Fähnchen für Fragen, die du später nochmals anschauen willst. Oben rechts läuft die Zeit; ab 5 Minuten wird sie rot. Bei 0:00 gibt die App automatisch ab und korrigiert, was du bis dahin beantwortet hast. Schliesst du die App, läuft die Zeit weiter, und beim nächsten Öffnen geht es dort weiter.</p>
+    <p><b>Welche Fragen:</b> Jede Simulation nimmt zuerst Fragen, die du noch in keiner Simulation hattest, danach die, die am längsten nicht mehr dran waren. Solange dein Prüfungsplan in den Lerntagen ist, kommen nur Fragen, die du schon gelernt hast. Gibt es noch nicht genug Fragen, läuft die Simulation mit weniger Fragen (3 Minuten pro Frage).</p>
+    <p><b>Nach der Abgabe</b> siehst du Prozente, Punkte, ob du bestanden hast und welche Vorlesungen du nochmals anschauen solltest. Tippe auf eine Nummer, um die Auflösung zu sehen: Deine falsche Wahl ist rot, die richtige grün, darunter steht die Erklärung. Mit «Fehler nachlernen» übst du alle Fragen ohne vollen Punkt. Falsche Fragen kommen ausserdem in den Stapel «Schwierig».</p>`},
   {id:'lessons', t:'Lektionen', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Eine Lektion ist wie ein Kapitel in einer Theorie-App: Text zum Lesen, dazwischen Fragen. Du kannst Lektionen selbst schreiben oder als Datei importieren. Mit dem Stift ordnest du eine Lektion einer Vorlesung zu.</p>`},
   {id:'videos', t:'Videos', go:'help-subject', g:'Zu meinen Fächern', b:`<p>Jedes Fach hat einen Bereich <b>Videos</b>. Du kannst einen <b>Link</b> einfügen (YouTube wird direkt in der App abgespielt, andere Links öffnen sich) oder eine <b>Videodatei</b> von deinem Gerät hinzufügen. Dateien bis 50 MB werden mit deinen anderen Geräten geteilt, grössere bleiben nur auf diesem Gerät.</p>
     <p>Mit dem Haken markierst du ein Video als gesehen.</p>`},
@@ -3873,6 +4228,7 @@ function normCard(c){
   if (+c.knownAt) out.knownAt = +c.knownAt;
   if (Array.isArray(c.days)) { const ds = strArr(c.days).filter(isYmd).slice(-30); if (ds.length) out.days = ds }
   if (+c.hard) { out.hard = +c.hard; out.hardOk = Math.max(0, Math.min(2, +c.hardOk || 0)) }
+  if (+c.simAt) out.simAt = +c.simAt;
   if (c.type === 'basic') { out.answer = String(c.answer || ''); out.aMedia = med(c.aMedia); return out }
   if (!Array.isArray(c.options)) return null;
   out.options = c.options.map(o => ({text:String(o && o.text || ''), correct:!!(o && o.correct === true), explanation:String(o && o.explanation || ''), media:med(o && o.media)}));
@@ -3945,6 +4301,7 @@ async function importBackup(file){
       const merged = old ? [...(old.exams || []), ...ex.filter(x => !(old.exams || []).some(y => y.at === x.at))].sort((a, b) => a.at - b.at).slice(-10) : ex;
       const rAt = Math.max(+(old && old.examsResetAt) || 0, +s.examsResetAt || 0);
       return {id:String(s.id), name:String(s.name || 'Fach'), color:safeColor(s.color), created:+s.created || Date.now(), examsResetAt:rAt, exams:merged.filter(x => x.at > rAt),
+        sims:mergeExams(normSims(old && old.sims), normSims(s.sims)).filter(x => x.at > rAt),
         lectures:normLectures(s.lectures), lecturesDeleted:Array.isArray(old && old.lecturesDeleted) ? old.lecturesDeleted : [],
         videos:normVideos(s.videos), videosDeleted:Array.isArray(old && old.videosDeleted) ? old.videosDeleted : [],
         ...(old && old.plan ? {plan:old.plan} : normPlan(s.plan) ? {plan:normPlan(s.plan)} : {})};
@@ -4153,11 +4510,20 @@ const actions = {
     closeSheet(); startExam(setup.sid, setup.count ? ids.slice(0, setup.count) : ids);
   },
   'exam-go': el => { state.exam.idx = +el.dataset.i; render(); window.scrollTo(0, 0) },
-  'exam-move': el => { const e = state.exam; e.idx = Math.max(0, Math.min(e.ids.length - 1, e.idx + +el.dataset.d)); render(); window.scrollTo(0, 0) },
+  'exam-move': el => { const e = state.exam; e.idx = Math.max(0, Math.min(e.ids.length - 1, e.idx + +el.dataset.d)); if (e.sim) simSave(); render(); window.scrollTo(0, 0) },
   'exam-reveal': () => { activeAnswer().flipped = true; render() },
   'exam-self': el => { activeAnswer().self = el.dataset.v === '1'; render() },
   'exam-submit': () => submitExam(),
-  'exam-cancel': async () => { if (await ask({title:'Prüfung abbrechen?', text:'Deine Antworten in dieser Prüfung gehen verloren.', ok:'Abbrechen', danger:true})) go({name:'subject', id:state.exam.sid}) },
+  'sim-open': el => simSheet(el.dataset.id),
+  'sim-new': el => simSheet(el.dataset.id),
+  'sim-start': el => simStart(el.dataset.id),
+  'sim-goto': el => { const e = state.exam; e.idx = +el.dataset.i; if (!simWide()) e.panel = false; simSave(); render(); window.scrollTo(0, 0) },
+  'sim-panel': () => { const e = state.exam; e.panel = !e.panel; render() },
+  'sim-filter': el => { state.exam.filter = el.dataset.f; simMeta() },
+  'sim-flag': () => { const e = state.exam, id = e.ids[e.idx]; if (e.flags.has(id)) e.flags.delete(id); else e.flags.add(id); simSave(); render() },
+  'sim-relearn': () => { const e = state.exam, ids = e.ids.filter(id => e.results[id].score < 1); if (ids.length) startLearn(e.sid, null, null, false, false, ids, 'sim|' + (e.end || Date.now()), 'Fehler aus der Simulation') },
+  'exam-cancel': async () => {
+    if (state.exam && state.exam.sim) { if (await ask({title:'Simulation abbrechen?', text:'Deine Antworten gehen verloren und die Simulation zählt nicht.', ok:'Abbrechen', danger:true})) { clearInterval(simTimer); simTimer = null; ls.rm('sim-run'); go({name:'subject', id:state.exam.sid}) } return } if (await ask({title:'Prüfung abbrechen?', text:'Deine Antworten in dieser Prüfung gehen verloren.', ok:'Abbrechen', danger:true})) go({name:'subject', id:state.exam.sid}) },
   'exam-retry': () => { const e = state.exam; startExam(e.sid, shuffle(e.ids.filter(id => e.results[id].score < 1)), true) },
   'exam-filter': el => { state.exam.onlyWrong = el.dataset.w === '1'; render() },
   'exam-jump': el => {
@@ -4356,11 +4722,12 @@ async function load(){
     }
   }
   render();
+  { const run = simLoad(); if (run) simResume(run) }
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist() } catch {}
   if (syncReady()) sync(); else setSync(syncConfigured() ? 'signedout' : 'off');
   window.addEventListener('online', () => scheduleSync(500));
   window.addEventListener('offline', () => setSync('offline'));
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') scheduleSync(300); else if (syncReady()) sync() });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { scheduleSync(300); if (state.exam && state.exam.sim && !state.exam.results && state.view.name === 'exam') simTick() } else if (syncReady()) sync() });
   setInterval(() => { if (document.visibilityState === 'visible') scheduleSync(0) }, 120000);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
