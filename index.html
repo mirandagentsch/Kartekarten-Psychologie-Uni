@@ -559,8 +559,8 @@ textarea.grow-ta{resize:none;overflow:hidden}
 .rich{white-space:normal;display:block;text-align:left}
 .rich .fl{display:flex;gap:.45em;padding-left:calc(var(--lv,0) * 1.5em);margin:.08em 0}
 .rich .fb{flex:none;min-width:.9em;color:var(--accent);font-weight:700}
-.rich .ft{flex:1;min-width:0}
-.rich .fh{font-weight:750;font-size:1.13em;margin:.35em 0 .12em;padding-left:calc(var(--lv,0) * 1.5em)}
+.rich .ft{flex:1;min-width:0;white-space:pre-wrap}
+.rich .fh{white-space:pre-wrap;font-weight:750;font-size:1.13em;margin:.35em 0 .12em;padding-left:calc(var(--lv,0) * 1.5em)}
 .rich .fh:first-child{margin-top:0}
 .rich .fe{height:.55em}
 .rich hr{border:0;border-top:1.5px solid var(--line);margin:.55em 0}
@@ -648,7 +648,7 @@ table.subj tr:last-child td{border-bottom:0}
 .lstep{animation:up .3s ease}
 .lstep.text{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 20px;display:grid;gap:12px}
 .lstep.text h3{font-size:20px}
-.prose{font-size:17px;line-height:1.65;overflow-wrap:anywhere}
+.prose{font-size:17px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
 .prose p{margin:0 0 12px}.prose p:last-child{margin-bottom:0}
 .prose ul{margin:0 0 12px;padding-left:22px}.prose li{margin:4px 0}
 .prose h4{font-family:var(--round);font-size:17px;margin:14px 0 6px}
@@ -3597,7 +3597,7 @@ function planTodo(id){
 }
 
 /* ---------- Hilfe und Einführung ---------- */
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v32';
 const HELP = [
   {id:'install', t:'Als App installieren', go:null, b:`<p><b>iPhone und iPad:</b> Öffne die Adresse der App in Safari, tippe auf «Teilen» und dann auf «Zum Home-Bildschirm». Danach öffnest du sie wie jede andere App über das Symbol.</p>
     <p><b>Mac:</b> In Safari oben im Menü «Ablage» → «Zum Dock hinzufügen».</p>
